@@ -457,7 +457,6 @@
   <block id="6fc0cd97e3282b970c695d7dbeebf3f2" category="list-text">vSphere 7.0u3 或更高版本，虛擬硬體版本 19 或更高版本</block>
   <block id="fea0f702d4271201382c08e403cebafd" category="admonition">Console 代理程式保留了 19000 到 19200 的 UID 和 GID 範圍。此範圍固定，無法修改。如果您的主機上有任何第三方軟體正在使用此範圍內的 UID 或 GID，則代理程式安裝將會失敗。NetApp 建議使用未安裝任何第三方軟體的主機，以避免衝突。</block>
   <block id="e19ab56fe7d068f23f59ec27ff41af1f" category="paragraph">NetApp Console 本機部署使用固定位址空間進行服務間通訊。IP 位址範圍 10.42.0.0/16 和 10.43.0.0/16 用於內部網路。在部署 Console 本機部署之前，請確保這些 IP 位址範圍未指派給提供給 Console 本機部署的 VLAN 上的其他虛擬機器、DHCP 範圍、DNS 記錄或負載平衡器 VIP 集區。</block>
-  <block id="7f8d694395341d127a68a60f906b9eb5" category="paragraph">有關如何變更代理程式介面的 IP 位址的說明，請參閱知識庫文章「代理程式 IP 與現有網路衝突」。</block>
   <block id="1b21b0d71706897b69f108572c444d40" category="list-text">Hypervisor</block>
   <block id="06cfdcafd69514150ade31a714fa78db" category="list-text">需要一台經過認證、能夠執行受支援作業系統的裸機或託管 Hypervisor。</block>
   <block id="96c5b00de0b07499da2e803348fefa3a" category="list-text">[[podman-versions]]作業系統和Container要求</block>
@@ -3420,8 +3419,6 @@
   <block id="69c0257b1ba8a3ba7687d4f7a9883d7f" category="list-text">設定電子郵件和 Webhook 通知管道，以便在儲存設備條件變更時，警報能夠及時送達相關團隊。Webhook 可與您現有的監控和事件管理工具整合。</block>
   <block id="00c24ecc0e9a6f1c6a5202f40e8c96c1" category="paragraph">Console 本機部署支援內部部署 ONTAP 叢集及 NetApp Backup and Recovery。它與 Active Directory 整合以實現聯合驗證，並支援本機使用者的多因素驗證。</block>
   <block id="be6ca74d1ea996c7c4fe59d3f22d39a4" category="paragraph">Console 本地部署最適合擁有大型本地 ONTAP 環境且需要原則驅動型資源配置、自動法規遵循檢查和完整資料主權的組織。</block>
-  <block id="70b86d6aa7fb00fd1d760b33b8607159" category="inline-link-macro">了解 NetApp Console 本機部署^。</block>
-  <block id="f64bf1d04df251b82d06554b478f9ae4" category="paragraph"><block ref="f64bf1d04df251b82d06554b478f9ae4" category="inline-link-macro-rx"></block></block>
   <block id="0161e3d40bdbea6ca6998c8c60165b33" category="section-title">功能比較</block>
   <block id="21021ea0e52be8e9c599f4dff41e5be0" category="cell">功能</block>
   <block id="23dad8eedc041cc12dbd56726f7f5a94" category="cell">是（需要 Console 代理程式）</block>
@@ -3744,4 +3741,8 @@
   <block id="73d0a6de3953116536b1666d0db7c78a" category="list-text">從清單中選取型號。</block>
   <block id="f646c307a4396cd41f6593ce84be57d7" category="list-text">審查組態，然後選擇 * 儲存 *。</block>
   <block id="26033ba1ab8ce1319bdb0de963d1cdcc" category="paragraph">儲存組態前，請審查供應商類型、端點 URL、API 金鑰和所選模型。</block>
+  <block id="81d1e7a3b14de10c56b06058647a18fc" category="inline-link-macro">了解如何變更虛擬機器介面的 IP 位址。</block>
+  <block id="91e8c43ac47611ef9752c24803152f9b" category="paragraph"><block ref="91e8c43ac47611ef9752c24803152f9b" category="inline-link-macro-rx"></block></block>
+  <block id="52ae244e9f2a39b24f6e7062c06f1548" category="inline-link-macro">了解 NetApp Console 本地部署。</block>
+  <block id="a8f4a115cb2472a4344e18b6a59c28a7" category="paragraph"><block ref="a8f4a115cb2472a4344e18b6a59c28a7" category="inline-link-macro-rx"></block></block>
 </blocks>
