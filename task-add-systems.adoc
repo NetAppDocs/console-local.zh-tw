@@ -91,9 +91,17 @@ NOTE: 您也可以從 *Console Assistant* 面板啟動此工作。在儀表板�
 
 如果未提供憑證而繼續操作，右側面板將顯示警告。*Enter system* 按鈕在系統處於「待處理」狀態時不會顯示，在系統處於「降級」狀態時則無法使用。
 
-具有超級管理員、組織管理員或儲存管理員角色的使用者可以從 Console 本機部署開啟 Grid Manager。.步驟 .在 *系統* 頁面上選取 StorageGRID 系統，然後在右側面板中選取 *進入系統*。.在 Grid Manager 中安裝有效的憑證。如需相關指示，請參閱 https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["新增自訂管理介面憑證"^]。
+具有超級管理員、組織管理員或儲存管理員角色的使用者可以從 Console 本機部署開啟 Grid Manager。
 
-+ 選擇 *組態*，然後選擇 *憑證*。.選擇 *返回* 以返回 Console 本機部署。.在右側面板中，選擇警告中的 *更新憑證* 連結，或開啟選單（⋮）並選擇 *更新憑證*。然後選擇 *更新*。
+.步驟
+. 在 *系統* 頁面上選取 StorageGRID 系統，然後在右側面板中選取 *進入系統*。
+. 在 Grid Manager 中安裝有效的憑證。如需相關指示，請參閱 https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["新增自訂管理介面憑證"^]。
++
+選取 *組態*，然後選取 *憑證*。
+
+. 選擇 *返回* 以返回 Console 本機部署。
+. 在右側面板中，選擇警告中的 *更新憑證* 連結，或開啟選單（⋮）並選擇 *更新憑證*。然後選擇 *更新*。
+
 
 
 

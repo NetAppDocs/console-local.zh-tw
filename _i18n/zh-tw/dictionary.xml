@@ -4600,8 +4600,6 @@
   <block id="7a4a5bd42be69cf736b1f75b1dd6aa9f" category="section-title">更新 StorageGRID 系統的憑證</block>
   <block id="96645ffed062e3a54c697e2cd35c556b" category="paragraph">在您新增但未包含憑證的 StorageGRID 系統上安裝有效的憑證，或更新已有憑證之系統上的憑證，以確保 Console 本機部署與 StorageGRID 之間的連線安全。</block>
   <block id="78fe42a06692703f1fb8826a6e78754a" category="paragraph">如果未提供憑證而繼續操作，右側面板將顯示警告。*Enter system* 按鈕在系統處於「待處理」狀態時不會顯示，在系統處於「降級」狀態時則無法使用。</block>
-  <block id="98bbe1b0ef56ed2baab3af52156c6360" category="paragraph">具有超級管理員、組織管理員或儲存管理員角色的使用者可以從 Console 本機部署開啟 Grid Manager。.步驟 .在 *系統* 頁面上選取 StorageGRID 系統，然後在右側面板中選取 *進入系統*。.在 Grid Manager 中安裝有效的憑證。如需相關指示，請參閱<block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>。</block>
-  <block id="028a0feacf80e0a017a0e9018075f06d" category="paragraph">+ 選擇 *組態*，然後選擇 *憑證*。.選擇 *返回* 以返回 Console 本機部署。.在右側面板中，選擇警告中的 *更新憑證* 連結，或開啟選單（⋮）並選擇 *更新憑證*。然後選擇 *更新*。</block>
   <block id="2426996884a0ae9448685fa430e5fba9" category="section-title">新增 E 系列系統</block>
   <block id="5c198a1c6197bb853b2ffa6efee82aa9" category="paragraph">將 E 系列系統新增至機組，以便您能與其他儲存系統一起監控其容量與 Volume。</block>
   <block id="fdeda9656c789e152fd743d0bb385177" category="list-text">選擇 *新增系統*，然後選擇 *E 系列*。</block>
@@ -5742,4 +5740,10 @@
   <block id="984e0739ecf0e8db6949b7d5df255f82" category="list-text">Unified Manager 中的系統數量必須低於您的主控台本機部署規模的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="7709800a48a4e19454f8b7dac74b8c18" category="paragraph">請確保 Unified Manager 中的系統數量低於控制台本機部署規模的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="33fdcfb726a4875fdaa3f9ae8bd50952" category="list-text">在 *審查與驗證資源* 頁面上，審查每個區段並視需要更新選取項目。預設情況下，主控台本機部署會選取所有符合條件的資源。如果 Unified Manager 中的系統數量達到主控台本機部署規模的限制，精靈會顯示錯誤。</block>
+  <block id="f65ba2aed764df6d26b463b1e1d8b237" category="paragraph">具有超級管理員、組織管理員或儲存管理員角色的使用者可以從 Console 本機部署開啟 Grid Manager。</block>
+  <block id="034ab09dc618503356ca820aa7694620" category="list-text">在 *系統* 頁面上選取 StorageGRID 系統，然後在右側面板中選取 *進入系統*。</block>
+  <block id="a764860b0ff14358dc61c3e16bbf03cd" category="list-text">在 Grid Manager 中安裝有效的憑證。如需相關指示，請參閱<block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>。</block>
+  <block id="d25e6dc50b048f62be088974e11243f9" category="paragraph">選取 *組態*，然後選取 *憑證*。</block>
+  <block id="e4326c3e64913f4f36fe0d1538b16ba8" category="list-text">選擇 *返回* 以返回 Console 本機部署。</block>
+  <block id="7175d90d7985689e77d4f73a280995fc" category="list-text">在右側面板中，選擇警告中的 *更新憑證* 連結，或開啟選單（⋮）並選擇 *更新憑證*。然後選擇 *更新*。</block>
 </blocks>
