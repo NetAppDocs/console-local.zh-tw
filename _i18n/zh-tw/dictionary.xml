@@ -4723,7 +4723,6 @@
   <block id="9f2963feca967b41f82ad4195b2cf7e7" category="list-text">在 *探索* 頁面上，輸入 *Unified Manager 位址*、*使用者名稱* 和 *密碼*，然後選擇 *下一步*。</block>
   <block id="48bbfbfa48d8a0aa9c95d79296c6769f" category="paragraph">主控台本機部署會連線至 Unified Manager，並探索您可以匯入的資源。Unified Manager 中的任何內容都不會改變。</block>
   <block id="4fb936da7ab03104c990bde9f236f172" category="paragraph">如果探索失敗且您結束精靈，請在 *移轉* 表格中針對該次執行選取 *重新探索*，以再次探索資源。</block>
-  <block id="2259005817ec539513c472d2b7b1d16f" category="list-text">在 *審查與驗證資源* 頁面上，審查每個區段並視需要更新選取項目。預設情況下，Console 本機部署會選取所有符合條件的資源。</block>
   <block id="e8f33e71e49bdb829dfe7157678fda06" category="list-text">在 *Clusters* 中，輸入要移轉的每個叢集的 ONTAP 管理員密碼。使用者名稱預設為<block ref="21232f297a57a5a743894a0e4a801fc3" prefix=" " category="inline-code"></block>。如果使用者名稱為空，請輸入使用者名稱。取消選取任何不想移轉之叢集的核取方塊。</block>
   <block id="8b845337e9e810e4c595c91743fcd324" category="paragraph">若要一次更新多個叢集的密碼，請使用 *更新密碼* 批次行動。此行動僅更改密碼，不會更改使用者名稱。</block>
   <block id="0d0b531af7e98dfb2a795e8d7860cca8" category="paragraph">Console 本機部署會將選取的叢集新增至名為 *Unified Manager Fleet* 的機組。</block>
@@ -5739,4 +5738,8 @@
   <block id="bb9f5114df569c66d5678781a29f9c65" category="paragraph">5.1.0 版本會封鎖所有傳入 NetApp Console 本機部署的流量，但 TCP 連接埠 22、443 和 6443 除外。使用其他連接埠的整合（例如 Web 介面使用的 TCP 連接埠 9083）在您安裝或升級後將停止運作，因此請在升級前將其移至允許的連接埠，例如連接埠 443 上的 HTTPS。僅保持開啟最低限度的必要連接埠，可顯著提升您的安全性狀態。<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block></block>
   <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">根據您的 NetApp 資產規模選擇部署</block>
   <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">現在，當您安裝 NetApp Console 本機部署時，您可以根據計畫管理的儲存設備系統數量，選擇小型、中型或大型（預覽版）部署規模。您可以隨著環境的成長增加規模，但無法回復到較小的規模。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 和<block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
+  <block id="332c5ee23c62d09df03f0747c1bb5968" category="inline-link-macro">了解部署規模</block>
+  <block id="984e0739ecf0e8db6949b7d5df255f82" category="list-text">Unified Manager 中的系統數量必須低於您的主控台本機部署規模的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
+  <block id="7709800a48a4e19454f8b7dac74b8c18" category="paragraph">請確保 Unified Manager 中的系統數量低於控制台本機部署規模的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
+  <block id="33fdcfb726a4875fdaa3f9ae8bd50952" category="list-text">在 *審查與驗證資源* 頁面上，審查每個區段並視需要更新選取項目。預設情況下，主控台本機部署會選取所有符合條件的資源。如果 Unified Manager 中的系統數量達到主控台本機部署規模的限制，精靈會顯示錯誤。</block>
 </blocks>
