@@ -52,19 +52,14 @@ summary: 了解如何在 NetApp Console 本機部署中管理儲存設備，包�
 * 使用一致的範本，確保工作負載依照您的標準進行資源配置。
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["四"]將儲存設備類別與機組建立關聯
-[role="quick-margin-list"]
-* 將儲存設備類別與適用的機組建立關聯。
-* 將範圍類別指派給正確的機組，以便在資源配置過程中顯示正確的選項。
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["五"] 資源配置 Volume 或 LUN
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["四"] 資源配置 Volume 或 LUN
 [role="quick-margin-list"]
 * 使用與您的營運模式相符的方法佈建 Volume 或 LUN。
 * 選擇與團隊請求、核准及交付儲存設備的方式一致的工作流程。
+* 您也可以將儲存設備類別與已存在的 Volume 關聯起來，並且以後可以移除該關聯。
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png["六"] 監控工作負載並修正偏差
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["五"] 監控工作負載並修正偏差
 [role="quick-margin-list"]
 * 監控工作負載，以偵測是否偏離既定原則。
 * 修復不合規的組態，以還原原則一致性。

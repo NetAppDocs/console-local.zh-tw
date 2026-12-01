@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: concept-administer-netapp-console-local.html 
-keywords: administer Console local deployment, audit, audit log, compliance, SIEM, webhook, VM maintenance, access management, demonstrate compliance, operational visibility, netapp console local 
+keywords: administer Console local deployment, audit, audit log, compliance, webhook, VM maintenance, access management, demonstrate compliance, operational visibility, netapp console local 
 summary: 了解如何管理和監控 NetApp Console 本地部署，包括稽核活動、授權、維護、疑難排解和成員存取。 
 ---
 = 了解 NetApp Console 本地部署的管理與監控
@@ -21,10 +21,13 @@ summary: 了解如何管理和監控 NetApp Console 本地部署，包括稽核�
 [[audit-activity]]
 == 稽核活動
 
-審查使用者和 API 活動、追蹤 Console 操作狀態、下載稽核日誌，並在需要較長保留時間或進行額外分析時將日誌匯出至外部工具。
+審查使用者和 API 活動，下載稽核日誌，並使用 webhook 將稽核記錄交付到外部應用程式以進行通知或自動化工作流程。
 
-* link:task-audit-console-activity.html["稽核 NetApp Console 本地部署活動"]
-* link:task-console-configure-notifications-delivery.html["在 NetApp Console 本機部署中設定通知傳遞管道"]
+* link:task-audit-console-activity.html["在 NetApp Console 本機部署中搜尋、追蹤和匯出稽核日誌"]
+* link:task-audit-console-activity.html#export-audit-logs-to-external-applications["將稽核日誌匯出到外部應用程式"]
+* link:task-audit-console-activity.html#review-console-assistant-workflows["審查 Console 助理工作流程"]
+* link:reference-audit-actions-services.html["在 NetApp Console 本機部署中稽核頁面行動、服務和欄"]
+* link:task-console-configure-notifications-delivery.html["在 NetApp Console 本機部署中設定通知和稽核日誌的電子郵件和 Webhook 交付"]
 
 
 
@@ -41,9 +44,11 @@ link:task-manage-licenses.html["在 NetApp Console 本機部署中管理授權"]
 [[maintain-and-troubleshoot-the-console-local-deployment-vm]]
 == 維護和疑難排解 Console 本地部署 VM
 
-維護託管 Console 本地部署的 VM，審查網路和系統設定，存取診斷工具，並在服務或代理程式未按預期運行時進行疑難排解。
+維護託管 Console 本機部署的 VM，審查網路和系統設定，存取診斷工具，並在 Console 本機部署未如預期運作時進行疑難排解。
 
-link:task-console-local-vm-config.html["維護您的 vCenter 或 ESXi 主機以進行 NetApp Console 本機部署"]。
+* link:task-console-local-vm-config.html["維護 NetApp Console 本機部署 VM"]
+* link:task-console-local-increase-vm-size.html["增加 NetApp Console 本機部署的虛擬機器大小"]
+
 
 
 

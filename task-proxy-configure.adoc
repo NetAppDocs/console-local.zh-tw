@@ -1,0 +1,91 @@
+---
+sidebar: sidebar 
+permalink: task-proxy-configure.html 
+keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
+summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器，以透過 Proxy 路由傳出網際網路流量。 
+---
+= 設定 NetApp Console 本機部署以使用 Proxy 伺服器
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+當網路原則要求傳出網際網路流量通過 Proxy 時，為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器。
+
+.所需存取權限
+超級管理員、組織管理員或控制台操作管理員。link:reference-iam-console-operations-roles.html["了解 Console 操作角色"]。
+
+
+
+[[supported-proxy-configurations]]
+== 支援的 Proxy 組態
+
+確認您的 Proxy 類型、協定和託管位置是否受支援，以便規劃 Console 本機部署的傳出連線。
+
+* 透明的 Proxy 伺服器
+* 顯式 Proxy 伺服器
+* HTTP 和 HTTPS。
+* Proxy 伺服器可以位於雲端，也可以位於您的網路中。
+
+
+
+
+[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
+== 為 NetApp Console 本機部署啟用明確 Proxy
+
+透過您組織的 Proxy 路由 Console 本機部署的傳出網際網路流量，以符合需要 Proxy 存取的網路原則。
+
+.步驟
+. 選擇「Administration > Console」。
+. 在 *系統組態* 頁面上，從 *Proxy* 圖塊中選取 *編輯*。
+. 選擇 Proxy 類型。您可以選擇顯式或透明的。您選擇的類型將決定後續的組態步驟。
+. 如果您選擇明確 Proxy 作為 Proxy 類型：
++
+.. 選擇 *啟用 Proxy*。
+.. 指定 HTTP Proxy 伺服器和連接埠。
+.. 如果 Proxy 伺服器要求，請上傳 PEM 格式的憑證檔案。
+.. 如果伺服器需要基本身分驗證，請指定使用者名稱和密碼。
+
+
++
+請注意下列事項：
+
++
++
+
++
+** 使用者可以是本機使用者或網域使用者。
+** 對於網域使用者，您必須輸入 \ 的 ASCII 碼，如下所示：domain-name%92user-name
++
+例如：netapp%92proxy
+
+** 主控台不支援包含 @ 字元的密碼。
+
+
+. 如果您選擇透明的 Proxy 作為 Proxy 類型：
++
+.. 上傳透明的 Proxy 伺服器的 PEM 格式憑證檔案。
+
+
+. 選擇 *Save*。
+
+
+
+
+[[update-the-proxy-server-used-for-console-local-deployment]]
+=== 更新用於 Console 本地部署的 Proxy 伺服器
+
+當 Proxy 設定變更時，藉由更新組態以符合您的網路，來維持 Console 本機部署的網際網路存取與 AutoSupport 交付。
+
+如果您的網路 Proxy 組態發生變更，您的 Console 本機部署可能會失去網際網路存取，而無法傳送 AutoSupport 訊息。例如，如果有人變更了 Proxy 伺服器的密碼或更新了憑證。
+
+.步驟
+. 選擇「Administration > Console」。
+. 在 *系統組態* 頁面上，從 *Proxy* 圖塊中選取 *編輯*。
+. 根據需要更新 Proxy 類型、伺服器位址、連接埠或驗證詳細資訊。
+. 選擇 *Save* 以套用變更。
+

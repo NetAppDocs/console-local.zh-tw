@@ -1,0 +1,246 @@
+= 管理功能
+:allow-uri-read: 
+
+
+
+
+[[administration-features]]
+=== 管理功能
+
+管理功能可協助您設定、安全的與維護 NetApp Console 本機部署，包括存取、網路連線、稽核、支援資料、移轉和虛擬機器。升級前，請審查傳入連接埠變更，因為封鎖的連接埠上的連線將停止運作。
+
+
+
+==== 使用主控台操作角色控制對系統設定的存取
+
+現在，您可以控制誰能在 NetApp Console 本機部署的「Console > 系統組態」頁面上進行設定，以及誰只能檢視設定。Console 維運管理員設定這些設定，而 Console 維運檢視者審查這些設定而不進行變更 https://docs.netapp.com/us-en/console-local/reference-iam-console-operations-roles.html["了解 Console 操作角色"^]。
+
+
+
+==== 在同一頁面上新增成員並指派角色
+
+現在，您可以在 NetApp Console 本機部署的單一頁面上新增成員並指派角色，以便新使用者更快獲得存取。您可以從一個可搜尋的角色清單中進行選擇，而不是從角色類別中進行選擇。 https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html["了解關於新增成員和指派角色"^] 和 https://docs.netapp.com/us-en/console-local/task-iam-manage-roles.html["了解如何管理成員存取"^]。
+
+
+
+==== 為 Active Directory 群組指派角色
+
+現在，您可以透過在 NetApp Console 本機部署中將 Active Directory 群組新增為聯合群組，並在組織、資料夾或機組層級為其指派存取角色，從而更快地讓目錄支援的團隊就職。 https://docs.netapp.com/us-en/console-local/task-iam-manage-members-permissions.html["了解 Active Directory 群組角色"^] 和  https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html["了解 Active Directory 整合"^]。
+
+
+
+==== 透過多個網域控制器保持驗證可用
+
+現在您可以新增備份網域控制器，以便在主網域控制器發生故障時，讓 NetApp Console 本機部署仍可使用目錄驗證。您也可以使用 UPN 或 Bind DN 連線，將目錄搜尋限制在特定的 OU，並在不刪除的情況下更新 Active Directory 整合 https://docs.netapp.com/us-en/console-local/task-iam-active-directory-integrate.html["了解 Active Directory 整合"^]。
+
+
+
+==== 在 Active Directory 停電期間保持存取
+
+現在，您可以啟用本機管理員使用者，以便在 Active Directory 無法使用或沒有組織管理員可用時，保留對 NetApp Console 本機部署的緊急存取。在停電期間使用它來管理使用者並更新角色。 https://docs.netapp.com/us-en/console-local/task-iam-activate-local-admin-account.html["了解本機管理員使用者"^]。
+
+
+
+==== 透過 Proxy 路由傳出流量
+
+您現在可以設定明確或透明的 Proxy 伺服器，以便來自 NetApp Console 本機部署的傳出網際網路流量遵循您組織的網路原則。 https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["了解 Proxy 伺服器組態"^]。
+
+
+
+==== 使用 CA 簽署的憑證保護連線
+
+現在您可以為 NetApp Console 本機部署安裝由 CA 簽署的 HTTPS 憑證，以確保連線符合您組織的安全性原則 https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["了解 CA 簽署的 HTTPS 憑證"^]。
+
+
+
+==== 在「稽核」頁面中審查主控台助理工作流程
+
+現在，您可以在 NetApp Console 本機部署的「稽核」頁面中找到 Console 助理工作流程，與其他已稽核的行動並列。展開工作流程以審查其詳細資料，包括系統建議。 https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#review-console-assistant-workflows["了解如何審查 Console 助理工作流程"^]
+
+
+
+==== 使用關聯 ID 追蹤 ONTAP 變更的行動
+
+現在，您可以追蹤 NetApp Console 本機部署中的行動至其所做的 ONTAP 變更。Console 本機部署會將一個關聯 ID 新增至稽核事件、 ONTAP 稽核記錄，以及已變更的 ONTAP 物件註解中，以便您可以在 SIEM 工具中建立一個時間軸 https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#trace-console-action-to-ontap["了解如何將 Console 行動追蹤到 ONTAP"^]。
+
+
+
+==== 將稽核日誌匯出到 Webhook 目標位置
+
+現在您可以將稽核日誌從 NetApp Console 本機部署匯出至 webhook 目標，以便外部應用程式在記錄的行動需要注意時，通知您的團隊或啟動審查工作流程 https://docs.netapp.com/us-en/console-local/task-audit-console-activity.html#export-audit-logs-to-external-applications["了解如何匯出稽核日誌"^]。
+
+
+
+==== 變更 AutoSupport 傳送日誌和警報至 NetApp 支援部門的時機
+
+您現在可以審查 AutoSupport 在 NetApp Console 本機部署中的設定，並變更其將儲存系統日誌和警示傳送至 NetApp Support 的時間。AutoSupport 預設為開啟。 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["了解 AutoSupport 組態"^]。
+
+
+
+==== 升級前，請將連線從封鎖的傳入連接埠移開
+
+5.1.0 版本會阻止除 TCP 連接埠 22、443 和 6443 之外的所有傳入流量進入 NetApp Console 本機部署。使用其他連接埠（例如用於 Web 介面的 TCP 連接埠 9083）的整合在安裝或升級後將停止運作，因此請在升級前將其移至允許的連接埠，例如連接埠 443 上的 HTTPS https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["了解 NetApp Console 本機部署的網路連接埠"^]。
+
+
+
+==== 從 Active IQ Unified Manager 移轉
+
+現在，您可以透過一次引導式移轉，將 Active IQ Unified Manager 叢集、使用者和設定移轉至 NetApp Console 本機部署，然後匯入 90 天的歷史資料以保留您的趨勢。 https://docs.netapp.com/us-en/console-local/concept-aiqum-migration.html["了解移轉規劃"^] 和  https://docs.netapp.com/us-en/console-local/task-aiqum-migrate-console.html["了解如何從 Unified Manager 移轉"^]。
+
+
+
+==== 選擇部署規模，之後再增加
+
+現在，當您安裝 NetApp Console 本機部署時，您可以根據規劃管理的儲存系統數量，選擇小型、中型或大型部署規模。您可以隨著環境的成長而增加規模，但無法回復到較小的規模。 https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["了解如何從 OVA 檔案安裝"^] 和  https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["了解如何增加虛擬機器容量"^]。
+
+
+
+==== 更改 pod 和服務網路 CIDR
+
+現在，當預設範圍與您的網路衝突時，您可以從維護主控台變更 NetApp Console 本機部署的內部 pod 和服務網路範圍。這項變更會重新啟動 VM，因此請規劃停機。 https://docs.netapp.com/us-en/console-local/task-console-local-vm-config.html#change-pod-service-network-cidrs["了解如何變更 pod 和服務網路 CIDR"^]
+
+
+
+==== 取得虛擬機器資源、憑證過期和組態變更失敗的警報
+
+現在您可以了解 NetApp Console 本機部署虛擬機器何時 CPU、記憶體容量或磁碟空間不足，以便在服務變慢或失敗之前新增資源。警報頁面也會顯示 TLS 憑證何時即將過期或組態變更（例如 Proxy 或部署大小變更）何時失敗。 https://docs.netapp.com/us-en/console-local/reference-vm-alerts.html["了解 Console 本機部署虛擬機器警報"^]。
+
+
+
+[[storage-management-features]]
+=== 儲存設備管理功能
+
+儲存管理功能可協助您新增、資源配置、監控和保護 Console 本機部署所管理的儲存系統，並回應其警報和事件。
+
+
+
+==== 使用儲存設備角色管理通知
+
+儲存管理員現在可以在 NetApp Console 本機部署中檢視、建立、修改和刪除警報通知規則。儲存檢視者無需變更規則即可檢視通知。 https://docs.netapp.com/us-en/console-local/reference-iam-storage-roles.html["了解儲存設備角色權限"^] 和 https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html["了解通知規則"^]。
+
+
+
+==== 檢視事件與警報
+
+現在，您可以在「警報概覽」頁面的「事件」標籤上查看事件的即時動態，例如自動 Volume 調整大小或 Autonomous Engine 行動，這與有狀態警報是分隔的。 https://docs.netapp.com/us-en/console-local/task-console-events-monitor.html["了解檢視事件"^] 以及 https://docs.netapp.com/us-en/console-local/concept-console-alerts.html["了解警報和事件"^]。
+
+
+
+==== 路由警報、事件或兩者的通知
+
+現在您可以建立符合警報、事件或兩者的通知規則，並將條件限定在機組、系統或儲存設備類別範圍內。這可讓您透過已經用於警報的相同通知管道，來路由作業完成等操作事件 https://docs.netapp.com/us-en/console-local/task-alert-rules-manage.html["了解如何配置通知規則"^]。
+
+
+
+==== 審查和自訂警報監控器
+
+現在，您可以在 NetApp Console 本機部署的「監控器」頁面上，審查 NetApp 提供的每個警報監控器和事件監控器。您可以啟用或停用警報監控器，並調整其閾值 https://docs.netapp.com/us-en/console-local/concept-alert-event-rules.html["了解警報和事件監控器"^]。
+
+
+
+==== 監控機組庫存的保護和健全狀況
+
+現在，您可以審查整個機組的保護覆蓋範圍和關係健全狀況，並監控跨系統、SVM、Volume 等的硬體和運作健全狀況。新增的「保護」與「健全狀況」檢視參加了 NetApp Console 本機部署機組庫存中的「容量」、「效能」與「安全性」檢視 https://docs.netapp.com/us-en/console-local/concept-monitor-fleets-inventory.html["了解如何使用庫存監控機組"^]。
+
+
+
+==== 使用標籤標記和整理儲存設備
+
+現在您可以建立標籤目錄和組織範圍的標籤規則，並在探索或資源配置期間手動將標籤套用到系統、SVM、Volume 和 LUN。指派標籤管理員角色來管理目錄，並指派標籤使用者角色來套用標籤。 https://docs.netapp.com/us-en/console-local/concept-labels.html["了解標籤"^]。
+
+
+
+==== 資源配置儲存設備時取得系統建議
+
+當您以儲存設備類別資源配置 Volume 或 LUN 時，現在可以從最受推薦的系統中進行選擇，這些系統會根據其與儲存設備類別原則的相符程度進行排名。Volume 和 LUN 的建立現在會作為背景作業執行，您會在作業啟動、完成或失敗時收到通知。 https://docs.netapp.com/us-en/console-local/task-provisioning-manual.html["了解儲存設備資源配置"^]
+
+
+
+==== 將儲存設備類別與現有 Volume 關聯
+
+現在，您可以在 NetApp Console 本機部署中關聯、變更或移除現有 Volume 的儲存設備類別，以便根據該類別監控該 Volume https://docs.netapp.com/us-en/console-local/task-storage-class-volume-associate.html["了解如何將儲存設備類別與 Volume 關聯"^]。
+
+
+
+==== 啟用儲存設備類別漂移自動修復功能
+
+現在您可以為系統定義的儲存設備類別啟用自動修復功能，以便 NetApp Console 本機部署在相符的偏差警報觸發時，能夠恢復預期的自動增長或 Snapshot 原則設定 https://docs.netapp.com/us-en/console-local/task-storage-class-drift-remediate.html["了解如何修復儲存設備類別漂移"^]。
+
+
+
+==== 新增 StorageGRID 和 E 系列系統
+
+現在，除了內部部署 ONTAP 叢集之外，您還可以使用相同的引導式新增系統流程，將 StorageGRID 和 E 系列系統新增至 NetApp Console 本機部署。 https://docs.netapp.com/us-en/console-local/task-add-systems.html["了解如何新增系統"^]
+
+
+
+==== 群組與批次修復警報
+
+現在，您可以從「可修復警報」標籤中審查按警報規則分組的警報，並對整個群組套用單一修復行動或忽略，而無需單獨處理每個警報 https://docs.netapp.com/us-en/console-local/reference-alert-remediation.html["了解警報補救行動"^]。
+
+
+
+==== 在首頁尋找可補救的警報群組
+
+您現在可以直接從 NetApp Console 本機部署的首頁審查可補救的警示群組。此清單取代了「建議的補救措施」卡。 https://docs.netapp.com/us-en/console-local/task-storage-dashboard.html["了解首頁計量"^]
+
+
+
+==== 規劃和監控 ONTAP 升級
+
+現在您可以從「升級」儀表板檢視整個機組的升級準備情況、CVE 暴露情況和 ONTAP 版本經銷，並使用自動預先檢查和事後檢查來規劃單一系統升級。追蹤正在進行的升級並審查整個機組的升級記錄。ONTAP 升級是 NetApp Console 本機部署中的技術預覽。 https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["了解 ONTAP 升級"^] 和 https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["了解如何監控升級"^]。
+
+
+
+==== 監控 MetroCluster 機組關係
+
+現在，您可以在與其他保護關係相同的機組檢視中，追蹤 ONTAP MetroCluster 保護關係及其健全狀況。 https://docs.netapp.com/us-en/console-local/concept-ontap-metrocluster-fleet-support.html["了解 MetroCluster 機組支援"^]。
+
+
+
+==== 監控 E 系列和 StorageGRID 警報
+
+現在，您可以在 NetApp Console 本機部署中，於與 ONTAP 和 NetApp Backup and Recovery 警報相同的「警報」頁面上，監控 E 系列和 StorageGRID 警報。每個警報都包含嚴重性和影響範圍，您可以將這些警報包含在通知規則中。 https://docs.netapp.com/us-en/console-local/reference-e-series-alerts.html["了解 E 系列警報"^] 和  https://docs.netapp.com/us-en/console-local/reference-storagegrid-alerts.html["了解 StorageGRID 警報"^]。
+
+
+
+==== 使用 Console 助理進行計量、資源配置和 ONTAP 管理
+
+您現在可以在 NetApp Console 本機部署中使用 Console 助理來分析容量與效能計量、取得資源配置建議或資源配置 Volume、LUN 和 CIFS/SMB 共享，並執行支援的 ONTAP 管理作業。可用的作業取決於您的角色。Console 助理是技術預覽版 https://docs.netapp.com/us-en/console-local/reference-console-assistant-operations.html["了解支援的 Console 助理操作"^]。
+
+
+
+==== 控制 Console 助理在未經詢問下執行的操作量
+
+現在您可以選擇 Console 助理在 NetApp Console 本機部署中使用的功能，以及每項功能的自主程度，以便儲存設備變更能夠獲得團隊所需的審查。對於「分析儲存設備」和「管理儲存設備」，請選擇「關閉」、「要求核准每個新要求」，或「允許」讓助理無需核准即可繼續。Console 助理是一項技術預覽 https://docs.netapp.com/us-en/console-local/task-console-asst-use.html#console-assistant-capabilities["了解如何選擇 Console 助理在採取行動前何時詢問"^]。
+
+
+
+[[data-services-features]]
+=== 資料服務功能
+
+資料服務功能將 NetApp 保護和恢復資料的服務引入到 Console 本機部署中，並透過角色控制誰可以使用每項服務。
+
+Console 本機部署 5.1.0 包含下列資料服務版本。
+
+[cols="2,1,3"]
+|===
+| 產品名稱 | 版本 | 自上個版本以來的變更 
+
+
+| NetApp Backup and Recovery | 5.9.0 | 前往  https://docs.netapp.com/us-en/console-relnotes/whats-new.html#09-november-2026["NetApp Console 頁面新增功能"^]。 
+
+
+| NetApp Disaster Recovery | 4.3.9 | Console 本機部署的首次版本。前往 https://docs.netapp.com/us-en/data-services-disaster-recovery/release-notes/dr-whats-new.html#09-november-2026["NetApp Disaster Recovery 頁面新增功能"^]。 
+|===
+
+
+==== 使用 NetApp Disaster Recovery 保護和恢復 VMware 和 Kubernetes 應用程式
+
+現在，您可以在 NetApp Console 本機部署中使用 NetApp Disaster Recovery 來保護您的 VMware 和 Kubernetes 應用程式，並在停電、故障或計畫性維護後恢復它們。Disaster Recovery 角色控制誰可以使用該服務。 https://docs.netapp.com/us-en/console-local/reference-iam-disaster-rec-roles.html["了解災難恢復角色"^] 和  https://docs.netapp.com/us-en/console-local/concept-data-services.html["了解資料服務"^]。
+
+
+
+==== 管理 NetApp Backup and Recovery 的 AWS 和 Azure 認證資料
+
+現在，您可以使用儲存在 NetApp Console 本機部署中的 AWS 或 Azure 認證資料，將 NetApp Backup and Recovery 連接到您的雲端備份目標，並為不同的帳戶或存取範圍管理分隔的認證資料集。 https://docs.netapp.com/us-en/console-local/task-adding-aws-accounts.html["了解 AWS 認證資料"^] 或  https://docs.netapp.com/us-en/console-local/task-adding-azure-accounts.html["了解 Azure 認證資料"^]。

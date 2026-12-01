@@ -1,0 +1,137 @@
+---
+sidebar: sidebar 
+permalink: reference-audit-actions-services.html 
+keywords: audit, audit log, activity log, audit page, auditable actions, hidden columns, column chooser, services, actions, columns, Service filter, Action filter, Correlation ID, Request ID, Resource, Status, Tenancy, storage-management, Console, Console Assistant, AP Config Manager, Webhook, AutoSupport, AutoSupport Enabled By Default, AddWorkingEnvironment, Console assistant workflow, Create new Organization, CreateWebhook, Delete LLM configuration, DeleteWebhook, Executed storage management tool, LLM configuration, Test LLM configuration, TestWebhook, Update LLM configuration, Update user, UpdateWebhook, NetApp Console local deployment 
+summary: 尋找服務、行動和欄位（包括請求 ID 和關聯 ID），以篩選 NetApp Console 本機部署中的稽核記錄。 
+---
+= 在 NetApp Console 本機部署中稽核頁面行動、服務和欄
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+檢查稽核頁面中顯示哪些服務、行動和欄位，以便了解在 NetApp Console 本機部署中要篩選和調查的內容。
+
+link:task-audit-console-activity.html#audit-user-activity-from-the-audit-page["了解如何篩選稽核活動"]。
+
+
+
+[[services-in-the-audit-page]]
+[[audit-services]]
+== 稽核頁面中的服務
+
+使用 *服務* 篩選器來顯示一項服務的活動。
+
+[cols="2*"]
+|===
+| 服務 | 它顯示的內容 
+
+
+| *AP 組態管理員* | LLM 組態行動，例如更新組態。 
+
+
+| *主控台* | 主控台行動，例如預設啟用 AutoSupport。 
+
+
+| *主控台助理* | 主控台助理的工作流程以及助理採取的行動。link:task-audit-console-activity.html#review-console-assistant-workflows["了解如何審查 Console 助理工作流程"]。 
+
+
+| *儲存管理* | 儲存管理行動，例如新增工作環境。 
+
+
+| *租賃* | 身分和存取管理行動。 
+
+
+| *Webhook* | Webhook 行動，例如建立、更新、測試和刪除 Webhook。link:task-audit-console-activity.html#export-audit-logs-to-external-applications["了解如何將稽核記錄匯出至 Webhook"]。 
+|===
+
+
+[[actions-in-the-audit-page]]
+[[audit-actions]]
+== 稽核頁面中的行動
+
+使用 *行動* 篩選器顯示一個行動。找到記錄行動的服務，以便您也可以設定 *服務* 篩選器。
+
+[cols="2*"]
+|===
+| 行動 | 服務 
+
+
+| *AddWorkingEnvironment* | 儲存管理 
+
+
+| *AutoSupport 預設啟用* | 主控台 
+
+
+| *主控台助理工作流程* | 主控台助理 
+
+
+| *建立新組織* | 租戶 
+
+
+| *CreateWebhook* | Webhook 
+
+
+| *刪除 LLM 組態* | AP 組態管理員 
+
+
+| *DeleteWebhook* | Webhook 
+
+
+| *已執行儲存管理工具* | 主控台助理 
+
+
+| *測試 LLM 組態* | AP 組態管理員 
+
+
+| *TestWebhook* | Webhook 
+
+
+| *更新 LLM 組態* | AP 組態管理員 
+
+
+| *更新使用者* | 租戶 
+
+
+| *UpdateWebhook* | Webhook 
+|===
+
+
+[[columns-in-the-audit-page]]
+[[audit-columns]]
+== 稽核頁面中的欄
+
+使用表格標頭末尾的欄選擇器來顯示或隱藏欄。link:task-audit-console-activity.html#download-audit-logs-as-a-csv-file["了解如何下載稽核記錄"]。
+
+[cols="2*"]
+|===
+| 欄 | 顯示 
+
+
+| *時間* | 該行動發生時。 
+
+
+| *行動* | 所執行的行動。 
+
+
+| *服務* | 記錄該行動的服務。 
+
+
+| *資源* | 行動影響的資源。此列顯示資源名稱，如果資源沒有名稱，則顯示資源 ID。 
+
+
+| *請求 ID* | 每個稽核事件的唯一 ID。 
+
+
+| *關聯 ID* | 與 ONTAP 稽核日誌中事件相符的 ID。預設隱藏。link:task-audit-console-activity.html#trace-console-action-to-ontap["了解如何將行動追溯到 ONTAP"]。 
+
+
+| * 使用者 * | 執行該行動的使用者。 
+
+
+| *狀態* | 行動的結果。 
+|===

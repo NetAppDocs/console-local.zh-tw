@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-configure-notifications-delivery.html 
-keywords: console local, SMTP, email server, webhook,  notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
-summary: 設定 NetApp Console 本機部署的通知傳遞管道。 
+keywords: console local, SMTP, email server, webhook, webhook destination, audit logs, export audit logs, edit webhook, refresh webhook destination, remove webhook destination, notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
+summary: 設定電子郵件和 webhook 以進行警報通知和稽核日誌匯出，並在 NetApp Console 本機部署中編輯、重新整理或移除 webhook 目的地。 
 ---
-= 在 NetApp Console 本機部署中設定通知傳遞管道
+= 在 NetApp Console 本機部署中設定通知和稽核日誌的電子郵件和 Webhook 交付
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,10 +14,10 @@ summary: 設定 NetApp Console 本機部署的通知傳遞管道。
 
 
 [role="lead"]
-在 NetApp Console 本機部署中，您可以設定多個警示通知管道，包括電子郵件和 Webhook。
+在 NetApp Console 本機部署中設定電子郵件和 webhook 通道，以便警報通知和稽核日誌能夠送達處理它們的人員和工具。
 
 .所需存取權限
-超級系統管理員或組織系統管理員。link:reference-iam-predefined-roles.html["了解存取角色"]。
+超級管理員、組織管理員或控制台操作管理員。link:reference-iam-console-operations-roles.html["了解 Console 操作角色"]。
 
 預設情況下，Console 本機部署會透過其內建的通知系統顯示通知。設定其他傳遞管道可讓您以最適合您工作流程的方式接收通知。
 
@@ -83,10 +83,14 @@ SMTPS（連接埠 465）可立即建立加密連線，建議在安全性要求�
 
 設定 Webhook，以便將來自 Console 本地部署的通知傳送到其他工具或服務。您可以設定多個 Webhook，每個 Webhook 指向不同的端點。例如，一個指向 SIEM，另一個指向值班尋呼服務。
 
+Webhook 也可以接收稽核日誌。link:task-audit-console-activity.html#export-audit-logs-to-external-applications["了解如何將稽核記錄匯出至 Webhook"]。
+
 建立 Webhook 後，具有儲存管理員角色的使用者可以將其指派給特定的警告規則。例如，他們可以將關鍵警告傳送至電子郵件，同時透過 Webhook 將所有警告傳送至第三方監控工具。
 
 
-NOTE: Console 本機部署不會對 Webhook 端點強制執行存取控制。任何能夠存取端點 URL 的使用者或系統都會收到警示資料。請確保透過接收應用程式本身的存取控制機制，將對該應用程式的存取限制為已授權的使用者。
+NOTE: Console 本機部署不會對 Webhook 端點強制執行存取控制。任何能夠連線至端點 URL 的使用者或系統都會收到警報或稽核資料。請確保透過該應用程式本身的存取控制，將接收應用程式的存取限制為僅限授權的使用者。
+
+Webhook 認證資料（例如驗證標頭和權杖）會儲存在 Console 本機部署的機密保存庫中。只有擁有超級管理員或組織管理員角色的使用者才能檢視認證資料值；其他角色只能看到 Webhook 名稱、端點和傳遞狀態。輪換 Webhook 認證資料是一項手冊、由管理員發起的行動——Console 本機部署不會自動輪換認證資料。
 
 .開始之前
 確認 Console 本機部署可以透過網路存取接收應用程式，並收集該應用程式所需的端點 URL、HTTP 方法以及任何驗證或憑證詳細資訊。
@@ -98,6 +102,7 @@ NOTE: Console 本機部署不會對 Webhook 端點強制執行存取控制。任
 . 請輸入 webhook 所需的詳細資訊：
 +
 ** webhook 的描述性名稱。
+** *描述*：webhook 的用途，例如通知路由或稽核日誌路由。
 ** 接收應用程式提供的端點 URL。
 ** HTTP 方法
 ** 可選：PEM 格式的自簽名憑證。
@@ -114,3 +119,61 @@ NOTE: Console 本機部署不會對 Webhook 端點強制執行存取控制。任
 儲存 webhook 後，使用者可在支援 webhook 的位置選取該 webhook，例如警示傳送選項。link:task-alert-rules-manage.html["了解如何建立警示規則並指派用於傳送警示的 Webhook。"]
 
 
+
+每個已設定的 webhook 都會顯示其上次成功傳送時間、上次故障及錯誤總結，以及過去 24 小時的傳送成功率，以便您無需離開組態頁面即可確認 webhook 是否正常運作。
+
+
+
+[[edit-a-webhook-destination]]
+[[edit-a-webhook]]
+=== 編輯 Webhook 目的地
+
+更新 webhook 的端點、憑證、標頭或格式，以便接收應用程式能夠持續收到稽核日誌。
+
+.步驟
+. 選取 *管理 > 稽核 > Webhooks*。
+. 在 webhook 列的結尾，選擇 *……* 選單，然後選擇 *編輯目的地*。
+. 變更端點 URL、憑證、標頭或格式。
++
+您無法變更名稱或 HTTP 方法。
+
+. 若要檢查接收應用程式是否可達，請選取 *測試 webhook*。
+. 選擇 *Save*。
+
+
+.結果
+您會回到 *Webhooks* 頁面，Console 本機部署會顯示訊息 *已更新 webhook 組態。*
+
+
+
+[[refresh-a-webhook-destination]]
+=== 重新整理 webhook 目的地
+
+請重新整理 Webhook 目的地的狀態，以檢查其是否正在接收稽核日誌。*Webhooks* 頁面會顯示每個目的地的 *連線狀態*、*上次成功排隊時間* 和 *上次排隊故障*。
+
+.步驟
+. 選取 *管理 > 稽核 > Webhooks*。
+. 在 webhook 列的結尾，選擇 *……* 選單，然後選擇 *重新整理目的地*。
+
+
+.結果
+主控台本機部署顯示訊息 *已重新整理 Webhook 目的地。*，並更新目的地的狀態。
+
+
+
+[[remove-a-webhook-destination-from-audit-log-export]]
+=== 從稽核日誌匯出中移除 Webhook 目的地
+
+停止向不再使用的 webhook 目的地發送稽核日誌，但不要刪除該 webhook。
+
+
+CAUTION: 稽核日誌將立即停止傳送到目的地。即使您稍後重新新增目的地，移除目的地期間發生的事件也不會傳遞。
+
+.步驟
+. 選取 *管理 > 稽核 > Webhooks*。
+. 在 webhook 列的結尾，選擇 *……* 選單，然後選擇 *移除目的地*。
+. 在 *移除目的地* 對話方塊中，選擇 *移除*。
+
+
+.結果
+目的地不再接收稽核日誌。webhook 不會被刪除，您可以link:task-audit-console-activity.html#select-existing-webhook-destinations["再次選擇它作為目的地"]。

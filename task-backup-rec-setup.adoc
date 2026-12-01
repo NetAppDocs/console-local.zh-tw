@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: task-backup-rec-setup.html 
+keywords: backup and recovery, set up, get started, license, roles, credentials, AWS credentials, Azure credentials, Amazon S3, Azure Blob Storage, access key, service principal, data services, netapp console local 
+summary: 在 NetApp Console 本機部署中設定 NetApp Backup and Recovery，方法是新增授權、指派角色，以及新增雲端備份目標的憑證。 
+---
+= 在 NetApp Console 本地部署中設定 NetApp Backup and Recovery
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+準備 NetApp Console 本機部署，然後在服務中設定保護，以使用 NetApp Backup and Recovery 保護您的 ONTAP 工作負載。
+
+.所需存取權限
+超級管理員、組織管理員，或資料夾或機組管理員。新增授權需要超級管理員或組織管理員。link:reference-iam-predefined-roles.html["了解存取角色"]。
+
+
+
+[[license-advanced-backup-and-recovery-services-in-console-local-deployment]]
+== 授權 Console 本地部署中的進階備份與復原服務
+
+只有當您需要進階 Backup and Recovery 服務時，才需要授權。
+
+* 將授權檔案上傳至 Console 本機部署。link:task-manage-licenses.html#add-a-license["了解如何新增授權"]。
+
+
+
+
+[[control-who-can-use-backup-and-recovery-in-console-local-deployment]]
+== 控制誰可以在 Console 本地部署中使用 Backup and Recovery
+
+* 選擇與每位成員的保護職責相符的 Backup and Recovery 角色。link:reference-iam-backup-rec-roles.html["審查 Backup and Recovery 角色"]。
+* 在組織、資料夾或機組層級分配角色。link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["了解如何為成員新增存取角色"]。
+
+
+
+
+[[connect-backup-and-recovery-to-amazon-s3-or-azure-blob-storage]]
+== 將備份與還原連線至 Amazon S3 或 Azure Blob Storage
+
+如果您備份到 Amazon S3 或 Azure Blob Storage，請新增 AWS 或 Azure 憑證。Backup and Recovery 會使用它們來連線至您的備份目標。Console 本機部署不支援 Google Cloud 憑證或雲端市場訂閱。
+
+* 建立 IAM 使用者存取金鑰，然後將其新增至 Console 本機部署。link:task-adding-aws-accounts.html["了解如何新增 AWS 憑證"]。
+* 建立 Microsoft Entra 服務主體，然後將其新增至 Console 本機部署。link:task-adding-azure-accounts.html["了解如何新增 Azure 憑證"]。
+
+
+
+
+[[protect-your-ontap-workloads-with-backup-and-recovery]]
+== 使用備份和復原保護您的 ONTAP 工作負載
+
+* 在您的 ONTAP 系統上啟用備份和復原功能，即可開始保護工作負載。 https://docs.netapp.com/us-en/data-services-backup-recovery/concept-start-prereq.html#prepare-to-use-backup-and-recovery-on-netapp-console-local-deployment["準備在 NetApp Console 本機部署上使用 Backup and Recovery"^]
+

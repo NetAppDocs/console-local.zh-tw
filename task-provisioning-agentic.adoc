@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-provisioning-agentic.html 
-keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local 
-summary: 使用 AI 輔助資源配置來要求儲存設備、審查提議的計劃，並核准 NetApp Console 本地部署的變更。 
+keywords: agentic provisioning, AI-assisted provisioning, natural language, conversational provisioning, plan-and-approve, storage class, Console assistant, LLM, RBAC, netapp console local, ask, allow 
+summary: 使用 AI 輔助配置來請求儲存設備，並選擇是審查計畫還是讓它在 NetApp Console 本地部署中執行。 
 ---
 = 在 NetApp Console 本機部署中，使用 AI 輔助（代理）工作流程進行儲存資源配置
 :hardbreaks:
@@ -33,14 +33,22 @@ NOTE: 本文件說明如何將 LLM 連接至 Console 助理以啟用 AI 功能�
 
 * 請確保已為 NetApp Console 本機部署設定並啟用 LLM 整合。
 * 確保目標機組包含已探索的儲存設備系統。
-* 確保已設定儲存設備類別並將其與機組建立關聯，以便助理可以提出與類別一致的計劃。
+* 確保已設定儲存設備類別，以便助理可以提出與類別一致的計畫。
 
+
+選擇是否在助理建立 Volume、LUN 或共享之前審查計畫。當 *管理儲存設備* 設定為 *詢問* 時，請核准計畫。當 *管理儲存設備* 設定為 *允許* 時，助理會在不詢問的情況下配置工作負載。link:task-console-asst-use.html#console-assistant-capabilities["了解如何選擇 Console 助理在採取行動前何時詢問"]。
 
 .步驟
 . 開啟 NetApp Console 助手。
 . 請用簡單易懂的語言描述您的需求（例如，協定、規模、環境、效能目標以及目標機組（如適用））。
-. 審查建議方案，包括：選定的機組和目標系統部署位置（如適用）。選定或建議的儲存設備等級。將套用的關鍵設定，例如容量行為、保護排程、安全性要求以及與 QoS 相關的意圖（如有顯示）。
-. 確認或調整計劃。如果計劃選擇了非預期的等級或部署位置，請指定所需的等級、機組或約束條件，然後重新產生計劃。
-. 批准執行以資源配置工作負載。
+. 當助理顯示計畫時，請進行審查，包括：
++
+** 選定的機組和目標系統部署位置（如適用）。
+** 選定或建議的儲存設備等級。
+** 將套用的關鍵設定，例如容量行為、保護排程、安全性要求以及與 QoS 相關的意圖（如有顯示）。
+
+
+. 如果計劃選擇了非預期的等級或部署位置，請指定所需的等級、機組或約束條件，然後重新產生計劃。
+. 如果助理請求批准，請批准該計劃。
 . 在儲存設備清單中驗證已建立的資源，並確認其與預期的儲存設備類別相關聯，以便進行後續的漂移監控。
 

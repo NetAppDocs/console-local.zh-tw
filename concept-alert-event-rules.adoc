@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: concept-alert-event-rules.html 
+keywords: monitors, alert monitors, event monitors, modified defaults, storage classes, netapp console local 
+summary: 了解 NetApp Console 本機部署中的警報與事件監控，包括修改後的預設值與儲存設備類別。 
+---
+= 了解 NetApp Console 本機部署中的警示與事件監視器
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+在 NetApp Console 本機部署中，「監控」頁面為您提供 NetApp 隨附的每個警示監控和事件監控的單一檢視，以及您所做的任何自訂。
+
+.所需存取權限
+超級管理員、組織管理員或儲存設備管理員可以自訂監控。其他所有角色都可以檢視「監控」頁面。link:reference-iam-predefined-roles.html["了解存取角色"]。
+
+
+
+[[why-shipped-monitors]]
+== 為何隨附監控
+
+NetApp 會選擇、分類並版本化每個警示監控和事件監控，並將更新隨 NetApp Console 本機部署版本一起發佈。您無法從原始 ONTAP EMS 或 E 系列 MEL 訊號建立新的警示監控或事件監控。相反地，您：
+
+* 啟用或停用隨附的監控。
+* 調整具有臨界值的隨附監控上的臨界值。此臨界值適用於整個組織。
+* 請透過您的支援聯絡人，要求 NetApp 針對「監控」頁面尚未包含的狀況新增涵蓋範圍。
+
+
+這種方法可讓整個環境中的嚴重性、物件綁定和修復指南保持一致，這也意味著監控識別碼在升級過程中能保持穩定。
+
+
+
+[[tabs]]
+== 標籤頁
+
+*Monitors* 頁面將監控器組織成索引標籤，並依您選擇的服務進行篩選（*所有服務*、*Backup and Recovery*、*Console*、*E 系列*、*ONTAP 管理* 或 *StorageGRID*）：
+
+* *警報監控器*：NetApp 隨附的警報監控器。每一列會顯示警報名稱、服務、影響區域、嚴重性、警報來源和臨界值。使用 *狀態* 交換器啟用或停用監控器。
+* *已修改的預設值*：設定與 NetApp 預設值不同的警告監控器。每一行顯示警告名稱、服務、嚴重性、警告來源、預設值和臨界值。
+* *儲存設備類別*：警示監控器的唯讀檢視，Console 本機部署會根據您的儲存設備類別定義自動衍生這些監控器。儲存儲存設備類別時，這些監控器會自動更新，因此您是從儲存設備類別來管理它們，而非從此索引標籤。link:concept-storage-classes.html["了解儲存設備類別"]。
+* *事件監控*：NetApp Console 本機部署及其連線服務可發出之作業事件類型的唯讀登錄檔。
+
+
+
+
+[[related-information]]
+== 相關資訊
+
+* link:concept-console-alerts.html["了解警報和事件"]
+* link:task-console-events-monitor.html["檢視事件"]
+* link:task-alert-rules-manage.html["建立和管理通知規則"]
+* link:concept-storage-classes.html["了解儲存設備類別"]
+

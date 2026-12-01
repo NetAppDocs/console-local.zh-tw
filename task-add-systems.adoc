@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-add-systems.html 
-keywords: add storage systems, ONTAP, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local 
-summary: 將儲存系統新增至 NetApp Console 本機部署。 
+keywords: add storage systems, ONTAP, StorageGRID, E-Series, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local 
+summary: 將 ONTAP、StorageGRID 和 E 系列儲存系統新增至 NetApp Console 本機部署。 
 ---
 = 將儲存系統新增至 NetApp Console 本機部署
 :hardbreaks:
@@ -14,15 +14,68 @@ summary: 將儲存系統新增至 NetApp Console 本機部署。
 
 
 [role="lead"]
-將儲存系統新增至 NetApp Console 本機部署，即可啟用對儲存基礎架構的監控、庫存管理和管理。新增儲存系統後，Console 本機部署會自動探索系統，並開始收集可用於監控和管理工作的資訊。
+將儲存系統新增至 NetApp Console 本機部署，以便您可以監控和管理儲存基礎架構。
 
-開始之前，請確保您擁有新增儲存系統的必要權限，且儲存系統可從 Console 本機部署存取。
+如果您要新增的系統已在您的組織中註冊，則新增操作將會失敗。若要改為將該系統新增至此機組，請在「系統」頁面上選取 *關聯系統*。
+
+如果 Active IQ Unified Manager 管理您要新增的叢集，您可以移轉它們以及使用者和其他支援的設定，而無需逐一新增。link:concept-aiqum-migration.html["了解如何從 Active IQ Unified Manager 移轉"] 和 link:task-aiqum-migrate-console.html["從 Active IQ Unified Manager 移轉"]。
+
+
+NOTE: 您也可以從 *Console Assistant* 面板啟動此工作。在儀表板上，選擇 *開始使用*，擴充 *建議操作* 下的 *新增系統*，然後選擇 *新增*。由於此進入點尚未限定到任何機組，因此表單中還包含一個 *機組* 欄位，您可以在其中選擇目的地機組。
+
+.開始之前
+在新增任何系統之前，請確認您有權限將系統新增至機組，且 Console 本機部署可透過 HTTPS 存取該系統。link:reference-iam-predefined-roles.html["了解存取角色"]。
+
+
+
+[[add-an-on-premises-ontap-system]]
+== 新增本地部署的 ONTAP 系統
+
+將內部部署 ONTAP 叢集新增至機組，以便 Console 本機部署可以發現並開始監控它。
+
+.開始之前
+請檢查叢集是否執行 ONTAP 9.12.1 或更新版本，因為 Console 本機部署會拒絕較早的版本。
 
 .步驟
-. 選擇 *Storage > Management*。
-. 從「範圍」下拉清單中，選擇要新增儲存系統的機組。
-. 選擇 *新增系統*。
-. 請輸入所需的儲存系統詳細資訊，包括連線資訊和憑證。
+. 選擇 *儲存設備 > 機組*，然後選擇 *系統*。
+. 選擇要新增儲存系統的機組。
+. 選取 *新增系統*，然後選取 *內部部署 ONTAP*。
+. 輸入叢集管理 FQDN 或 IP 位址、使用者名稱和密碼。
+. 使用 *核准憑證* 對話方塊來核准系統憑證：
++
+** 如果憑證無效或已過期，請選擇 *取消*，在 System Manager 中安裝有效的憑證，然後重新新增系統。或者，如果您願意承擔風險，請選擇 *不使用憑證繼續*。
+
+
+. （選用）為系統套用一個或多個標籤，以記錄業務背景，例如站台或環境。標籤會保留在系統上。只有當標籤規則使用 *套用至子物件* 時，才會為隨其探索到的 SVM 、 Volume 和 LUN 加上標籤。*標籤*區段僅在您擁有標籤使用者或標籤管理員角色時才會顯示。您只能指派已存在的標籤。如果沒有任何標籤存在，標籤管理員必須先建立標籤。如需詳細資訊，請參閱 link:task-labels-manage.html["管理標籤"] 和 link:reference-iam-labels-roles.html["了解標籤角色"]。
+. 請審查您輸入的資訊，然後選擇 *新增*。
++
+儲存系統已新增至選定的機組。Console 本地部署開始探索並監控該系統。視環境和網路連線狀況而定，系統可能需要幾分鐘才能完全顯示為代管。
+
+
+
+如果您在沒有憑證的情況下繼續操作，右側面板將顯示警告。若要稍後新增有效憑證，請在 System Manager 中安裝。在右側面板中，選取警告中的 *更新憑證* 連結。然後選取 *更新*。
+
+
+
+[[add-a-storagegrid-system]]
+== 新增 StorageGRID 系統
+
+將 StorageGRID 系統加入機組。新增後，您可以監控網格、節點和租戶的容量、效能、安全性和健全狀況資訊。您也可以在 Console 本機部署中監控 StorageGRID 警報。
+
+.開始之前
+確認 Grid Manager 使用者擁有 Root 存取或 Metrics 查詢權限，且 StorageGRID 版本受支援。如果版本不受支援，錯誤訊息會顯示支援的範圍。
+
+.步驟
+. 選擇 *儲存設備 > 機組*，然後選擇 *系統*。
+. 選擇要新增儲存系統的機組。
+. 選取 *新增系統*，然後選取 *StorageGRID*。
+. 輸入管理節點的 FQDN 或 IP 位址、使用者名稱和密碼。
+. 使用 *核准憑證* 對話方塊來核准系統憑證：
++
+** 如果憑證無效或已過期，您可以選擇 *取消*，在 Grid Manager 中安裝有效的憑證，然後重新新增系統。如需相關指示，請參閱 https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["新增自訂管理介面憑證"^]。或者，如果您願意承擔風險，請選擇 *不使用憑證繼續*。
+
+
+. （選用）將一或多個標籤套用至系統，以記錄業務背景，例如站台或環境。標籤會保留在系統上。*Labels* 區段僅在您擁有標籤使用者或標籤管理員角色時才會顯示。您只能指派已存在的標籤。如果沒有任何標籤存在，標籤管理員必須先建立標籤。如需詳細資訊，請參閱 link:task-labels-manage.html["管理標籤"] 和 link:reference-iam-labels-roles.html["了解標籤角色"]。
 . 請審查您輸入的資訊，然後選擇 *新增*。
 +
 儲存系統已新增至選定的機組。Console 本地部署開始探索並監控該系統。視環境和網路連線狀況而定，系統可能需要幾分鐘才能完全顯示為代管。
@@ -30,4 +83,91 @@ summary: 將儲存系統新增至 NetApp Console 本機部署。
 
 
 
-NOTE: 您也可以透過選擇 *Add system* 並提供所需的系統資訊，從 *Administration > Identity and access* 頁面新增儲存系統。
+
+[[update-the-certificate-for-a-storagegrid-system]]
+=== 更新 StorageGRID 系統的憑證
+
+在您新增但未包含憑證的 StorageGRID 系統上安裝有效的憑證，或更新已有憑證之系統上的憑證，以確保 Console 本機部署與 StorageGRID 之間的連線安全。
+
+如果未提供憑證而繼續操作，右側面板將顯示警告。*Enter system* 按鈕在系統處於「待處理」狀態時不會顯示，在系統處於「降級」狀態時則無法使用。
+
+具有超級管理員、組織管理員或儲存管理員角色的使用者可以從 Console 本機部署開啟 Grid Manager。.步驟 .在 *系統* 頁面上選取 StorageGRID 系統，然後在右側面板中選取 *進入系統*。.在 Grid Manager 中安裝有效的憑證。如需相關指示，請參閱 https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["新增自訂管理介面憑證"^]。
+
++ 選擇 *組態*，然後選擇 *憑證*。.選擇 *返回* 以返回 Console 本機部署。.在右側面板中，選擇警告中的 *更新憑證* 連結，或開啟選單（⋮）並選擇 *更新憑證*。然後選擇 *更新*。
+
+
+
+[[add-an-e-series-system]]
+== 新增 E 系列系統
+
+將 E 系列系統新增至機組，以便您能與其他儲存系統一起監控其容量與 Volume。
+
+.步驟
+. 選擇 *儲存設備 > 機組*，然後選擇 *系統*。
+. 選擇要新增儲存系統的機組。
+. 選擇 *新增系統*，然後選擇 *E 系列*。
+. 輸入控制器管理 IP 位址、使用者名稱和密碼。
+. （選用）為系統套用一個或多個標籤，以記錄業務背景，例如站台或環境。標籤會保留在系統上。只有當標籤規則使用 *套用至子物件* 時，才會為隨其探索到的 SVM 、 Volume 和 LUN 加上標籤。*標籤*區段僅在您擁有標籤使用者或標籤管理員角色時才會顯示。您只能指派已存在的標籤。如果沒有任何標籤存在，標籤管理員必須先建立標籤。如需詳細資訊，請參閱 link:task-labels-manage.html["管理標籤"] 和 link:reference-iam-labels-roles.html["了解標籤角色"]。
+. 請審查您輸入的資訊，然後選擇 *新增*。
++
+儲存系統已新增至選定的機組。Console 本地部署開始探索並監控該系統。視環境和網路連線狀況而定，系統可能需要幾分鐘才能完全顯示為代管。
+
+
+
+
+
+[[add-metrocluster-systems]]
+== 新增 MetroCluster 系統
+
+新增兩個 MetroCluster 合作夥伴叢集，以便查看它們之間的保護關係。
+
+.步驟
+. 選擇 *儲存設備 > 機組*，然後選擇 *系統*。
+. 選擇要新增第一個合作夥伴叢集的機組。
+. 選取 *新增系統*，然後選取 *內部部署 ONTAP*。
+. 輸入該合作夥伴叢集的叢集管理 IP 位址、使用者名稱和密碼。
+. 使用 *核准憑證* 對話方塊來核准系統憑證：
++
+** 如果憑證無效或已過期，請選擇 *取消*，在 System Manager 中安裝有效的憑證，然後重新新增系統。或者，如果您願意承擔風險，請選擇 *不使用憑證繼續*。
+
+
+. （選用）為系統套用一個或多個標籤，以記錄業務背景，例如站台或環境。標籤會保留在系統上。只有當標籤規則使用 *套用至子物件* 時，才會為隨其探索到的 SVM 、 Volume 和 LUN 加上標籤。*標籤*區段僅在您擁有標籤使用者或標籤管理員角色時才會顯示。您只能指派已存在的標籤。如果沒有任何標籤存在，標籤管理員必須先建立標籤。如需詳細資訊，請參閱 link:task-labels-manage.html["管理標籤"] 和 link:reference-iam-labels-roles.html["了解標籤角色"]。
+. 請審查您輸入的資訊，然後選擇 *新增*。
++
+主控台本機部署會新增系統，並將其識別為 MetroCluster 系統。當合作夥伴叢集尚未新增時，*Connection* 區段會顯示：「您輸入的 IP 位址屬於 MetroCluster 系統。請指定二線系統。」
+
+. 選擇 *儲存設備 > 機組*，然後選擇 *系統*。
+. 選擇要新增合作夥伴叢集的機組。
+. 選取 *新增系統*，然後選取 *內部部署 ONTAP*。
+. 輸入合作夥伴叢集的叢集管理 IP 位址、使用者名稱和密碼。
+. 使用 *核准憑證* 對話方塊來核准系統憑證：
++
+** 如果憑證無效或已過期，請選擇 *取消*，在 System Manager 中安裝有效的憑證，然後重新新增系統。或者，如果您願意承擔風險，請選擇 *不使用憑證繼續*。
+
+
+. （選用）將一或多個標籤套用至合作夥伴叢集。標籤會保留在該叢集上。與其一起探索到的 SVM 、 Volume 和 LUN ，只有在標記規則使用 *套用至子物件* 時才會加上標籤。只有在您擁有標籤使用者或標籤管理員角色時，才會顯示 *標籤* 區段。您只能指派已存在的標籤。如果沒有任何標籤存在，標籤管理員必須先建立標籤。如需詳細資訊，請參閱 link:task-labels-manage.html["管理標籤"] 和 link:reference-iam-labels-roles.html["了解標籤角色"]。
+. 請審查您輸入的資訊，然後選擇 *新增*。
++
+當該系統位於不同的機組中時，*連線*區段會顯示：「您輸入的 IP 位址屬於 MetroCluster 系統，但對應的對等站台在目前的機組中無法使用。」
+
+. 在要查看關係的機組中，選取 *新增系統*，選取二線系統，然後選取 *新增*。
++
+當兩個合作夥伴叢集位於同一個機組時，Canvas 會在它們之間顯示一條線。選取該線以查看 *MetroCluster* 關係。右側面板顯示連線狀態。
+
+. 在表格檢視中，開啟叢集的關係檢視。
++
+關係對話方塊顯示*來源名稱*和*目的地名稱*。
+
+
+
+
+NOTE: Console 本機部署不支援建立或重新設定 MetroCluster 關係，以及切換或接管作業。link:concept-ontap-metrocluster-fleet-support.html["了解 ONTAP MetroCluster 支援"]。
+
+
+
+[[related-information]]
+== 相關資訊
+
+* link:task-remove-systems.html["了解如何移除儲存系統"]
+* link:task-update-system-credentials.html["了解如何更新儲存系統認證資料"]
+

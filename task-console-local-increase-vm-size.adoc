@@ -1,0 +1,115 @@
+---
+sidebar: sidebar 
+permalink: task-console-local-increase-vm-size.html 
+keywords: increase VM size, resize VM, change deployment size, deployment size, resource profile, small, medium, large, vCPU, memory, maintenance console, vSphere, NetApp Console local deployment 
+summary: 透過在維護主控台中移至較大的部署規模，來增加 NetApp Console 本地部署虛擬機器的 CPU 和記憶體容量。 
+---
+= 增加 NetApp Console 本機部署的虛擬機器大小
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+隨著環境的成長，增加虛擬機器大小，以便 NetApp Console 本地部署能夠管理更多儲存設備系統。
+
+部署規模（某些警報稱為資源設定檔）設定了 Console 本地部署使用的 CPU 和記憶體容量，以及其管理的儲存設備系統的大致數量。
+
+
+
+[[choose-a-deployment-size]]
+== 選擇部署規模
+
+根據您計劃管理的 ONTAP、StorageGRID 和 E 系列系統的數量選擇合適的大小。虛擬機器必須至少具備您所選大小對應的虛擬 CPU 和記憶體容量。
+
+[cols="1,1,1,2"]
+|===
+| 部署規模 | 預留 vCPU | 預留記憶體容量 | 您可以管理的系統 
+
+
+| 小型 | 12 | 48 GB | 最多約 10 個系統 
+
+
+| 中 | 16 | 64 GB | 大約 10 到 40 個系統 
+
+
+| 大型（預覽） | 24 | 80 GB | 大約 40 到 80 個系統 
+|===
+實際容量取決於系統規模和工作負載。請聯絡您的 NetApp 帳戶代表以取得規模指導。
+
+
+NOTE: Large 版本作為技術預覽版提供。對於此預覽產品，NetApp 保留在正式發布前修改產品詳細資訊、內容和時間表的權利。
+
+
+
+[[before-you-begin]]
+== 開始之前
+
+請確認您的環境已準備就緒，以便大小變更一旦開始就能完成，因為您無法復原此操作。
+
+* 您只能變更為較大的大小。套用變更後，無法回復為較小的大小。
+* 小型可以移至中型或大型。中型可以移至大型。
+* 確認 ESXi 主機有足夠的未保留 CPU 和記憶體容量來支援更大的大小。link:task-install-console-local-ova.html["檢閱 VMware 主機需求"]。
+* 請確保您擁有 vCenter 權限，以編輯虛擬機器設定並存取虛擬機器 Web 控制台。
+* 取得 `maint`使用者密碼。
++
+
+NOTE: 您在部署 OVA 時設定了維護密碼。link:task-install-console-local-ova.html["了解 NetApp Console 在 VMware vCenter 中的本機部署"]。
+
+* 請安排在使用者不需要 Console 本機部署的時間進行變更。變更最多可能需要一個小時。受變更影響的服務會重新啟動，並且在變更完成之前無法使用。變更進行期間，您無法將 VM 重新開機或關閉電源。
+
+
+
+
+[[increase-the-vm-cpu-and-memory-in-vsphere]]
+== 在 vSphere 中增加 VM CPU 和記憶體容量
+
+增加較大容量所需的 vCPU 和記憶體容量，以便 VM 檢查通過，且變更可以開始。
+
+.步驟
+. 在 vSphere 用戶端中，選擇主控台本機部署虛擬機器。
+. 在 VM 上按一下滑鼠右鍵，然後選取 *Edit Settings* 。
+. 將 *CPU* 和 *記憶體容量* 值增加到至少與您所需部署規模相符的值。例如，對於中等規模，將 *CPU* 設定為 `16`，並將 *記憶體容量* 設定為 `64` GB。保留您設定的所有 CPU 和記憶體容量。
+. 選取 *OK*。
++
+您無需關閉電源或重新啟動虛擬機器。虛擬機器 Web 控制台會短暫中斷連線。結案 Web 控制台視窗並再次產品發表。
+
+
+
+
+
+[[select-a-larger-deployment-size-in-the-maintenance-console]]
+== 在維護主控台中選擇較大的部署規模
+
+套用較大的部署規模，以便 Console 本機部署服務能以增加的 CPU 和記憶體容量運作。
+
+.步驟
+. 在 vSphere 用戶端中，選擇 *產品發表 Web 控制台*。
+. 使用 `maint`使用者名稱和維護密碼登入。
+. 輸入  `1` 以開啟 *System Configuration* 選單。
+. 輸入  `4` 以選擇 *變更部署規模*。
++
+維護控制台顯示目前部署規模以及您可以進行的變更。例如，小型部署會列出 *小型到中型（最多 40 個儲存設備系統）* 和 *小型到大型（預覽版）（最多 80 個儲存設備系統）*。
+
+. 輸入您想要的變更編號。例如，輸入  `1` 以選擇 *小到中*。
+. 請閱讀免責聲明，然後輸入 `y`以繼續。
++
+維護控制台會檢查虛擬機器組態。如果虛擬機器沒有所需的 vCPU 和記憶體容量，維護控制台會顯示可用和所需的數量，然後停止運行。請在 vSphere 中更正 CPU 和記憶體容量，然後重複此步驟。
+
+. 如果維護主控台報告虛擬機器尚未取得新的 vCPU 和記憶體容量設定，請在 *立即重新整理？* 提示字元處輸入 `y`。
++
+重新整理需要幾分鐘。重新整理期間管理服務將短暫無法使用。如果您在變更 CPU 和記憶體容量後重新啟動了 VM，則不會出現提示，變更將繼續進行。
+
+. 等待維護主控台報告變更已完成。
++
+維護主控台會顯示每個服務類別的狀態，例如平台、機組管理以及備份和復原。變更完成後，它會顯示一則訊息，例如 *從小型到中型的移轉已完成*，以及  `/var/log/netapp` 中的日誌檔路徑。
+
++
+如果變更失敗，系統會重試最多一小時。如果一小時後仍然失敗，則該變更將被標記為失敗。「警示」頁面也會發出 *資源設定檔組態失敗* 警示。請聯絡 NetApp 支援人員。link:reference-vm-alerts.html#configuration-and-certificate-alerts["了解 Console 本機部署虛擬機器警報"]。
+
+. 按 Enter 鍵返回選單。
+. 確認 *變更部署大小* 功能表中的 *目前部署大小* 顯示為新的大小。
+

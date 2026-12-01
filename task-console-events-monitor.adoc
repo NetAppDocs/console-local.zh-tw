@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: task-console-events-monitor.html 
+keywords: events, events feed, event types, operational events, netapp console local 
+summary: 在 NetApp Console 本機部署中檢視即時事件動態，以查看整個資產中各個離散的操作發生情況。 
+---
+= 在 NetApp Console 本機部署中檢視事件
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+在 NetApp Console 本機部署中使用「事件」標籤，可以查看整個環境中離散操作事件的即時動態，這與「警報」標籤上顯示的有狀態警報分隔。
+
+.所需存取權限
+所有角色。僅顯示您有權檢視的資源的事件。link:reference-iam-predefined-roles.html["了解存取角色"]。
+
+事件記錄了某個時間點發生的某些事情，例如 Volume 自動調整大小或自動引擎對 Volume 執行的行動。與警報不同，事件沒有開啟或已解決狀態——在「事件」標籤上無需確認或結案任何內容。警報解決後，不會顯示為事件；它會記錄在警報本身的歷史記錄中。
+
+
+NOTE: 「事件」標籤會保留滾動 3 天的記錄。此時間範圍無法設定。超過 3 天的事件將會自動移除。
+
+
+
+[[view-the-events-feed]]
+== 檢視事件動態
+
+查看最近發生的事件，例如自動 Volume 調整大小，以了解過去 3 天內您的資源發生了哪些變化。
+
+.步驟
+. 選擇「健全狀況 > 警示 > 總覽」。
+. 選擇 *事件* 標籤。
+. 查看資訊流。每一行都顯示事件名稱、服務、來源（受影響的資源，連結到其詳細資訊）、類別和嚴重性（資訊、警告或嚴重）。
+. （選用）使用 *服務*、*類別* 或 *嚴重性* 的欄篩選器來縮小清單範圍，或使用搜尋圖示來尋找特定事件。
+. 選擇行上的來源連結以檢視受影響資源的詳細資訊。
+
+
+
+
+[[related-information]]
+== 相關資訊
+
+* link:concept-console-alerts.html["了解警報和事件"]
+* link:concept-alert-event-rules.html["了解警報和事件監控器"]
+* link:task-alerts-monitor.html["監控和調查警報"]
+* link:task-alert-rules-manage.html["建立和管理通知規則"]
+

@@ -1,0 +1,73 @@
+---
+sidebar: sidebar 
+permalink: task-iam-activate-local-admin-account.html 
+keywords: break-glass account, break glass, emergency access, directory outage, organization continuity, local admin user, local admin account, localadmin, enable local admin, activate local admin, change local admin password, NetApp Console local deployment 
+summary: 當 Active Directory 無法使用或沒有組織管理員可用時，啟用本機管理員使用者以緊急存取 NetApp Console 本機部署。 
+---
+= 為 NetApp Console 本機部署啟用本機管理員使用者
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+啟用本機管理員使用者，以便在 Active Directory 無法使用或沒有組織管理員時，保留對 NetApp Console 本機部署的緊急存取。
+
+本機管理員使用者是內建帳戶，預設為停用。任何知道其密碼的人都可以在 Active Directory 不可用時管理您的組織，因此請妥善保管密碼，並使用目錄帳戶進行日常存取。
+
+
+NOTE: 您無法對本機管理員使用者啟用多因素驗證，也不能為其指派其他角色。
+
+
+
+[[permissions-of-the-local-admin-user]]
+== 本機管理員使用者的權限
+
+本機管理員使用者的權限有限。它可以新增和管理使用者，包括為使用者新增或刪除角色。
+
+
+
+[[enable-the-local-admin-user]]
+== 啟用本機管理員使用者
+
+為本機管理員使用者設定密碼，以便內建帳戶可用於緊急存取。
+
+.所需存取權限
+超級系統管理員或組織系統管理員。
+
+.步驟
+. 選擇 *Administration > Identity and access*。
+. 選擇*成員*。
+. 在顯示 *本機管理員使用者未啟用* 的橫幅中，選擇 *啟用*。
+. 在 *啟用本機管理員使用者* 對話方塊中，輸入使用者的密碼 `localadmin`並確認。
+. 選擇 *Enable* 。
++
+本機管理員使用者出現在使用者清單中，使用者類型為 *本機*。
+
+
+
+.完成後
+* link:task-iam-manage-members-permissions.html["了解如何新增成員和分配角色"]。
+* link:task-iam-active-directory-integrate.html["了解如何與 Active Directory 整合"]。
+
+
+
+
+[[update-the-local-admin-user-password]]
+== 更新本機管理員使用者密碼
+
+變更本機管理員使用者密碼，以便只有目前需要緊急存取的人員才能使用該帳戶。
+
+.所需存取權限
+超級管理員或組織管理員。此外，如果您使用該帳戶本身登入，也可以更新本機管理員使用者的密碼。
+
+.步驟
+. 選擇 *Administration > Identity and access*。
+. 選擇*成員*。
+. 在使用者清單中，找到本機 admin 使用者，選取動作功能表 image:icon-action.png["一個由三個並排的點組成的圖示"]，然後選取 *變更密碼*。
+. 輸入本機管理員使用者的新密碼並確認。
+. 選擇 *Save*。
+

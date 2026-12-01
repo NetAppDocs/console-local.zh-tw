@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-audit-console-activity.html 
-keywords: administer, monitor, timeline, notifications, alerts, events, notification center, email, audit page, audit action 
-summary: 您可以在「稽核」頁面稽核使用者活動（包括透過 UI 和 API 啟動的活動），並監控 Console 正在執行的操作狀態，以查看是否有需要解決的問題。您可以從「稽核」頁面檢視狀態，也可以設定稽核日誌以傳送到您自己的 syslog 伺服器。 
+keywords: administer, monitor, audit log, audit logs, activity log, audit trail, who changed, compliance, request ID, CSV export, view audit logs, audit activity, auditable actions, services, search, filter, API request, Console assistant workflows, correlation ID, ONTAP audit, SIEM, Splunk, CSV, download audit logs, export audit logs, webhook, webhook destination, select destinations, deactivate destination 
+summary: 搜尋稽核日誌、審查 API 請求和 Console 助理工作流程、追蹤至 ONTAP 的行動，以及匯出 NetApp Console 本機部署中的日誌。 
 ---
-= 稽核 NetApp Console 本地部署活動
+= 在 NetApp Console 本機部署中搜尋、追蹤和匯出稽核日誌
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,61 +14,193 @@ summary: 您可以在「稽核」頁面稽核使用者活動（包括透過 UI �
 
 
 [role="lead"]
-在法規遵循審查期間記錄管理活動，以驗證存取變更並保存跨 NetApp Console 本機部署的行動記錄。
+透過搜尋、追蹤、下載和匯出稽核日誌，尋找在 NetApp Console 本機部署中變更資源的使用者，以支援事件調查和法規遵循審查。
 
 .所需角色
-超級管理員、組織管理員、資料夾和機組管理員、維運支援分析師、超級檢視器、組織檢視器或資料夾和機組檢視器。link:reference-iam-predefined-roles.html["了解存取角色"]。
-
-您可以在 Console 本機部署中檢視稽核活動，並下載稽核日誌的 CSV 檔案。
+超級管理員、組織管理員、資料夾或機組管理員、維運支援分析師、超級檢視者或組織檢視者。link:reference-iam-predefined-roles.html["了解存取角色"]。
 
 
 
+[[what-the-audit-logs-record]]
+== 稽核日誌記錄的內容
+
+稽核日誌記錄組織中的活動，包括使用者、API、服務帳戶和 Console 助理所執行的行動。
+
+主控台本機部署事件涵蓋下列類型的活動：
+
+* 身分和存取管理（IAM）：管理您的組織，例如新增使用者、建立機組和關聯資源。
+* 儲存管理：管理儲存資源，包括手冊、自動化和人工智慧輔助（代理）配置。
+* 主控台管理：管理系統設定、設定整合及其他管理工作。
+
+
+link:reference-audit-actions-services.html["了解「稽核」頁面中的服務、動作和欄位"]。
+
+
+
+[[search-and-filter-audit-activity]]
 [[audit-user-activity-from-the-audit-page]]
-== 從「稽核」頁面稽核使用者活動
+== 搜尋和篩選稽核活動
 
-在解決事件或驗證操作責任時，監控管理活動以追蹤 NetApp Console 本機部署中的變更。
+將「稽核」頁面縮小至您需要的事件範圍，例如身分識別與存取管理變更，以確認誰修改了資源並支援安全性調查。
 
-「稽核」頁面顯示使用者在組織內完成的行動。例如，您可以驗證是誰向組織新增了成員，確認使用者是否刪除了機組，或檢視使用者在組織內執行的其他儲存管理行動。
-
-稽核日誌顯示以下服務的活動：
-
-* 租戶：與管理您的組織相關的行動，例如新增使用者、建立機組和關聯資源。
-* 儲存管理：與管理儲存資源相關的行動。
-* 聯盟：與管理聯盟相關的行動，例如建立聯盟以及新增或移除聯盟組織。
-
+例如，將 *Service* 篩選器設定為 *Tenancy* 以顯示身分和存取管理行動，將 *Resource* 篩選器設定為顯示對特定資源的行動，或將 *User* 篩選器設定為顯示特定使用者帳戶的行動。
 
 .步驟
 . 選擇「管理 > 稽核」。
-. 使用表格上方的篩選器，依時間範圍、服務、行動、資源、使用者或狀態縮小稽核活動的範圍。
-
-
-稽核條目會在能夠確定使用者身分的情況下顯示執行行動的使用者。如果無法確定使用者身份，條目則會顯示使用者的 `auth0Id`，而不是其姓名。
-
-例如，您可以使用 *服務* 篩選器顯示與特定服務相關的行動，或者使用 *使用者* 篩選器顯示與特定使用者帳戶相關的行動。
-
-
-
-[[filter-audit-logs-for-identity-and-access-management-actions]]
-=== 篩選身分和存取管理動作的稽核日誌
-
-審查存取管理變更，以確認誰修改了組織資源，並支援準確的安全性調查。
-
-.步驟
-. 選擇「管理 > 稽核」。
-. 使用篩選器縮小搜尋結果範圍。選擇 *Service* ，然後選擇 *Tenancy* 。
-. 使用其他篩選條件可以進一步精簡結果。
+. 使用表格上方的篩選器，按*時間*、*服務*、*行動*、*資源*、*使用者*或*狀態*縮小活動範圍。
 +
-例如，使用 *使用者* 篩選器顯示特定使用者帳戶執行的 IAM 行動。
+當您變更篩選條件時，表格會隨之更新。
+
++
+某些欄預設為隱藏。請使用表格標題末端的欄選擇器來顯示或隱藏欄。
 
 
 
 
 
-[[download-audit-logs-from-the-audit-page]]
-=== 從「稽核」頁面下載稽核日誌
+[[review-the-api-request-for-an-action]]
+== 審查行動的 API 請求
 
-保留組織行動的獨立記錄，以支援法規遵循審查和未來的事件調查。下載的 CSV 檔案包含所有稽核日誌欄，即使您套用篩選器或變更顯示的欄。
+審查行動背後的 API 請求，以確認使用者或服務要求 Console 本機部署執行的操作。
 
 .步驟
-. 在「稽核」頁面中，選擇表格右上角的下載圖示。
+. 選擇「管理 > 稽核」。
+. 在表格中，找到行動，例如 *AddWorkingEnvironment* 或 *更新使用者*。
+. 指向該列，然後選擇該列最右側的詳細資料圖示。
++
+該列展開以顯示 API 要求，包括方法、URL 和主體。
+
+
+
+
+
+[[review-console-assistant-workflows]]
+== 審查 Console 助理工作流程
+
+在稽核表中找到 Console 助手工作流程，並審查助手採取的行動（包括系統建議），以便了解助手提出了哪些建議。
+
+稽核頁面不會列出您向 Console 助理提出的唯讀問題。
+
+.步驟
+. 選擇「管理 > 稽核」。
+. 在表格中，找到 *主控台助理工作流程* 列。
++
+若要縮小表格範圍，請將 *Service* 設定為 *Console Assistant* 或將 *行動* 設定為 *Console assistant 工作流程*。
+
+. 選取列旁邊的箭頭。
++
+工作流程展開以顯示助手採取的行動，例如 *執行儲存管理工具*。
+
+. 若要審查行動的詳細資訊，請將游標指向其所在的列，然後選擇該列最右側的詳細資訊圖示。
+
+
+
+
+[[trace-an-action-in-netapp-console-local-deployment-to-ontap-with-a-correlation-id]]
+[[trace-console-action-to-ontap]]
+== 使用關聯 ID 追蹤 NetApp Console 本機部署至 ONTAP 的行動
+
+尋找 ONTAP 系統變更背後的使用者和稽核事件，並在稽核日誌和 ONTAP 稽核日誌中進行比對。
+
+每個作業都有一個關聯 ID。相同的 ID 會出現在稽核事件和 ONTAP 稽核日誌中，而且 Console 本機部署會將其新增至該作業所建立或更新之 ONTAP 物件的註解中。兩個稽核日誌都會指出執行該作業的使用者，而非一般使用者。在您的安全性資訊與事件管理（SIEM）工具（例如 Splunk）中使用該 ID，以建立該作業的單一時間軸。
+
+例如，當您建立名為 `vol_01` 的 Volume 時，稽核事件和 `vol_01`註解會顯示相同的 ID，例如 `correlationId:8bcf2f56-a56f-4e24-bd62-55aeed13b74f`。
+
+.步驟
+. 選擇「管理 > 稽核」。
+. 在表格中尋找要追蹤的事件。
+. 使用表格標題末端的欄位選擇器顯示 *關聯 ID* 欄，然後複製事件的 ID。
++
+*關聯 ID* 欄預設為隱藏。您無法依關聯 ID 篩選表格，但 CSV 檔案和 API 包含此欄。
+
+. 在您的 SIEM 工具或 ONTAP 稽核日誌中，搜尋  `correlationId:<ID>`，並將  `<ID>` 替換為複製的 ID。link:https://docs.netapp.com/us-en/ontap/system-admin/ontap-implements-audit-logging-concept.html["了解 ONTAP 稽核記錄"^]。
+
+
+
+NOTE: Console 本機部署在建立或更新物件時，會保留現有註解文字並新增關聯 ID。讀取或刪除物件時，不會變更註解。
+
+
+
+[[download-audit-logs-as-a-csv-file]]
+== 將稽核日誌下載為 CSV 檔案
+
+保留組織行動的獨立記錄，用於法規遵循審查和事件調查。
+
+.步驟
+. 選擇「管理 > 稽核」。
+. 套用篩選條件，尋找要下載的事件。
+. 選擇表格上方的下載圖示。
++
+CSV 檔案包含符合您篩選條件的事件，並包含所有欄位。
+
+
+
+
+
+[[export-audit-logs-to-external-applications]]
+== 將稽核日誌匯出到外部應用程式
+
+將稽核日誌匯出到應用程式，以便在組態變更或其他已記錄的行動需要注意時通知您的團隊或啟動審查工作流程。
+
+
+
+[[create-a-webhook-destination]]
+=== 建立 Webhook 目的地
+
+建立第一個 webhook 目的地，以便外部應用程式可以回應已記錄的活動。
+
+.步驟
+. 選取 *管理 > 稽核 > Webhooks*。
+. 選擇 *設定 webhook*。
++
+此按鈕僅在不存在任何 Webhook 時顯示。如果存在 Webhook，請改為選擇它們作為目的地。
+
+. 輸入接收應用程式的詳細資料，測試 webhook，然後儲存。link:task-console-configure-notifications-delivery.html#configure-a-webhook["了解如何設定 Webhook"]。
+
+
+.結果
+您會回到 *Webhooks* 頁面，新的 webhook 將顯示在表格中，並標記為已啟用。
+
+
+
+[[select-existing-webhook-destinations]]
+=== 選擇現有 webhook 目的地
+
+將稽核日誌匯出到已有 webhook 的應用程式，以便其工作流程可以根據記錄的活動採取行動。
+
+.步驟
+. 選取 *管理 > 稽核 > Webhooks*。
+. 選擇 *選擇目的地*。
+. 選取您要使用的每個 webhook 目的地旁邊的核取方塊。
+. 確認您的選擇。
+
+
+.結果
+選定的 Webhook 會顯示在 Webhook 目的地表格中。
+
+
+
+[[deactivate-a-webhook-destination]]
+=== 停用 webhook 目的地
+
+當應用程式的工作流程不再需要稽核日誌時，停止向其匯出稽核日誌。
+
+.步驟
+. 選取 *管理 > 稽核 > Webhooks*。
+. 在目的地的列中，關閉 *啟用* 開關。
+
+
+.結果
+Console 本機部署停止將稽核日誌匯出至目的地。
+
+
+
+[[edit-refresh-or-remove-a-webhook-destination]]
+=== 編輯、重新整理或移除 webhook 目的地
+
+變更 webhook 目的地、檢查其傳送狀態，或停止將稽核日誌傳送給它。
+
+* link:task-console-configure-notifications-delivery.html#edit-a-webhook["編輯 Webhook 目的地"]
+* link:task-console-configure-notifications-delivery.html#refresh-a-webhook-destination["重新整理 webhook 目的地"]
+* link:task-console-configure-notifications-delivery.html#remove-a-webhook-destination-from-audit-log-export["從稽核日誌匯出中移除 Webhook 目的地"]
 

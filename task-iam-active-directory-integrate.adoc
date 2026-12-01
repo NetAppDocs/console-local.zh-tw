@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-active-directory-integrate.html 
-keywords: AD, Active Directory, LDAP, directory services, directory users, authentication, user management, netapp console 
-summary: 將 NetApp Console 本機部署與 Active Directory 整合，以實現基於目錄的登入和使用者查找。 
+keywords: AD, Active Directory, LDAP, LDAPS, directory services, directory users, federated groups, domain controller, high availability, search base, UPN, bind DN, authentication, user management, netapp console 
+summary: 連線 Active Directory，以便目錄使用者登入 NetApp Console 本機部署，並將備份網域控制器與搜尋基礎的範圍限定在您的 OU。 
 ---
 = 將 NetApp Console 本機部署與 Active Directory 整合
 :hardbreaks:
@@ -14,19 +14,14 @@ summary: 將 NetApp Console 本機部署與 Active Directory 整合，以實現�
 
 
 [role="lead"]
-將 NetApp Console 本機部署與 Active Directory 整合，以實現基於目錄的登入和使用者查找。使用目錄服務驗證使用者，然後在 NetApp Console 本機部署中為這些使用者指派存取權限。
+連接 Active Directory，以便目錄使用者使用其現有憑證登入 NetApp Console 本機部署。
 
 .所需存取權限
-超級系統管理員或組織系統管理員。link:reference-iam-predefined-roles.html["了解存取角色"]。
-
-當您與 Active Directory 整合時，Console 本機部署會透過您現有的目錄對使用者進行驗證。新增目錄使用者後，請為其指派 Console 存取角色，以控制該使用者可以存取的內容。
-
-Active Directory 整合還可以透過將您現有的控制、稽核追蹤和政策套用至 Console 本機部署存取，協助您滿足法規遵循要求。
+超級管理員、組織管理員或聯盟管理員。link:reference-iam-predefined-roles.html["了解存取角色"]。
 
 [NOTE]
 ====
-* Active Directory 整合不會建立聯合群組、不會同步目錄群組分配，也不會自動授予存取權限。管理員仍需在 Console 本機部署中將目錄使用者新增至組織並指派角色。
-* 一次只能支援一個 Active Directory 整合。整合設定完成後，*新增整合* 按鈕將會停用。若要切換到其他目錄，請先停用或刪除現有整合。
+* Console 本機部署一次僅支援一個 Active Directory 整合。設定整合後，Console 本機部署將停用 *Connect Active Directory* 按鈕。
 * 目錄使用者不設定或使用多因素驗證 （MFA）。Console 本機部署僅支援本機使用者的 MFA。link:task-manage-member-security.html["了解如何管理成員安全性設定"]。
 
 
@@ -36,51 +31,84 @@ Active Directory 整合還可以透過將您現有的控制、稽核追蹤和政
 [[before-you-begin]]
 == 開始之前
 
-在與 Active Directory 整合之前，請確認您已具備下列條件：
+收集您的目錄詳細資訊並確認網路存取，以便連線測試可以連線至您的網域控制器。
 
-* 一個 Active Directory 網域和可用於查詢目錄的認證資料
-* LDAP 伺服器位址和目錄樹的基本可分辨名稱 (DN)
-* 從 Console 本機部署透過連接埠 389 （LDAP） 或 636 （LDAPS） 對 LDAP 伺服器進行網路存取
-* 如果您打算使用 LDAPS，則需要 SSL/TLS 憑證。
+* 主要網域控制器與任何備份網域控制器的主機名稱、完整網域名稱（FQDN）或 IP 位址
+* 可以查詢目錄的帳戶的使用者主體名稱（UPN）或 Bind DN，以及密碼
+* 包含您的使用者和群組的組織單位（OU）的辨識名稱（DN）（如果您想要將搜尋範圍限制在特定的組織單位（OU）內）
+* 透過連接埠 636 （LDAPS） 或 389 （LDAP） 從 Console 本機部署到您的網域控制器的網路存取
+* 您的 LDAP 伺服器使用的 SSL/TLS 憑證，因為預設已選取 *使用 SSL/TLS*
 
+
+
+
+[[connect-active-directory]]
+== 連線 Active Directory
+
+將 Console 本機部署連線至您的網域控制器和搜尋基底，以便找到您計畫新增的使用者和群組。
 
 .步驟
 . 選擇 *Administration > Identity and access*。
-. 選擇 *Directory services* 以開啟 Federations 頁面。
-. 選擇 *Add integration*。
-. 請輸入您的 Active Directory 伺服器的連線詳細資訊：
+. 選擇*目錄服務*。
+. 選取 *連線 Active Directory*。
+. 在「網域控制器」部分，輸入連線詳細資料：
 +
-** 整合的描述性名稱。
-** *LDAP 主機*：LDAP 伺服器的主機名稱或 IP 位址。如果有多台伺服器，請輸入主伺服器。
-** 連接埠：LDAP 使用 389，LDAPS 使用 636。
+** 連線的名稱。
+** 主網域控制器：主網域控制器的主機名稱、FQDN 或 IP 位址。
+** 可選：備份網域控制器。選取 *新增網域控制器*，然後輸入其主機名稱、FQDN 或 IP 位址。當主要網域控制器無回應時，Console 本機部署會嘗試下一個網域控制器。
+** *使用 SSL/TLS*：預設為選取，這會在連接埠 636 上使用 LDAPS。請確認您的 LDAP 伺服器支援 LDAPS，且 Console 本機部署可以存取所需的憑證。若要改用連接埠 389 上的 LDAP，請清除核取方塊。
 ** 連線逾時時間，單位為毫秒。預設值為 1000 毫秒。
 
 
-. 選擇 *Use SSL/TLS* 以使用 LDAPS。請確認您的 LDAP 伺服器支援 LDAPS，且 Console 可以存取所需的憑證。
-. 測試連線。如果連線失敗，請檢查 LDAP 主機、連接埠、網路連線以及 SSL/TLS 憑證。
-. 測試成功後，輸入目錄和使用者詳細資料：
+. 選擇 *測試連線*。如果測試失敗，請檢查 LDAP 主機、連接埠、網路連線和 SSL/TLS 憑證。
+. 在 *目錄驗證* 部分，輸入可以查詢您的目錄的帳戶的使用者主體名稱（UPN）或 Bind DN，以及該帳戶的密碼。
+. 選擇 *Authenticate* 。
+. 在 *搜尋基準* 區段中，指定 Console 本機部署在 Active Directory 中尋找使用者和群組的位置：
 +
-** *基本 DN 連結*：輸入此應用程式將用於連接到目錄的 LDAP/AD 帳戶的連結 DN，並輸入該帳戶的連結認證資料（密碼）。Console 使用這些詳細資訊連結到 LDAP 並驗證連線。
-** *使用者 DN*：具有查詢目錄權限的使用者帳戶。例如， `CN=ldap-reader,OU=Service Accounts,DC=example,DC=com`。
+** *使用者搜尋基準*：Console 本機部署會填入網域的根目錄。若要將搜尋範圍限制在特定組織單元（OU）內，請將其替換為使用者帳戶所在的 OU 或 Container 的 DN。例如， `OU=Users,DC=example,DC=com`。若要新增其他 OU，請選擇 *新增使用者搜尋基準*。
+** *群組搜尋基準*：選用。輸入群組所在的組織單元（OU）或 Container 的 DN。若要新增其他 OU，請選取 *新增群組搜尋基準*。
 
 
-. 選擇 *Add* 以儲存整合。
+. 選擇 *尋找* 以確認搜尋基礎是否能找到您期望的使用者或群組。
+. 選取 *連線* 以儲存整合。
 
 
 .完成後
-儲存整合後，將目錄使用者新增至您的組織並指派角色。您必須設定並啟用至少一個 Active Directory 整合，然後才能新增目錄使用者。link:task-iam-manage-members-permissions.html["了解如何新增目錄使用者和指派角色"]。
+* 將目錄使用者和聯合群組新增至您的組織並指派角色。當聯合群組位於您設定的搜尋基礎中時，您可以為其指派角色。目錄使用者會顯示在 *成員* 頁面上，使用者類型為 *遠端*。link:task-iam-manage-members-permissions.html["了解如何新增目錄使用者和聯合群組並指派角色"]。
+* 啟用本機管理員使用者，以便在 Active Directory 無法使用時仍能保持緊急存取。link:task-iam-activate-local-admin-account.html["了解如何啟用本機管理員使用者"]。
+
+
+
+
+[[update-an-active-directory-integration]]
+== 更新 Active Directory 整合
+
+當您的目錄發生變更時，請更新您的 Active Directory 整合，以便目錄使用者可以繼續登入。
+
+.步驟
+. 選擇 *Administration > Identity and access*。
+. 選擇*目錄服務*。
+. 在整合清單中，找到該整合並選擇該行的操作選單 image:icon-action.png["一個由三個並排的點組成的圖示"]
+. 選擇 *Edit*。
+. 變更您需要的設定，例如備份網域控制器、憑證、SSL/TLS 設定、逾時或搜尋基準。您無法變更主網域控制器。
+. 選擇 *測試連線*，然後選擇 *驗證*。每次編輯後都必須重新進行測試和驗證。
+. 儲存變更。
+
+
+
+NOTE: 若要使用不同的主要網域控制器，請刪除整合，然後新增一個。link:task-iam-active-directory-integrate.html#delete-an-active-directory-integration["了解如何刪除 Active Directory 整合"]。
 
 
 
 [[disable-or-enable-an-active-directory-integration]]
 == 停用或啟用 Active Directory 整合
 
-停用整合可以暫時中止基於目錄的驗證，而不會刪除組態。停用目錄服務後，目錄使用者將無法透過目錄登入。
+停用整合以暫時暫停基於目錄的登入，而不刪除組態。
 
 .步驟
 . 選擇 *Administration > Identity and access*。
-. 選擇 *Directory services* 以開啟 Federations 頁面。
-. 在整合清單中，找到該整合並選擇該列的行動選單。
+. 選擇*目錄服務*。
+. 在整合清單中，找到該整合並選擇該行的操作選單 image:icon-action.png["一個由三個並排的點組成的圖示"]
 . 選擇「停用」可暫停整合，選擇「啟用」可還原整合。
 
 
@@ -89,11 +117,14 @@ Active Directory 整合還可以透過將您現有的控制、稽核追蹤和政
 [[delete-an-active-directory-integration]]
 == 刪除 Active Directory 整合
 
-刪除整合將永久移除目錄服務組態。刪除前，請審查與該整合關聯的目錄使用者的任何警告，因為他們的存取將受到影響。
+刪除整合將永久移除目錄服務組態。
+
+
+NOTE: 在刪除整合之前，請先從 Console 本機部署中刪除目錄使用者。否則，這些使用者將成為孤立狀態且無法登入 link:task-iam-manage-roles.html#remove-a-member-from-your-organization["了解如何刪除成員"]。
 
 .步驟
 . 選擇 *Administration > Identity and access*。
-. 選擇 *Directory services* 以開啟 Federations 頁面。
-. 在整合清單中，找到該整合並選擇該列的行動選單。
+. 選擇*目錄服務*。
+. 在整合清單中，找到該整合並選擇該行的操作選單 image:icon-action.png["一個由三個並排的點組成的圖示"]
 . 選取*刪除*並確認刪除。
 

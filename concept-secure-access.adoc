@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-secure-access.html 
 keywords: security, access control, MFA, multi-factor authentication, AD, Active Directory, LDAP, LDAPS, directory services, authentication, zero trust, secure access governance, reduce attack surface, netapp console local 
-summary: 了解 NetApp Console 本機部署中可用的安全性選項，包括 Active Directory 整合和多因素驗證。 
+summary: 了解 HTTPS 憑證、Active Directory 整合和多因素驗證如何確保對 NetApp Console 本機部署的存取安全。 
 ---
 = 了解如何安全存取 NetApp Console 本機部署
 :hardbreaks:
@@ -14,7 +14,16 @@ summary: 了解 NetApp Console 本機部署中可用的安全性選項，包括 
 
 
 [role="lead"]
-NetApp Console 本機部署提供多層安全性，以保護您的儲存管理環境並控制誰可以存取它。
+使用 NetApp Console 本機部署中的安全性層來保護您的儲存管理環境，並控制誰可以存取它。
+
+
+
+[[use-a-ca-signed-https-certificate-for-console-access]]
+== 使用 CA 簽署的 HTTPS 憑證來存取 Console
+
+NetApp Console 本機部署預設使用自我簽署憑證進行 HTTPS 存取。如果您的組織需要 CA 簽署憑證，您可以安裝憑證或續約現有憑證。
+
+link:task-install-ca-cert.html["安裝或續約由 CA 簽署的 HTTPS 憑證"]。
 
 
 
@@ -56,4 +65,10 @@ link:task-user-settings.html["為 NetApp Console 本機部署啟用 MFA"]。
 
 追蹤 NetApp Console 本機部署中的所有使用者活動（包括 API 和服務帳戶使用者），以進行法規遵循和安全性調查。
 
+使用 webhook 將稽核記錄交付至設定為通知您的團隊或啟動後續工作流程的外部應用程式。
+
 link:task-audit-console-activity.html["查看 NetApp Console 本機部署的稽核日誌"]。
+
+如果您的角色允許您檢視「稽核」頁面，請尋找 Console 助理工作流程並審查其系統建議。link:task-audit-console-activity.html#review-console-assistant-workflows["審查 Console 助理工作流程"]。
+
+link:reference-audit-actions-services.html["了解「稽核」頁面中的服務、動作和欄位"]。

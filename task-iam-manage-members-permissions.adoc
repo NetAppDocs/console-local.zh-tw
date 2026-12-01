@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-manage-members-permissions.html 
-keywords: user, directory user, directory users, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services 
-summary: 新增成員並指派角色，以便在組織資源層級的不同層級提供權限。 
+keywords: user, local user, directory user, directory users, federated group, federated groups, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services, onboard user, onboard users, assign role to Active Directory group, service account client secret 
+summary: 透過在組織、資料夾或機組層級新增使用者、服務帳戶和聯合群組並指派角色，一步即可授予存取。 
 ---
-= 將成員新增至您的 NetApp Console 本機部署組織
+= 在 NetApp Console 本機部署中新增成員並指派角色
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,7 +14,7 @@ summary: 新增成員並指派角色，以便在組織資源層級的不同層�
 
 
 [role="lead"]
-將成員新增至您的 NetApp Console 本機部署組織，並指派角色，以在組織、資料夾或機組層級為使用者、服務帳戶和目錄使用者授予存取。
+在新增成員時指派角色，即可授予成員在組織、資料夾或機組中所需的存取。
 
 .所需存取權限
 超級管理員、組織管理員或資料夾/機組管理員（針對他們所管理的資料夾和機組）。link:reference-iam-predefined-roles.html["了解存取角色"]。
@@ -24,22 +24,21 @@ summary: 新增成員並指派角色，以便在組織資源層級的不同層�
 [[before-you-begin]]
 == 開始之前
 
+準備好資料夾、機組和資源，以便每個成員都能獲得適當範圍的存取權。
+
 * 建立與您的組織相符的資料夾和機組層級結構。link:task-iam-manage-folders-fleets.html["學習如何使用資料夾和機組來組織資源"]。
 * 在指派成員存取之前，請先將資源與正確的機組關聯起來。link:task-iam-manage-resources.html["了解如何管理資料夾和機組中的資源"]。
-* 如果要新增目錄用戶，請先整合目錄服務。link:task-iam-active-directory-integrate.html["了解如何與您的目錄服務整合"]。
 
 
 
 
-[[understand-how-access-is-granted-in-netapp-console-local-deployment]]
-== 了解如何在 NetApp Console 本機部署中授予存取權
+[[choose-the-scope-for-each-role]]
+== 選擇每個角色的範圍
 
-NetApp Console 使用角色型存取控制 （RBAC） 來管理權限。為成員指派角色以提供所需的存取。每個角色定義了對特定資源的允許操作。
+請謹慎選擇指派範圍，確保每個成員只能存取其所需的位置。
 
-請注意以下關於在 NetApp Console 本機部署中授予存取的事項：
-
-* 您必須明確地將每個使用者新增至您的組織中，並指派至少一個角色，然後該使用者才能存取資源。
-* 在組織或資料夾層級指派的角色會由子作用域繼承，因此請謹慎選擇指派範圍，以便僅在需要時才授予成員存取權限。link:concept-iam-rbac.html#role-inheritance["了解 NetApp Console 本地部署中的角色繼承"]。
+* 您必須明確地將每個成員新增至您的組織，並指派至少一個角色，然後該成員才能存取資源。
+* 您在組織或資料夾層級指派的角色會由子作用域繼承link:concept-iam-rbac.html#role-inheritance["了解 NetApp Console 本地部署中的角色繼承"]。
 
 
 
@@ -48,48 +47,41 @@ NetApp Console 使用角色型存取控制 （RBAC） 來管理權限。為成�
 [[add-members]]
 == 為您的組織新增成員
 
-NetApp Console 支援三種類型的成員：使用者帳戶、目錄使用者和服務帳戶。
+在同一頁面上新增每位成員並指派他們的第一個角色。
 
 
-NOTE: 您必須先設定電子郵件伺服器以搭配 Console 本機部署使用，才能新增使用者。link:task-console-configure-notifications-delivery.html["學習如何設定郵件伺服器。"]
+NOTE: 在新增成員之前，請設定電子郵件伺服器，因為 Console 本機部署會透過它傳送邀請。若要新增目錄使用者或群組，也請整合您的目錄服務。link:task-console-configure-notifications-delivery.html#configure-an-email-server["了解如何設定電子郵件伺服器"]。link:task-iam-active-directory-integrate.html["了解如何與您的目錄服務整合"]。
 
-目錄使用者透過整合目錄服務進行驗證，但您仍需在 Console 本機部署中個別新增每個目錄使用者並指派角色。直接在 Console 中建立服務帳戶。
-
-所有成員必須至少明確指派一個角色，才能存取 Console 本機部署。
-
-新增成員時，選擇成員需要存取的組織、資料夾或機組，並指派他們需要的初始角色。
+目錄使用者和聯合群組透過整合目錄服務進行驗證，但您仍然必須個別新增每一個，並在 Console 本機部署中指派角色。
 
 
 
-[[add-a-user-account]]
-=== 新增使用者帳戶
+[[add-a-local-user]]
+=== 新增本機使用者
 
-您必須擁有組織管理員、資料夾管理員或機組管理員角色，才能將使用者新增至組織、資料夾或機組，以便他們可以存取資源。
+新增本機使用者，以便隊友可以登入 Console 本機部署，並使用其角色允許的資源。
 
 .步驟
 . 選擇 *Administration > Identity and access*。
 . 選擇*成員*。
-. 選擇 *Add a member*。
-. 對於「成員類型」，請保持選取「使用者」。
-. 對於 *User's email*，請輸入與使用者建立的登入名稱關聯的使用者信箱位址。
-. 使用「選擇組織、資料夾或機組」部分來選擇成員需要存取的位置。
-+
-請注意下列事項：
-
+. 選取 *新增使用者*。
+. 針對 *成員類型*，請選擇 *本機使用者*。
+. 請輸入使用者的姓名和電子郵件地址。
+. 在「選擇資源」面板中，選擇成員需要存取的組織、資料夾或機組。
 +
 ** 您只能選擇您擁有權限的資料夾和機組。
-** 選擇組織或資料夾時，即授予該成員對其所有內容的存取權限。
-** 您只能在組織層級指派*Organization admin*角色。
+** 當您選擇組織或資料夾時，該成員將獲得其中所有內容的角色。
 
 
-. *選取類別*，然後選取*角色*，賦予成員對您選擇的組織、資料夾或機組所需的初始權限。
+. 在 *選擇角色* 面板中，選擇一個或多個角色，賦予成員在您所選資源上所需的權限。使用 *依角色名稱搜尋* 來尋找角色。link:reference-iam-predefined-roles.html["了解存取角色"]。
+. 選擇 *新增角色*。
 +
-link:reference-iam-predefined-roles.html["了解存取角色"]。
+資源和角色顯示在「已選角色」表中。
 
-. 若要授予對更多資料夾、機組或角色的存取，請選擇 *新增角色*，選擇資料夾、機組或角色類別，然後選擇角色。
+. 選用：若要授予成員存取更多資源或在其他資源上擔任其他角色的權限，請再次選取資源和角色，然後選取 *新增角色*。
 . 選擇 *Add* 。
 +
-Console 會透過電子郵件向使用者發送操作說明。
+Console 本機部署會透過電子郵件向使用者傳送設定密碼的說明。
 
 
 
@@ -98,68 +90,94 @@ NOTE: 本地使用者邀請連結為一次性使用，有效期限為 7 天。�
 
 
 
-[[add-a-service-account]]
-[[service-account]]
-=== 新增服務帳戶
+[[add-a-directory-user-from-active-directory]]
+[[add-a-directory-user]]
+=== 從 Active Directory 新增目錄使用者
 
-當您需要自動化任務或安全地連線至 Console API 時，請新增服務帳戶。建立帳戶後，複製其用戶端 ID 和用戶端金鑰，以供整合使用。
+授予 Active Directory 使用者第一個角色，以便他們可以使用您指派的資源。
 
 .步驟
 . 選擇 *Administration > Identity and access*。
 . 選擇*成員*。
-. 選擇 *Add a member*。
-. 對於「成員類型」，請選擇「服務帳戶」。
-. 請輸入服務帳戶的名稱。
-. 使用「選擇組織、資料夾或機組」部分來選擇服務帳戶需要存取的位置。
+. 選取 *新增使用者*。
+. 針對 *成員類型*，請選取 *目錄使用者*。
+. 請輸入目錄使用者的電子郵件地址。該地址必須與您目錄中的電子郵件地址一致。
+. 在「選擇資源」面板中，選擇成員需要存取的組織、資料夾或機組。
 +
-請注意下列事項：
-
-+
-** 您只能從您擁有權限的資料夾和機組中進行選擇。
-** 選擇組織或資料夾後，該成員將獲得對其所有內容的存取權限。
-** 您只能在組織層級指派*Organization admin*角色。
+** 您只能選擇您擁有權限的資料夾和機組。
+** 當您選擇組織或資料夾時，該成員將獲得其中所有內容的角色。
 
 
-. 選擇一個 *Category*，然後選擇一個 *Role*，為服務帳戶授予對您選擇的組織、資料夾或機組所需的初始權限。
+. 在 *選擇角色* 面板中，選擇一個或多個角色，賦予成員在您所選資源上所需的權限。使用 *依角色名稱搜尋* 來尋找角色。link:reference-iam-predefined-roles.html["了解存取角色"]。
+. 選擇 *新增角色*。
 +
-link:reference-iam-predefined-roles.html["了解存取角色"]。
+資源和角色顯示在「已選角色」表中。
 
-. 若要授予對更多資料夾、機組或角色的存取，請選擇 *新增角色*，選擇資料夾、機組或角色類別，然後選擇角色。
-. 下載或複製用戶端 ID 和用戶端金鑰。
+. 選用：若要授予成員存取更多資源或在其他資源上擔任其他角色的權限，請再次選取資源和角色，然後選取 *新增角色*。
+. 選擇 *Add* 。
+
+
+
+
+[[add-a-service-account]]
+[[service-account]]
+=== 新增服務帳戶
+
+新增服務帳戶，以便自動化與整合能夠僅使用您授予的角色呼叫 Console 本機部署 API。
+
+.步驟
+. 選擇 *Administration > Identity and access*。
+. 選擇*成員*。
+. 選取 *新增使用者*。
+. 針對 *成員類型*，請選取 *服務帳戶*。
+. 請輸入服務帳戶的名稱。名稱最多可包含 40 個字元：字母、數字、底線（_）、句點（.）和連字號（-）。
+. 在「選擇資源」面板中，選擇成員需要存取的組織、資料夾或機組。
 +
-Console 只會顯示一次用戶端金鑰。請妥善複製保存；如果遺失，您可以稍後重新建立。
+** 您只能選擇您擁有權限的資料夾和機組。
+** 當您選擇組織或資料夾時，該成員將獲得其中所有內容的角色。
+
+
+. 在 *選擇角色* 面板中，選擇一個或多個角色，賦予成員在您所選資源上所需的權限。使用 *依角色名稱搜尋* 來尋找角色。link:reference-iam-predefined-roles.html["了解存取角色"]。
+. 選擇 *新增角色*。
++
+資源和角色顯示在「已選角色」表中。
+
+. 選用：若要授予成員存取更多資源或在其他資源上擔任其他角色的權限，請再次選取資源和角色，然後選取 *新增角色*。
+. 選擇 *Add* 。
+. 複製或下載用戶端 ID 和用戶端金鑰。
++
+控制台本機部署只會顯示一次用戶端密碼。請安全地複製它；如果遺失，您可以稍後重新建立。
 
 . 選擇*關閉*。
 
 
 
 
-[[add-a-directory-user-to-your-organization]]
-== 將目錄使用者新增至您的組織
+[[add-a-federated-group-from-active-directory]]
+[[add-a-federated-group]]
+=== 從 Active Directory 新增聯合群組
 
-從整合目錄服務中新增使用者並授予其初始角色。例如，從 Active Directory 新增一位新的儲存設備工程師，並為其指派 `Production-US-East`機組的 Storage admin 角色，以便能夠在該機組運作。
+授予 Active Directory 群組的成員第一個角色，以便他們可以使用您指派的資源。
 
-必須先設定目錄服務，然後才能新增目錄使用者。link:task-iam-active-directory-integrate.html["了解如何與您的目錄服務整合"]。
+角色是累加的。如果一個目錄使用者擁有自己的角色，並且屬於一個擁有角色的聯合群組，那麼當他登入時，他將同時獲得這兩個角色。
 
 .步驟
 . 選擇 *Administration > Identity and access*。
 . 選擇*成員*。
-. 選擇 *Add a member*。
-. 對於「成員類型」，選擇「目錄使用者」。
-. 在「使用者信箱」欄中，輸入您要新增的目錄使用者的電子郵件地址。此電子郵件地址必須與該使用者在您的目錄中的登入電子郵件地址一致。
-. 使用「選擇組織、資料夾或機組」部分來選擇目錄使用者需要存取的位置。
+. 選取 *新增使用者*。
+. 針對 *成員類型*，請選取 *聯合群組*。
+. 輸入要新增的 Active Directory 群組名稱。此名稱必須與目錄中該群組登入相關聯的名稱一致。
+. 在「選擇資源」面板中，選擇成員需要存取的組織、資料夾或機組。
 +
-請注意下列事項：
+** 您只能選擇您擁有權限的資料夾和機組。
+** 當您選擇組織或資料夾時，該成員將獲得其中所有內容的角色。
 
+
+. 在 *選擇角色* 面板中，選擇一個或多個角色，賦予成員在您所選資源上所需的權限。使用 *依角色名稱搜尋* 來尋找角色。link:reference-iam-predefined-roles.html["了解存取角色"]。
+. 選擇 *新增角色*。
 +
-** 您只能從您擁有權限的資料夾和機組中進行選擇。
-** 選擇組織或資料夾後，該成員將獲得對其所有內容的存取權限。
-** 您只能在組織層級指派*Organization admin*角色。
+資源和角色顯示在「已選角色」表中。
 
-
-. 選擇一個 *Category*，然後選擇一個 *Role*，賦予目錄使用者對所選組織、資料夾或機組所需的初始權限。
-+
-link:reference-iam-predefined-roles.html["了解存取角色"]。
-
-. 若要授予使用者對其他資料夾、機組或角色的額外存取，請選取 *Add role*，選擇資料夾或機組、角色類別，然後選取角色。
+. 選用：若要授予成員存取更多資源或在其他資源上擔任其他角色的權限，請再次選取資源和角色，然後選取 *新增角色*。
+. 選擇 *Add* 。
 

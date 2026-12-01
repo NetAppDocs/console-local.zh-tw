@@ -19,101 +19,171 @@ sidebar:
       url: "/whats-new.html"
     - title: 已知限制
       url: "/reference-local-known-limitations.html"
-    - title: 比較 NetApp Console 本機部署和 NetApp Console
-      url: "/console-differences.html"
   - title: 開始使用
     entries:
-    - title: 了解 NetApp Console
+    - title: 了解 NetApp Console 本機部署
       url: "/concept-netapp-console-local.html"
+    - title: 比較 NetApp Console 本機部署和 NetApp Console
+      url: "/console-differences.html"
     - title: 了解身分和存取管理
       url: "/concept-identity-and-access-management.html"
     - title: 了解機組管理
       url: "/concept-manage-storage.html"
-    - title: 了解儲存設備類別和策略
-      url: "/concept-storage-classes.html"
     - title: 了解 LLM 整合（人工智慧輔助管理）
       url: "/concept-llm-integration.html"
-    - title: 了解 NetApp Backup and Recovery
-      url: "/concept-data-services.html"
+    - title: NetApp Console 本機部署設定快速入門
+      url: "/task-quick-start-console-setup.html"
+    - title: 登入 NetApp Console
+      url: "/task-logging-in.html"
+    - title: 管理您的 NetApp Console 使用者設定
+      url: "/task-user-settings.html"
   - title: 安裝和設定
     entries:
-    - title: 快速開始設定 NetApp Console
-      url: "/task-quick-start-console-setup.html"
     - title: 安裝 NetApp Console 本機部署
       entries:
       - title: 安裝 NetApp Console
-        url: "/task-install-agent-on-prem-ova.html"
-    - title: 規劃您的 Console 組織
+        url: "/task-install-console-local-ova.html"
+      - title: NetApp Console 本地部署的網路需求
+        url: "/reference-ports-on-prem.html"
+    - title: 設定整合
       entries:
-      - title: 開始使用身分和存取
-        url: "/task-iam-fleet-mgmt-get-started.html"
-      - title: 了解資料夾和機組
-        url: "/concept-folders-fleets-overview.html"
-      - title: 了解角色型存取控制 （RBAC）
-        url: "/concept-iam-rbac.html"
-    - title: 設定您的 Console 組織
-      entries:
-      - title: 建立資料夾和機組
-        url: "/task-iam-manage-folders-fleets.html"
-      - title: 將儲存設備系統新增至 NetApp Console
-        url: "/task-add-systems.html"
-      - title: 將資源與資料夾和機組建立關聯
-        url: "/task-iam-manage-resources.html"
-      - title: 新增成員並指派初始角色
-        url: "/task-iam-manage-members-permissions.html"
-      - title: 存取角色
-        entries:
-        - title: NetApp Console 存取角色
-          url: "/reference-iam-predefined-roles.html"
-        - title: 平台角色
-          url: "/reference-iam-platform-roles.html"
-        - title: 營運支援分析師職位
-          url: "/reference-iam-analyst-roles.html"
-        - title: 儲存角色
-          url: "/reference-iam-storage-roles.html"
-        - title: 備份和還原角色
-          url: "/reference-iam-backup-rec-roles.html"
-    - title: 設定 Console 整合與服務
-      entries:
-      - title: 將 NetApp Console 與 Active Directory 整合
-        url: "/task-iam-active-directory-integrate.html"
+      - title: 設定通知交付
+        url: "/task-console-configure-notifications-delivery.html"
+      - title: 為 NetApp Console 本機部署設定 Proxy 伺服器
+        url: "/task-proxy-configure.html"
+      - title: 安裝由 CA 簽署的 HTTPS 憑證
+        url: "/task-install-ca-cert.html"
       - title: 連接您的 LLM 並啟用 NetApp Console 助手
         url: "/task-llm-connect.html"
       - title: 疑難排解 LLM 整合
         url: "/task-llm-troubleshoot-integration.html"
-      - title: 設定通知交付
-        url: "/task-console-configure-notifications-delivery.html"
-  - title: 使用 NetApp Console
+      - title: 設定 AutoSupport
+        url: "/task-autosupport-enable.html"
+    - title: 設定資料服務
+      entries:
+      - title: 了解資料服務
+        url: "/concept-data-services.html"
+      - title: 備份與還原
+        entries:
+        - title: 設定 Backup and Recovery
+          url: "/task-backup-rec-setup.html"
+        - title: 了解憑證和權限
+          url: "/concept-credentials-backup-recovery.html"
+        - title: AWS 憑證
+          entries:
+          - title: 新增、更新和刪除憑證
+            url: "/task-adding-aws-accounts.html"
+          - title: AWS 權限
+            url: "/reference-permissions-aws.html"
+        - title: Azure 憑證
+          entries:
+          - title: 新增、更新和刪除憑證
+            url: "/task-adding-azure-accounts.html"
+          - title: Azure 權限
+            url: "/reference-permissions-azure.html"
+      - title: 設定災難復原
+        url: "/task-disaster-rec-setup.html"
+    - title: 從 Active IQ Unified Manager 移轉
+      entries:
+      - title: 規劃您的移轉
+        url: "/concept-aiqum-migration.html"
+      - title: 移轉至 NetApp Console 本地部署
+        url: "/task-aiqum-migrate-console.html"
+  - title: 管理存取
     entries:
-    - title: 登入 NetApp Console
-      url: "/task-logging-in.html"
+    - title: 了解資料夾和機組
+      url: "/concept-folders-fleets-overview.html"
+    - title: 了解角色型存取控制 （RBAC）
+      url: "/concept-iam-rbac.html"
+    - title: 了解安全的存取
+      url: "/concept-secure-access.html"
+    - title: 設定存取
+      entries:
+      - title: 選擇存取角色
+        url: "/concept-iam-choose-roles.html"
+      - title: 開始使用身分和存取
+        url: "/task-iam-fleet-mgmt-get-started.html"
+      - title: 建立資料夾和機組
+        url: "/task-iam-manage-folders-fleets.html"
+      - title: 將資源與資料夾和機組建立關聯
+        url: "/task-iam-manage-resources.html"
+      - title: 將 NetApp Console 與 Active Directory 整合
+        url: "/task-iam-active-directory-integrate.html"
+      - title: 新增成員並指派初始角色
+        url: "/task-iam-manage-members-permissions.html"
+    - title: 管理成員和機群
+      entries:
+      - title: 管理成員存取（以成員為中心）
+        url: "/task-iam-manage-roles.html"
+      - title: 管理機組存取分配（以機組為中心）
+        url: "/task-iam-users-fleets-assign.html"
+      - title: 管理成員安全性
+        url: "/task-manage-member-security.html"
+      - title: 啟用本機管理員使用者
+        url: "/task-iam-activate-local-admin-account.html"
+      - title: 組織和機組 ID
+        url: "/task-iam-rename-organization.html"
+    - title: 存取角色
+      entries:
+      - title: NetApp Console 存取角色
+        url: "/reference-iam-predefined-roles.html"
+      - title: 管理角色權限
+        url: "/reference-iam-platform-roles.html"
+      - title: 控制台操作角色
+        url: "/reference-iam-console-operations-roles.html"
+      - title: 營運支援分析師職位
+        url: "/reference-iam-analyst-roles.html"
+      - title: 儲存角色
+        url: "/reference-iam-storage-roles.html"
+      - title: 標籤角色
+        url: "/reference-iam-labels-roles.html"
+      - title: 備份和還原角色
+        url: "/reference-iam-backup-rec-roles.html"
+      - title: 災難復原角色
+        url: "/reference-iam-disaster-rec-roles.html"
+  - title: 管理儲存系統
+    entries:
+    - title: 將儲存設備系統新增至 NetApp Console
+      url: "/task-add-systems.html"
+    - title: 了解 ONTAP MetroCluster 支援
+      url: "/concept-ontap-metrocluster-fleet-support.html"
     - title: 檢視與機組相關聯的系統
       url: "/task-iam-switch-fleets.html"
-    - title: 管理您的 NetApp Console 使用者設定
-      url: "/task-user-settings.html"
-    - title: 使用 NetApp Console 助手
-      url: "/task-console-asst-use.html"
-    - title: 支援的 Console 助理操作
-      url: "/reference-console-assistant-operations.html"
-  - title: 在 NetApp Console 中管理儲存設備
-    entries:
-    - title: 了解儲存管理
-      url: "/concept-manage-storage.html"
-    - title: 規範儲存設備行為
+    - title: 管理標籤
       entries:
-      - title: 了解儲存設備類別
-        url: "/concept-storage-classes.html"
-      - title: 了解儲存設備類別原則
-        url: "/concept-storage-class-policies.html"
-      - title: 檢視預先定義的儲存設備類別原則
-        url: "/reference-storage-class-policies.html"
-      - title: 建立儲存設備類別
-        url: "/task-storage-class-manage.html"
+      - title: 了解標籤
+        url: "/concept-labels.html"
+      - title: 管理標籤
+        url: "/task-labels-manage.html"
+    - title: 升級 ONTAP 系統
+      entries:
+      - title: 了解 ONTAP 升級
+        url: "/concept-ontap-upgrades.html"
+      - title: 監控 ONTAP 升級準備度與狀態
+        url: "/task-ontap-upgrades-monitor.html"
+      - title: ONTAP 升級狀態值參考
+        url: "/reference-ontap-upgrade-status.html"
+    - title: 移除儲存系統
+      url: "/task-remove-systems.html"
+    - title: 更新儲存系統憑證
+      url: "/task-update-system-credentials.html"
+  - title: 標準化和資源配置儲存設備
+    entries:
+    - title: 了解儲存設備類別
+      url: "/concept-storage-classes.html"
+    - title: 了解儲存設備類別原則
+      url: "/concept-storage-class-policies.html"
+    - title: 檢視預先定義的儲存設備類別原則
+      url: "/reference-storage-class-policies.html"
+    - title: 建立儲存設備類別
+      url: "/task-storage-class-manage.html"
+    - title: 關聯儲存設備類別
+      url: "/task-storage-class-volume-associate.html"
     - title: 配置儲存設備
       url: "/task-provisioning-manual.html"
     - title: 借助人工智慧輔助提供儲存設備
       url: "/task-provisioning-agentic.html"
-  - title: 監控儲存設備健全狀況
+  - title: 監控與調查
     entries:
     - title: 了解如何在 NetApp Console 中監控儲存設備健全狀況
       url: "/concept-monitor-storage.html"
@@ -121,30 +191,30 @@ sidebar:
       entries:
       - title: 檢視首頁計量
         url: "/task-storage-dashboard.html"
-      - title: 使用自訂儀表板
-        entries:
-        - title: 了解自訂儀表板
-          url: "/concept-custom-dashboards.html"
-        - title: 開始使用儀表板
-          url: "/task-dashboard-get-started.html"
-        - title: 建立自訂儀表板
-          url: "/task-dashboard-create.html"
-        - title: 自訂儀表板卡片
-          url: "/task-customize-dashboard-cards.html"
-        - title: 自訂儀表板卡片和計量參考
-          url: "/reference-dashboard-card-templates.html"
+      - title: 了解自訂儀表板
+        url: "/concept-custom-dashboards.html"
+      - title: 開始使用儀表板
+        url: "/task-dashboard-get-started.html"
+      - title: 建立自訂儀表板
+        url: "/task-dashboard-create.html"
+      - title: 自訂儀表板卡片
+        url: "/task-customize-dashboard-cards.html"
+      - title: 自訂儀表板卡片和計量參考
+        url: "/reference-dashboard-card-templates.html"
       - title: 管理自訂儀表板
-        entries:
-        - title: 管理自訂儀表板
-          url: "/task-dashboard-manage.html"
+        url: "/task-dashboard-manage.html"
     - title: 使用庫存監控機組
       url: "/concept-monitor-fleets-inventory.html"
     - title: 修復警報
       entries:
       - title: 了解警報
         url: "/concept-console-alerts.html"
+      - title: 了解警報和事件監控器
+        url: "/concept-alert-event-rules.html"
       - title: 檢視警示
         url: "/task-alerts-monitor.html"
+      - title: 檢視事件
+        url: "/task-console-events-monitor.html"
       - title: 設定警報通知規則
         url: "/task-alert-rules-manage.html"
       - title: 修復儲存設備類別漂移
@@ -163,44 +233,48 @@ sidebar:
         url: "/task-analyzer-volume-capacity-investigate.html"
       - title: 工作負載分析器計量參考
         url: "/reference-workload-analyzer-metrics.html"
-  - title: 管理和監控 NetApp Console 本地部署
+  - title: 使用主控台助理
+    entries:
+    - title: 使用 NetApp Console 助手
+      url: "/task-console-asst-use.html"
+    - title: 支援的 Console 助理操作
+      url: "/reference-console-assistant-operations.html"
+  - title: 維護 Console 本地部署
     entries:
     - title: 了解如何管理 NetApp Console 本機部署
       url: "/concept-administer-netapp-console-local.html"
-    - title: 稽核 NetApp Console 本機部署作業
-      url: "/task-audit-console-activity.html"
+    - title: 升級 NetApp Console 本機部署
+      url: "/task-upgrade-console-local.html"
+    - title: 維護 NetApp Console 本機部署 VM
+      url: "/task-console-local-vm-config.html"
+    - title: 增加 NetApp Console 本機部署虛擬機器的大小
+      url: "/task-console-local-increase-vm-size.html"
     - title: 在 NetApp Console 本機部署中管理授權
       url: "/task-manage-licenses.html"
-    - title: 維護 NetApp Console
-      entries:
-      - title: 維護 NetApp Console VM
-        url: "/task-console-local-vm-config.html"
-    - title: 管理使用者和存取
-      entries:
-      - title: 管理成員存取（以成員為中心）
-        url: "/task-iam-manage-roles.html"
-      - title: 管理機組存取分配（以機組為中心）
-        url: "/task-iam-users-fleets-assign.html"
-      - title: 管理成員安全性
-        url: "/task-manage-member-security.html"
+    - title: 在 NetApp Console 本機部署中搜尋、追蹤和匯出稽核日誌
+      url: "/task-audit-console-activity.html"
   - title: 參考
     entries:
-    - title: NetApp Console 本地部署 API
-      entries:
-      - title: 組織和機組 ID
-        url: "/task-iam-rename-organization.html"
-      - title: 控制台本地部署 API 參考
-        url: https://docs.netapp.com/us-en/console-local-automation/index.html
+    - title: 控制台本地部署 API 參考
+      url: https://docs.netapp.com/us-en/console-local-automation/index.html
     - title: 支援的 LLM 提供者和模型
       url: "/reference-llm-supported-models.html"
-    - title: 支援的 Console 助理操作
-      url: "/reference-console-assistant-operations.html"
+    - title: 稽核行動、服務與欄
+      url: "/reference-audit-actions-services.html"
     - title: ONTAP 警報參考
       url: "/reference-ontap-alerts.html"
+    - title: E 系列警報參考
+      url: "/reference-e-series-alerts.html"
+    - title: StorageGRID 警報參考
+      url: "/reference-storagegrid-alerts.html"
+    - title: 主控台本機部署虛擬機器警報參考
+      url: "/reference-vm-alerts.html"
     - title: 叢集安全性法規遵循類別
       url: "/reference-cluster-compliance-categories.html"
     - title: 儲存虛擬機器安全性法規遵循類別
       url: "/reference-svm-compliance-categories.html"
+    - title: 從 Active IQ Unified Manager 匯入的歷史資料
+      url: "/reference-aiqum-metrics-mapping.html"
   - title: 知識與支援
     entries:
     - title: 取得協助

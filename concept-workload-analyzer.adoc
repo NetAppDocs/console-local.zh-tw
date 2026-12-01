@@ -72,5 +72,8 @@ Volume 選取:: 選擇要調查的 Volume 和時間範圍，以便所有圖表�
 
 在每個分析部分中使用預測切換按鈕，可將圖表時間軸延伸至當前時間之外，並根據觀察到的趨勢預測未來值。虛線用於區分預測值與實際資料。當預測顯示可能突破臨界值時，分析器也會顯示一則提示訊息，以及預計突破時間。
 
+
+NOTE: 如果您是從 Active IQ Unified Manager 移轉，有些圖表會顯示您匯入的歷史記錄。link:reference-aiqum-metrics-mapping.html["了解哪些圖表會顯示匯入的歷史資料，以及哪些歷史資料不會帶入。"]
+
 .相關資訊
 link:task-analyzer-volume-latency-investigate.html["調查 Volume 上的高延遲"]。link:task-analyzer-volume-throughput-investigate.html["調查 Volume 的高處理量需求"]。link:task-analyzer-volume-capacity-investigate.html["調查 Volume 的容量成長"]。link:reference-workload-analyzer-metrics.html["了解 NetApp Console 本機部署中的工作負載分析器計量"]。

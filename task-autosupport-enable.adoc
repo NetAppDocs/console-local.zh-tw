@@ -1,0 +1,37 @@
+---
+sidebar: sidebar 
+permalink: task-autosupport-enable.html 
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment 
+summary: 在 NetApp Console 本機部署中設定 AutoSupport，以將儲存系統日誌和警示傳送至 NetApp 支援，並變更訊息排程。 
+---
+= 設定 AutoSupport
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+在 NetApp Console 本地部署中設定 AutoSupport，以自動將儲存系統日誌和警示傳送至 NetApp 支援部門，以進行主動式監控和問題解決。
+
+您也可以根據需要手動傳送 AutoSupport 訊息。link:task-get-help.html["了解如何手動傳送日誌檔案以與 NetApp 支援共享"]。
+
+
+NOTE: 控制台本機部署會自動啟用 AutoSupport。使用此工作來審查組態或變更傳送訊息的時間。
+
+.所需角色
+超級管理員或 Console 操作管理員。link:reference-iam-console-operations-roles.html["了解 Console 操作角色"]。
+
+.開始之前
+* 允許 Console 本機部署虛擬機器透過 HTTPS（TCP 443）連線至 `https://support.netapp.com/put/AsupPut`。link:reference-ports-on-prem.html#required-outbound-url-for-autosupport["了解 AutoSupport 所需的傳出 URL"]。
+
+
+.步驟
+. 選擇 *管理 > 控制台* 以檢視系統組態頁面。
+. 在 *AutoSupport 訊息* 圖塊上選取 *編輯*，開啟 AutoSupport 組態頁面。
+. 審查 AutoSupport 設定。
+. 若要變更設定，請更新啟用 AutoSupport 訊息的核取方塊，或傳送訊息的日期和時間。
+. 選擇 *儲存* 以儲存 AutoSupport 組態。
+

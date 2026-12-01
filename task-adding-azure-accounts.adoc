@@ -1,0 +1,117 @@
+---
+sidebar: sidebar 
+permalink: task-adding-azure-accounts.html 
+keywords: azure, azure blob storage, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, service principal, client secret, application id, tenant id, permissions, backup target, backup and recovery 
+summary: 在 NetApp Console 本機部署中建立和管理 Azure 認證資料，以便 NetApp Backup and Recovery 可以使用 Azure Blob Storage 備份目標。 
+---
+= 在 NetApp Console 本機部署中建立與管理 Backup and Recovery 的 Azure 認證資料
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+在 NetApp Console 本機部署中新增和維護 Azure 認證資料，以便 NetApp Backup and Recovery 可以存取您授權的 Azure Blob 儲存設備帳戶。
+
+.所需存取權限
+超級管理員、組織管理員、資料夾管理員或機組管理員。link:reference-iam-predefined-roles.html["了解存取角色"]。
+
+
+
+[[create-a-microsoft-entra-service-principal-and-client-secret]]
+== 建立 Microsoft Entra 服務主體和用戶端密碼
+
+建立並授權 Microsoft Entra 服務主體，以便 Console 本機部署可以管理 Azure 中已核准的 Backup and Recovery 資源。
+
+.步驟
+. 註冊 Microsoft Entra 應用程式和服務主體。請參閱 https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal["註冊 Microsoft Entra 應用程式並建立服務主體"^]。
+. 記錄應用程式（用戶端） ID 和目錄（租戶） ID。
+. 建立一個授予下列權限的 Azure 自訂角色link:reference-permissions-azure.html["NetApp Backup and Recovery 的 Azure 權限"]。
++
+請參閱 https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles-portal["建立或更新 Azure 自訂角色"^]。
+
+. 將自訂角色指派給服務主體，其作用域應盡可能小，僅包含備份儲存設備資源。請參閱 https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal["指派 Azure 角色"^]。
+. 為應用程式建立用戶端密碼，並將其值儲存在安全的位置。Microsoft 僅在您建立用戶端密碼時才會顯示其值。
++
+請參閱 https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret["將認證資料新增至 Microsoft Entra 應用程式"^]。
+
+
+
+新的 Azure 認證資料可能需要幾分鐘才能生效。
+
+
+
+[[add-azure-credentials-to-netapp-console-local-deployment]]
+== 將 Azure 認證資料新增至 NetApp Console 本機部署
+
+將 Azure 認證資料儲存在 Console 本機部署中，以便 Backup and Recovery 可以發現和管理已授權的 Azure Blob 儲存設備備份目標。
+
+.開始之前
+* 允許 Console 本機部署虛擬機器透過 HTTPS（TCP 443）存取 `login.microsoftonline.com` 和 `management.azure.com`。Console 本機部署使用它們來登入服務主體，並列出其可存取的訂閱。link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["了解 AWS 和 Azure 認證資料所需的傳出網域"]。
+* 請使用公有 Azure 雲端的認證資料。主控台本機部署不支援政府雲端，例如 Azure Government。
+
+
+.步驟
+. 選擇 *Administration > Credentials*。
+. 選擇 *雲端認證資料*。
+. 選擇 *新增認證資料*。
+. 選擇 *Microsoft Azure* 和主控台本機部署作為認證資料位置。
+. 請輸入認證資料名稱和以下服務主體資訊：
++
+** 應用程式（用戶端）ID
+** 目錄（租戶）ID
+** 用戶端機密
+
+
+. 審查資訊並選擇 *新增*。
+
+
+.結果
+控制台本機部署會儲存認證資料。新增認證資料後，它不會顯示用戶端密鑰。
+
+
+
+[[use-azure-credentials-with-an-azure-blob-storage-backup-target]]
+== 使用 Azure 認證資料搭配 Azure Blob Storage 備份目標
+
+將 Backup and Recovery 連接到授權的 Azure Blob Storage 帳戶，以便您能將其作為異地備份目標。
+
+.開始之前
+* 在 NetApp Backup and Recovery 中至少發現一個工作負載。
+
+
+在 NetApp Backup and Recovery 中探索備份目標，並選擇您在 Console 本機部署中儲存的 Azure 認證資料。Backup and Recovery 會探索認證資料授權存取的 Azure Blob Storage 帳戶，並將其作為備份目標提供。如需相關步驟，請參閱 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["在 NetApp Backup and Recovery 中探索備份目標"^]。
+
+
+
+[[update-stored-azure-credentials]]
+== 更新已儲存的 Azure 認證資料
+
+在 Azure 中輪換用戶端密碼後，請取代已儲存的用戶端密碼，以便 Backup and Recovery 能夠繼續存取您的 Azure Blob Storage 備份目標。
+
+主控台本機部署需要您取代整套認證資料集。
+
+.步驟
+. 選擇 *管理 > 認證資料 > 雲端認證資料*。
+. 對於 Azure 認證資料，請選擇行動選單，然後選擇 *編輯認證資料*。
+. 輸入認證資料名稱、應用程式（用戶端）ID、目錄（租戶）ID 和用戶端密碼。
+. 選擇 *Apply*。
+
+
+
+
+[[delete-stored-azure-credentials]]
+== 刪除已儲存的 Azure 認證資料
+
+移除您不再使用的認證資料集，以便 Backup and Recovery 停止提供它以供備份目標存取。
+
+在刪除認證資料之前，請將使用這些認證資料的任何備份目標變更為另一組認證資料。請參閱 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["在 NetApp Backup and Recovery 中變更備份目標的認證資料"^]。
+
+.步驟
+. 選擇 *管理 > 認證資料 > 雲端認證資料*。
+. 對於 Azure 認證資料，選擇行動選單，然後選擇 *刪除認證資料*。
+. 確認刪除。
+

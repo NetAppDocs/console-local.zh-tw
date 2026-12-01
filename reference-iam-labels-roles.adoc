@@ -1,0 +1,70 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-labels-roles.html 
+keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles 
+summary: 標籤管理員和標籤使用者角色將標籤管理與在 NetApp Console 本機部署中將已核准的標籤套用到儲存資源分隔。 
+---
+= NetApp Console 本機部署的標籤角色
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 本機部署中的標籤角色控制誰管理標籤治理，以及誰將已核准的標籤套用至儲存資源。
+
+link:concept-iam-choose-roles.html#application-role-examples["了解如何選擇儲存管理和監控角色"]。
+
+
+
+[[label-role-responsibilities]]
+== 標籤角色職責
+
+* [[label-admin]]*標籤管理員*：擁有標籤目錄和標籤規則。可以建立和管理標籤及標籤規則，並可將標籤套用至儲存資源。僅在組織層級指派。
+* [[label-user]]*標籤使用者*：專為日常操作而設計。可以將現有標籤套用至儲存資源，但不能建立標籤或標籤規則。可在組織、資料夾或機組層級進行指派，以限定其可標記的儲存設備。
+
+
+
+
+[[label-role-permissions]]
+== 標籤角色權限
+
+比較標籤管理員和標籤使用者權限，以確定誰管理標籤目錄和規則，以及誰將已核准的標籤套用至儲存資源。
+
+[cols="40,20a,20a"]
+|===
+| 功能與行動 | 標籤管理員 | 標籤使用者 
+
+
+3+| *標籤目錄* 
+
+
+| 建立、編輯或刪除標籤  a| 
+是的
+ a| 
+否
+
+
+
+3+| *標籤規則* 
+
+
+| 建立、編輯、刪除、啟用或停用標籤規則  a| 
+是的
+ a| 
+否
+
+
+
+3+| *套用標籤* 
+
+
+| 在系統探索期間、配置期間或從清單中套用現有標籤  a| 
+是的
+ a| 
+是的
+
+|===

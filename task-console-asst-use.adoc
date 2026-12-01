@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-asst-use.html 
-keywords: console assistant, ai assistant, ask questions, provision storage, natural language, agentic, netapp console local 
-summary: 在 NetApp Console 本機部署中，使用 Console 助理取得儲存設備指導、分析、資源配置和支援的操作。 
+keywords: console assistant, ai assistant, Console assistant, provision storage, natural language, netapp console local deployment, read-only, read-write, ask, allow, stop a task, performance, capacity 
+summary: 使用 Console 助理取得儲存設備指導、容量和效能問題、資源配置，以及在 NetApp Console 本機部署中支援的作業。 
 ---
-= 在 NetApp Console 本地部署中使用 NetApp Console 助理
+= 在 NetApp Console 本機部署中使用 Console 助理
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,28 +14,12 @@ summary: 在 NetApp Console 本機部署中，使用 Console 助理取得儲存�
 
 
 [role="lead"]
-在 NetApp Console 本機部署中使用 NetApp Console 助理來管理儲存設備，並以自然語言獲取答案。以簡單的語言描述您的需求，NetApp Console 本機部署將根據您的儲存設備原則和角色型存取執行相應的操作。
+在 NetApp Console 本機部署中，使用簡單的語言向 Console 助理詢問解答或儲存設備變更，且在您的政策和存取角色範圍內。
 
 
 NOTE: 本文件說明如何將 LLM 連接至 Console 助理以啟用 AI 功能，此文件以技術預覽版形式提供。對於此預覽產品，NetApp 保留在正式發行前修改產品詳情、內容及時間表的權利。
 
 助理的操作權限受您指派的角色型存取限制。link:reference-iam-predefined-roles.html["了解存取角色"]。
-
-
-
-[[see-what-you-can-do-with-the-console-assistant]]
-== 瞭解您可以使用 Console 助理執行的操作
-
-透過對話式介面即可識別儲存設備條件和支援的操作，以便您判斷何時需要指導或介入。提出問題或描述工作，即可獲得答案、分析或建議的行動。此助手提供以下功能：
-
-* *資源配置儲存設備* 請用簡單易懂的語言描述工作負載。助理會推薦儲存設備類別和位置，並在您確認詳細資料後建立 Volume 或 LUN。例如，您可以要求它建立一個具有特定容量的 CIFS Volume。助理會辨識叢集和儲存虛擬機器 （SVM），填入所需參數，並進行儲存設備資源配置。
-* *分析計量* 詢問您授權範圍內資源的支援容量、效能和儲存計量。助理會根據可用機組狀態傳回唯讀分析結果。
-* *搜尋並取得指導* 詢問有關儲存環境的問題，尋找 Console 本機部署功能，並從 NetApp 文件和目前機組狀態中取得情境式答案。
-* *調查警報* 請助手調查作用中警報。它會分析問題並提出修復建議，或在您確認後執行補救行動。
-* *管理 ONTAP 系統* 使用自然語言請求受支援的 ONTAP 管理作業。助理會識別缺少的系統或 SVM 內容，顯示建議的作業，並在執行寫入作業前要求確認。
-
-
-此助手僅向系統管理員在 Console 本機部署中設定的 LLM 端點傳送請求。它會在執行儲存設備變更動作之前要求確認，且所有動作均遵守指派給您帳戶的角色型存取控制。
 
 
 
@@ -48,31 +32,110 @@ NOTE: 本文件說明如何將 LLM 連接至 Console 助理以啟用 AI 功能�
 
 
 
-[[ask-the-console-assistant-a-question-or-request-an-action]]
-== 向 Console 助手提問或請求行動
+[[choose-when-the-console-assistant-asks-before-it-acts]]
+[[console-assistant-capabilities]]
+== 選擇 Console 助理在採取行動前何時詢問
 
-以對話方式請求支援的儲存工作負載，以便在建議的變更影響您的基礎架構之前進行評估。
+選擇 Console 助手在分析儲存設備或變更儲存設備之前是否詢問，以便每個行動都能獲得您所需的審查。
+
+您的層級僅適用於目前工作階段。預設情況下，這兩項功能均設定為 *詢問*。如果您想要不同的層級，請在新工作階段中重新設定層級。
+
+* 若要在不變更儲存設備的情況下取得答案，請使用 *唯讀*。*管理儲存設備* 無法使用。
+* 若要審查每個儲存設備變更，請使用 *讀寫* 並將 *管理儲存設備* 設定為 *詢問*。
+* 若要讓儲存設備變更在沒有提示的情況下執行，請使用 *讀寫* 並將 *管理儲存設備* 設定為 *允許*。
+
+
+如果您不希望助理使用任一功能，請將其設定為 *關閉*。
 
 .步驟
 . 從 NetApp Console 本機部署儀表板中，選擇 *Console assistant* 按鈕。
-. 選擇存取模式：
+. 選取 *唯讀* 和 *讀寫* 選項旁邊的齒輪圖示。
+. 在 *功能和自主性* 中，為每項功能選擇一個層級：
 +
-** 選擇*唯讀*即可提問並獲取指導，而無需進行任何變更。
-** 選擇 *Read/write* 以允許助手對您的儲存基礎架構執行操作。
+** *關閉*：助手不使用此功能。
+** *詢問*：助手在針對新請求使用該功能之前，會徵求您的同意。
+** *允許*：助手無需請求批准即可使用此功能。
++
+*Analyze storage* 會收集並分析效能和容量資料。*Manage storage* 可建立、修改及刪除儲存設備物件和資料保護，且僅在 *Read-write* 模式下可用。
 
 
-. 輸入描述您的問題或工作的提示，然後選擇 *Send*。
+
+. 若要在聊天中顯示助理使用的功能，請開啟 *記錄聊天中使用的功能*。當此選項關閉時，核准要求仍會顯示。
+
+
+
+
+[[review-the-actions-the-console-assistant-supports]]
+== 審查 Console 助理支援的行動
+
+確定與您的工作相符的操作，以便您可以要求指導或 Console 助手支援的儲存設備變更。
+
+* *儲存設備配置* 找出哪個系統應該主機新的 Volume 或 LUN。link:reference-console-assistant-operations.html#storage-provisioning["了解 Console 助手如何配置儲存設備"]。
+* *指標和分析* 調查您職責範圍內的容量和效能。link:reference-console-assistant-operations.html#metrics-and-analytics["了解如何調查容量和效能"]。
+* *ONTAP 管理* 檢視或變更已註冊的 ONTAP 系統。link:reference-console-assistant-operations.html#ontap-management["了解支援的 ONTAP 操作"]。
+* *對話式指導與搜尋* 詢問您的儲存環境或 Console 本機部署功能。
+
+
+此助手僅向系統管理員在 Console 本機部署中設定的 LLM 端點傳送請求。
+
+
+
+[[find-which-system-should-host-a-new-volume]]
+== 找出哪個系統應該做為新 Volume 的主機
+
+使用淺顯易懂的語言，請 Console 助理協助您決定哪個系統應作為新 Volume 的主機。建議來自您的儲存設備類別，因此 Volume 符合您為此工作負載設定的標準。您可以決定在建立 Volume 之前進行審查，或是讓變更執行。追蹤工作進度，以便了解 Volume 何時建立。
+
+.步驟
+. 從 NetApp Console 本機部署儀表板中，選擇 *Console assistant* 按鈕。
+. 選擇模式：
 +
-例如： `Create a 10GiB volume for home directories named home, and share it with Everyone set to FULL_CONTROL.`
+** 選擇 *唯讀* 即可在不建立 Volume 的情況下取得建議。
+** 選擇 *讀寫*，讓助理建立 Volume。
+
+
+. 描述 Volume 並詢問應該由哪個系統作為主機，然後選擇 *傳送*。
++
+例如： `Create a 10GiB volume for shared files and recommend which system should host it.`
 
 . 審查助理的回應：
 +
-** 對於所提出的問題，助手會回傳一個您可以採取相應行動的答案。
-** 對於某個行動，助手會顯示建議的行動，詢問缺少的詳細資訊（例如權限層級），然後在繼續之前請求確認。
+** 助理會建議由哪個系統作為該 Volume 的主機。
+** 建立 Volume 時，它會顯示建議的行動並詢問缺少的詳細資訊。如果 *管理儲存設備* 設定為 *詢問*，則助理會在繼續操作前徵求您的同意。
 
 
-. 確認行動。對於非同步作業（例如 Volume 建立），助理會建立工作來完成要求。
+. 如果助理請求批准，請批准該行動。
++
+當 *管理儲存設備* 設定為 *允許* 時，助理會在不詢問的情況下執行變更。對於不會立即完成的工作（例如建立 Volume），助理會建立一項作業。
+
 . 若要查詢請求狀態，請詢問助手。例如，輸入 `Let me know when the job completes`，助手會回傳目前狀態。
+
+
+如果您的角色允許您檢視稽核頁面，link:task-audit-console-activity.html#review-console-assistant-workflows["審查 Console 助理工作流程"] 以識別是誰起始了儲存設備變更並審查系統建議。
+
+
+
+[[ask-another-question-during-a-console-assistant-task]]
+== 在 Console 助理工作期間提出另一個問題
+
+在工作執行期間詢問其他問題，以便在不遺失原始請求的情況下獲得答案。
+
+.步驟
+. 如果在工作進行過程中需要詢問其他問題，請在同一聊天視窗中輸入新問題。之後，您可以繼續處理先前的請求。
+. 如果助理將新問題視為分隔的工作，它會開啟一個新分頁。請在新分頁中繼續處理該要求。
+
+
+
+
+[[stop-a-console-assistant-task]]
+== 停止 Console 助理工作
+
+停止正在執行的工作，這樣後續步驟就不會開始，您可以查看哪些儲存設備變更已經完成。
+
+.步驟
+. 若要停止目前工作，請選擇 *停止*。
++
+已完成的變更將保持不變。助手已傳送至 ONTAP 的變更將繼續執行，該工作的後續步驟不會啟動。助手會告知您部分已完成的工作。
+
 
 
 
@@ -86,23 +149,22 @@ NOTE: 本文件說明如何將 LLM 連接至 Console 助理以啟用 AI 功能�
 . 開啟 Console 助手。
 . 從助手標題列的按鈕開啟提示程式庫。
 . 從程式庫中選擇提示，審查後提交請求。
-. 請依照助理的回應操作。根據請求內容，助理可能會返回資訊、詢問更多細節，或在執行行動前請求確認。
+. 請依照助理的回應操作。
++
+根據請求的不同，助手可能會傳回資訊或要求提供更多詳細資訊。您可以選擇在執行儲存設備變更之前是否進行審查，或直接執行而不詢問。
 
 
 
 
-[[use-the-assistant-for-metrics-and-analytics]]
-== 使用助手進行計量和分析
 
-在不更改儲存環境的前提下，調查您允許範圍內的容量和效能狀況。提出一個唯讀問題，明確您要了解的資源、範圍、計量和時間段。助手會傳回所支援計量的分析結果，且不會變更您的儲存設備。
+[[use-the-console-assistant-to-investigate-storage-capacity-and-performance]]
+== 使用主控台助理來調查儲存容量和效能
+
+調查您範圍內的容量或效能，以便您可以在不更改儲存設備的情況下了解計量。
+
+.步驟
+. 從 NetApp Console 本機部署儀表板中，選取 *Console assistant* 按鈕，然後選取 *唯讀*。
+. 輸入一個包含資源、計量和時間段名稱的問題，然後選擇 *傳送*。
+
 
 使用 Console assistant 可以進行自然語言查詢，並對授權範圍內的資源進行高階分析。當您需要對單一 Volume 進行詳細的時間型分析時，請使用 Workload Analyzer，分析內容包括延遲、處理量、資源使用率、容量、事件和預測。
-
-
-
-[[use-the-assistant-for-ontap-management]]
-== 使用助手進行 ONTAP 管理
-
-透過審查助理提案來管理受支援的 ONTAP 作業，以確保基礎架構變更保持審慎且受權限控制。
-
-link:reference-console-assistant-operations.html["了解支援的 Console 助理操作"]。

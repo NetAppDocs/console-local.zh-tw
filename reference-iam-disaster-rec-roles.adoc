@@ -1,0 +1,136 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-disaster-rec-roles.html 
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles 
+summary: 在 NetApp Console 本機部署中，災難恢復角色會分隔恢復管理、容錯移轉、複寫規劃和檢視職責。 
+---
+= NetApp Console 本機部署的災難恢復角色
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 本機部署中的災難恢復角色將恢復管理、容錯移轉、複寫規劃和檢視職責分隔，以便每個成員只擁有其工作所需的存取。
+
+link:concept-iam-choose-roles.html#data-service-role-examples["了解如何為資料服務選擇角色"]。
+
+NetApp Disaster Recovery 具有下列角色：
+
+* [[disaster-recovery-admin]]*災難恢復管理員*：執行任何行動。
+* [[disaster-recovery-failover-admin]]*災難恢復容錯移轉管理員*：執行容錯移轉與移轉。
+* [[disaster-recovery-application-admin]]*災難恢復應用程式管理員*：建立與修改複寫計畫，並啟動測試容錯移轉。
+* [[disaster-recovery-viewer]]*災難恢復檢視器*：檢視資訊而不執行行動。
+
+
+每個角色僅適用於您指派該角色的組織、資料夾或機組中的資源。
+
+link:reference-iam-predefined-roles.html["比較所有已記錄的存取角色"]。
+
+
+
+[[disaster-recovery-role-permissions]]
+== 災難恢復角色權限
+
+比較災難恢復角色權限，以決定誰管理恢復、誰執行容錯移轉和移轉、誰規劃複寫，以及誰只能檢視。
+
+[cols="28,18,18,18,18"]
+|===
+| 行動 | 災難恢復管理員 | 災難恢復容錯移轉管理員 | 災難恢復應用程式管理員 | 災難恢復檢視器 
+
+
+5+| *啟動與探索* 
+
+
+| 啟用授權 | 是的 | 否 | 是的 | 否 
+
+
+| 開始免費試用 | 是的 | 否 | 否 | 否 
+
+
+| 啟動工作負載探索 | 是的 | 否 | 否 | 否 
+
+
+| 檢視儀表板和所有索引標籤 | 是的 | 是的 | 是的 | 是的 
+
+
+| 檢視授權資訊 | 是的 | 是的 | 是的 | 是的 
+
+
+| 查看憑證 | 是的 | 是的 | 否 | 否 
+
+
+| 建立、更新或刪除憑證 | 是的 | 是的 | 否 | 否 
+
+
+5+| *站台* 
+
+
+| 檢視站點 | 是的 | 是的 | 是的 | 是的 
+
+
+| 新增、修改或刪除站點或叢集 | 是的 | 否 | 否 | 否 
+
+
+| 檢視叢集 | 是的 | 否 | 否 | 否 
+
+
+5+| *複寫計劃* 
+
+
+| 檢視複寫計畫 | 是的 | 是的 | 是的 | 是的 
+
+
+| 檢視複寫計畫詳細資料 | 是的 | 是的 | 是的 | 是的 
+
+
+| 建立或修改複寫計劃 | 是的 | 是的 | 是的 | 否 
+
+
+| 建立報告 | 是的 | 否 | 否 | 否 
+
+
+| 檢視快照 | 是的 | 是的 | 是的 | 是的 
+
+
+| 執行容錯移轉測試 | 是的 | 是的 | 是的 | 否 
+
+
+| 執行容錯移轉 | 是的 | 是的 | 否 | 否 
+
+
+| 執行容錯回復 | 是的 | 是的 | 否 | 否 
+
+
+| 執行移轉 | 是的 | 是的 | 否 | 否 
+
+
+5+| *設定* 
+
+
+| 建立或修改 AppVaults | 是的 | 是的 | 否 | 否 
+
+
+| 建立或修改資源轉換 | 是的 | 是的 | 否 | 否 
+
+
+5+| *資源群組* 
+
+
+| 檢視資源群組 | 是的 | 是的 | 是的 | 是的 
+
+
+| 建立、修改或刪除資源群組 | 是的 | 否 | 是的 | 否 
+
+
+5+| *工作監控* 
+
+
+| 檢視工作 | 是的 | 否 | 是的 | 是的 
+
+
+| 取消工作 | 是的 | 是的 | 是的 | 否 
+|===

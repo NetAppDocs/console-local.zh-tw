@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: concept-monitor-fleets-inventory.html 
-keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
+keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, protection, health, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
 summary: 使用庫存監控機組健全狀況並調查 NetApp Console 本地部署中的儲存資源。 
 ---
 = 在 NetApp Console 本機部署中使用庫存監控機組
@@ -14,9 +14,9 @@ summary: 使用庫存監控機組健全狀況並調查 NetApp Console 本地部�
 
 
 [role="lead"]
-在 NetApp Console 本機部署中，使用清單功能可以監控機組健全狀況，並調查整個環境中的儲存資源。清單功能提供容量、安全性和效能檢視，協助您識別問題、了解資源使用率並追蹤代管儲存系統。
+在 NetApp Console 本機部署中，使用清單來監控機組健全狀況，並調查整個環境中的儲存資源。清單提供容量、安全性、效能、保護和健全狀況檢視，協助您識別問題、了解資源使用率，並追蹤代管儲存設備系統。
 
-庫存主要是一個資訊和診斷工作區。透過庫存，您可以審查整個機組中的系統、Volume 和其他儲存設備物件，並執行常見操作，例如配置儲存資源。對於進階儲存管理操作，NetApp Console 本機部署會將您重新導向至 System Manager。
+庫存主要是一個資訊和診斷工作區。從庫存中，您可以審查整個機組中的系統、Volume 和其他儲存物件，並執行常見行動，例如資源配置儲存資源。對於進階儲存管理作業，Console 本機部署會將您重新導向至 System Manager。
 
 
 
@@ -40,11 +40,13 @@ summary: 使用庫存監控機組健全狀況並調查 NetApp Console 本地部�
 *Inventory* 提供多種檢視，協助您分析儲存環境的不同面向。
 
 容量:: 檢視容量使用率，並識別使用儲存資源的系統、Volume 和其他儲存設備物件。
+保護:: 審查代管儲存資源的保護範圍和關係健全狀況。
+健全狀況:: 審查代管儲存資源的硬體故障和運作健全狀況。
 安全性:: 審查代管儲存資源的安全相關資訊和法規遵循狀態。
 效能:: 分析效能相關的計量，並識別可能需要進一步調查的資源。
 
 
-顯示的資訊會根據所選檢視和物件類型而有所不同。
+顯示的資訊會根據所選的維度與物件標籤而有所不同。
 
 
 
@@ -58,6 +60,8 @@ summary: 使用庫存監控機組健全狀況並調查 NetApp Console 本地部�
 * 追蹤代管儲存系統
 * 識別使用容量的 Volume 和其他物件
 * 調查潛在的安全性或效能問題
+* 審查保護範圍及關係健全狀況
+* 識別硬體故障和其他運作健全狀況問題
 * 尋找需要管理注意的資源
 
 

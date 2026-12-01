@@ -1,0 +1,179 @@
+---
+sidebar: sidebar 
+permalink: task-upgrade-console-local.html 
+keywords: NetApp Console local deployment upgrade, ISO upgrade, vCenter, vSphere, VM maintenance console, quiesced snapshot, deployment size, minimum disk size, disk requirements, etcd disk, Hard disk 6, 10 GiB disk 
+summary: 透過將 ISO 掛載到虛擬機器並使用維護主控台，來升級 NetApp Console 本機部署。 
+---
+= 使用 ISO 升級 NetApp Console 本機部署
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+使用 ISO 套用新的 NetApp Console 本機部署版本，並保留 VM 快照，以防需要恢復。
+
+升級 ISO 會同時更新虛擬機器作業系統和 Console 本機部署軟體。
+
+升級期間無法存取 Console 本機部署 Web 介面。虛擬機器在升級完成後會自動重新啟動。請勿關閉虛擬機器電源。
+
+
+
+[[prepare-to-upgrade-netapp-console-local-deployment]]
+== 準備升級 NetApp Console 本地部署
+
+審查最小部署規模、已知限制和存取要求，以避免可預防的升級中斷。
+
+[WARNING]
+====
+升級至版本 5.1.0 或更新版本會自動封鎖核准的允許清單之外的傳入連接埠，包括 TCP 連接埠 9083。在升級之前，請確認使用被封鎖連接埠的整合與管理流程。升級不會對使用被封鎖連接埠的連線發出警告。請將網路存取移至 TCP 連接埠 443 上的 HTTPS，並將其他相依性移至支援的連接埠。NetApp 不支援允許清單的例外情況。
+
+審查link:reference-ports-on-prem.html#blocked-inbound-ports["針對 NetApp Console 本地部署封鎖的傳入連接埠"]。
+
+====
+* 從 MVP GA 升級後，請規劃部署規模為中等。升級不會改變虛擬機器的虛擬 CPU 或記憶體容量。
+* 審查link:reference-local-known-limitations.html["Console 本機部署的已知限制"]。
+* 確認沒有 NetApp Backup and Recovery 作業正在進行中。
+* 請確保您擁有 vCenter 權限，以上傳 ISO、建立虛擬機器快照、編輯虛擬機器設定，以及存取虛擬機器 Web 控制台。
+* 取得 `maint`使用者密碼。
++
+
+NOTE: 您在部署 OVA 時設定了維護密碼。link:task-install-console-local-ova.html["了解 NetApp Console 在 VMware vCenter 中的本機部署"]。
+
+* 如果您打算在升級至 5.1.0 版本後從 Active IQ Unified Manager（Unified Manager）移轉，請規劃將 Console 操作管理員角色新增至已具有組織管理員角色的使用者。link:#assign-console-operations-admin-before-migration["了解升級後該做什麼"]。
+
+
+
+
+[[download-the-netapp-console-local-deployment-upgrade-iso]]
+== 下載 NetApp Console 本機部署升級 ISO
+
+下載升級 ISO 檔案，以便維護主控台可以驗證並套用新版本。
+
+.步驟
+. 從 https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["NetApp 支援網站"^]下載 Console 本機部署 ISO。
+
+
+
+
+[[check-the-vm-size-and-add-the-disks-before-you-upgrade]]
+== 升級前請檢查虛擬機器大小並新增磁碟
+
+確認虛擬機器大小，增加資源配置磁碟，並新增新磁碟，以確保升級不會停止。
+
+.步驟
+. 在 vSphere 用戶端中，選擇主控台本機部署虛擬機器。
+. 確認 VM 至少有 16 個預留的 vCPU 和 64 GB 的預留記憶體容量，這是中等部署規模。如果沒有，link:task-console-local-increase-vm-size.html["增加虛擬機器大小"]。
+. 刪除虛擬機器上的所有快照。VMware 不允許在有快照的情況下擴充磁碟。
+. 在 VM 上按一下滑鼠右鍵，然後選取 *Edit Settings* 。
+. 將 *硬碟 4* 設定為 `645` GB，然後選擇 *確定*。請勿變更其他磁碟。
++
+如果配置磁碟小於 645 GB，升級將停止。您無法從升級選單中增加磁碟大小。
+
+. 在 vSphere 用戶端中，選擇 *Launch Web Console*，然後使用 `maint`使用者名稱和維護密碼登入。
+. 輸入 `1`以開啟 *系統組態* 選單，然後輸入 `2`以選擇 *增加磁碟大小*。
+. 確認配置 Volume 約為 645 GB。您可以在「編輯設定」中的硬碟清單下查看大小。
+. 在「編輯設定」中，在與現有磁碟相同的控制器上新增一個新的 10 GiB 硬碟，然後選擇「確定」。
++
+請勿格式化磁碟，也不要從客體重新掃描磁碟。僅新增一個 10 GiB 磁碟。在執行升級之前，應用裝置無法看到該磁碟。
+
+
+
+
+
+[[create-a-snapshot-of-the-netapp-console-local-deployment-vm]]
+== 建立 NetApp Console 本機部署虛擬機器的快照
+
+建立靜默虛擬機器 Snapshot 快照技術，以便在升級失敗時擁有已知的恢復點。
+
+升級會將 etcd 資料庫移至新磁碟，而維護主控台無法將其移回。請在開始升級前建立快照。
+
+.步驟
+. 在 vSphere 用戶端中，選擇主控台本機部署虛擬機器。
+. 開啟 Snapshot 快照技術行動並選擇 *拍攝 Snapshot 快照技術*。
+. 輸入名稱和執行摘要，用於識別該快照為升級前的恢復點。
+. 如果 VMware Tools 和您的環境支援，請啟用客體檔案系統靜止功能。
+. 建立快照並確認其出現在虛擬機器快照清單中。
+
+
+
+
+[[upgrade-netapp-console-local-deployment-from-the-vm-maintenance-console]]
+== 從虛擬機器維護主控台升級 NetApp Console 本機部署
+
+從 VM 維護主控台套用已驗證的 ISO，以便主控台本機部署能夠使用新版本恢復線上狀態。
+
+.步驟
+. 將升級 ISO 上傳到 Console 本機部署 VM 可以存取的 vCenter 內容庫或資料存放區。
+. 確認 VM Web 主控台在應用程式狀態中顯示 *歡迎使用 NetApp Console Local*。
+. 在 vSphere 用戶端中，選擇主控台本機部署虛擬機器。
+. 掛載 ISO：
++
+.. 在 VM 上按一下滑鼠右鍵，然後選取 *Edit Settings* 。
+.. 選擇 CD/DVD 磁碟機，然後選擇適用的內容庫或資料儲存 ISO 選項。
+.. 瀏覽並選擇升級 ISO 檔案。
+.. 啟用 *已連線* 並選擇 *確定*。
+
+
+. 選擇 *Launch Web Console*。
+. 使用 `maint`使用者名稱和維護密碼登入。
+. 輸入  `1` 以開啟 *System Configuration* 選單。
+. 輸入 `3` 以選取 *升級*。
+. 確認您已掛載正確的 ISO 並備份了虛擬機器，然後在每個提示字元處輸入 `y`以開始升級。
++
+維護控制台會在套用升級前驗證 ISO 檔案。如果驗證失敗，請確認虛擬 CD/DVD 磁碟機中包含有效的升級 ISO 檔案。
+
++
+升級過程首先尋找新的 10 GiB 磁碟，並將 etcd 資料庫移動到該磁碟上。請保持升級過程運作。
+
+. 等待維護主控台報告升級成功，然後等待虛擬機器自動重新啟動。請勿關閉虛擬機器電源。
+. 驗證升級：
++
+.. 在 vSphere 用戶端中，確認虛擬機器電源狀態為 *開啟*。
+.. 確認您可以存取 Console 本機部署 Web 介面。
+.. 確認您的整合和管理流程能夠透過已核准的連接埠正常運作。
+
+
+. 卸載升級 ISO 檔案：
++
+.. 在 VM 上按一下滑鼠右鍵，然後選取 *Edit Settings* 。
+.. 選擇 CD/DVD 磁碟機並中斷 ISO 連線，或選擇 *客戶端裝置*。
+.. 選取 *OK*。
+
+
+
+
+.結果
+NetApp Console 本機部署升級至新版本。請保留升級前的快照，直到確認 Console 本機部署運作正常。然後根據貴組織的保留政策移除快照。
+
+
+
+[[fix-an-upgrade-that-stops]]
+== 修復導致升級停止的問題
+
+修復導致升級停止的磁碟問題，然後使用相同的 ISO 再次執行升級。
+
+* 如果維護主控台報告退出代碼 4 並顯示「升級失敗：控制平面磁碟遺失。」，則表示缺少新的 10 GiB 磁碟。在 vSphere Client 中新增 *硬碟 6*（10 GiB），且不要重新掃描。使用相同的 ISO 再次執行 *升級*。
+* 如果維護主控台報告退出代碼 3 並顯示 "Upgrade Failed: provisioner disk is smaller than 645 GB."，則 *硬碟 4* 小於 645 GB。擴充 *硬碟 4*，執行 *Increase disk size*，然後使用相同的 ISO 再次執行 *Upgrade*。
+
+
+
+
+[[assign-the-console-operations-admin-role-before-you-migrate-from-unified-manager]]
+[[assign-console-operations-admin-before-migration]]
+== 在從 Unified Manager 移轉之前，請指派 Console 操作管理員角色
+
+在開始之前，請授予執行移轉的使用者 Console 操作管理員角色，以免移轉因缺少權限而受阻。
+
+升級至 5.1.0 版本後，您可以從 Unified Manager 移轉到 Console 本機部署。移轉前，請新增 Console 操作管理員角色。移轉順序為：升級、新增角色，然後移轉。
+
+全新安裝的 5.1.0 版本不需要此步驟，因為第一個登入的使用者會自動獲得組織管理員和控制台操作管理員角色。link:task-aiqum-migrate-console.html#before-you-begin["了解您需要移轉的角色"]。
+
+.步驟
+. 完成本主題中的升級，並確認您可以存取 Console 本地部署 Web 介面。
+. 將 Console 操作管理員角色新增至已擁有組織管理員角色的使用者，以便該使用者可以移轉，然後授予存取並建立其他叢集。僅當您的組織已在使用超級管理員角色時，才使用該角色。link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["了解如何為現有成員新增存取角色"]。
+. 以該使用者登入並開始移轉。link:task-aiqum-migrate-console.html["了解如何從 Unified Manager 移轉至 Console 本機部署"]。
+

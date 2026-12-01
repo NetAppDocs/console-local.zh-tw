@@ -1,0 +1,92 @@
+---
+sidebar: sidebar 
+permalink: reference-vm-alerts.html 
+keywords: VM alerts, CPU usage alert, memory usage alert, disk space alert, low disk space, certificate expiry, certificate expired, proxy configuration failed, resource profile configuration failed, NFS persistent volume configuration failed, health alerts, alert severity, alert thresholds, warning, critical, troubleshoot, Alerts page, deployment size, resource profile, impact area, netapp console local 
+summary: 檢視 NetApp Console 本機部署針對其 VM 發出的 CPU、記憶體容量、磁碟空間、憑證和組態警示，包含嚴重性和臨界值。 
+---
+= NetApp Console 本地部署虛擬機器警報參考
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 本機部署會在其 VM 的 CPU、記憶體容量或磁碟空間不足、TLS 憑證即將到期，以及組態變更失敗時，於「警報」頁面上發出警報。
+
+
+
+[[resource-usage-alerts]]
+== 資源使用情況警報
+
+在 Console 本機部署服務變慢、逾時或失敗之前，找出 VM 何時需要更多 CPU、記憶體容量或磁碟空間。警示文字將部署大小稱為資源設定檔。
+
+link:task-console-local-increase-vm-size.html["了解如何增加虛擬機器大小"]。
+
+[cols="20,10,12,25,33"]
+|===
+| 警報名稱 | 嚴重程度 | 影響區域 | 引發時機 | 建議採取的措施 
+
+
+| 主控台 CPU 使用率高 | 警告 | 效能 | 5 分鐘平均 CPU 使用率超過 80% 且最高為 90%，持續 10 分鐘。 | 規劃為虛擬機器新增 CPU，然後增加部署規模。 
+
+
+| 主控台 CPU 使用率為關鍵 | 關鍵 | 效能 | 5 分鐘平均 CPU 使用率超過 90%，持續 10 分鐘。 | 為虛擬機器增加 CPU 資源，然後增加部署規模，例如從小型增大到中型。如果問題仍然存在，請聯絡 NetApp 支援。 
+
+
+| Console 磁碟空間不足 | 警告 | 容量 | 檔案系統已使用超過 80%，最多達到 90%，持續 24 小時。 | 規劃為虛擬機器新增磁碟空間，然後增加部署規模。 
+
+
+| Console 磁碟空間嚴重不足 | 關鍵 | 容量 | 檔案系統使用率超過 90% 達 24 小時。 | 為虛擬機器增加磁碟空間，然後增加部署規模，例如從小型增加到中型，以便 Console 本機部署使用新增的容量。如果問題持續發生，請聯絡 NetApp 支援。 
+
+
+| 主控台記憶體容量使用率高 | 警告 | 可用性 | 記憶體容量使用率超過 80% 且最高達 90%，持續 5 分鐘。 | 計劃增加虛擬機器的記憶體容量，然後增加部署規模。 
+
+
+| 主控台記憶體容量使用情況為關鍵 | 關鍵 | 可用性 | 記憶體容量使用率超過 90%，持續 5 分鐘。 | 為虛擬機器增加記憶體容量，然後增加部署大小，例如從小型增加到中型。如果問題持續發生，請聯絡 NetApp 支援。 
+|===
+
+
+[[how-resource-usage-alerts-open-and-close]]
+== 如何開啟和結案資源使用警報
+
+透過了解資源使用警報何時結案來判斷您的修復是否有效。
+
+* 每個檔案系統都會發出自己的磁碟警報，警報詳情會指出安裝點。
+* 每個資源一次只能顯示一個嚴重程度。當使用率超過 90% 時，關鍵警報將取代警告。
+* 當使用率降至臨界值以下時，警報會自動結案。警告會在使用率維持低於 80% 且持續時間與觸發警告的期間相同後結案：記憶體容量為 5 分鐘，CPU 為 10 分鐘，磁碟為 24 小時。
+
+
+
+
+[[configuration-and-certificate-alerts]]
+== 組態與憑證警報
+
+尋找失敗的虛擬機器組態變更，或即將過期或已經過期的 TLS 憑證，以便進行更正。
+
+[cols="30,12,15,43"]
+|===
+| 警報名稱 | 嚴重程度 | 影響區域 | 說明 
+
+
+| 憑證已過期 | 關鍵 | 安全性 | 虛擬機器 TLS 憑證已過期。 
+
+
+| 憑證即將到期 | 警告 | 安全性 | 虛擬機器 TLS 憑證將在 10 天後過期。 
+
+
+| NFS 持續性 Volume 組態失敗 | 關鍵 | 組態 | NFS 持久性 Volume 組態失敗，因此無法設定 NFS 持久性 Volume。 
+
+
+| Proxy 組態失敗 | 關鍵 | 組態 | Proxy 組態無法套用，這可能會影響依賴 Proxy 的功能的傳出通訊。 
+
+
+| 資源設定檔組態失敗 | 關鍵 | 組態 | 部署規模變更無法套用。 
+|===
+.相關資訊
+* link:concept-console-alerts.html["了解 NetApp Console 本地部署中的警示"]
+* link:task-alerts-monitor.html["在 NetApp Console 本地部署中監控和調查警示"]
+* link:task-install-ca-cert.html["為 NetApp Console 本機部署安裝 CA 簽署的 HTTPS 憑證"]
+

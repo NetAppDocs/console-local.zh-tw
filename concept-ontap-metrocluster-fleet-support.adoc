@@ -1,0 +1,54 @@
+---
+sidebar: sidebar 
+permalink: concept-ontap-metrocluster-fleet-support.html 
+keywords: metrocluster, mcc, protection relationships, snapmirror, disaster recovery, ontap, netapp console local 
+summary: 了解 NetApp Console 本機部署如何發現 ONTAP MetroCluster 系統，並與其餘機組一同顯示保護關係健全狀況。 
+---
+= 了解 NetApp Console 本機部署中的 ONTAP MetroCluster 支援
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 本機部署可發現 ONTAP MetroCluster 系統，並與您的其餘機組一起顯示其保護關係健全狀況，因此您不需要分隔的工具來追蹤 MetroCluster 狀態。
+
+使用 Console 本機部署中的 MetroCluster 支援來：
+
+* 在 MetroCluster 組態中探索並新增主要與次要系統。
+* 與機組中的其他保護關係一同檢視 MetroCluster 關係健全狀況。
+* 將 MetroCluster 關係與其他 ONTAP 保護關係類型（例如 SnapMirror 非同步複寫和 SnapMirror Active Sync）區分開來。
+
+
+
+NOTE: Console 本機部署不支援建立或重新設定 MetroCluster 關係，以及切換或接管作業。
+
+
+
+[[detect-metrocluster-relationships]]
+== 偵測 MetroCluster 關係
+
+當您將 MetroCluster 組態中的兩個合作夥伴叢集新增至同一個機組時，Console 本機部署會偵測並顯示該關係。您不需要自行建立關係。
+
+在 Canvas 中，有一條線連接這兩個系統。選取該線以查看 MetroCluster 關係及其連線狀態。在表格檢視中，開啟叢集的關係檢視以查看來源系統和目的地系統。
+
+如果合作夥伴叢集位於不同的機組中，則 *連線* 區段會報告對等站台在目前的機組中無法使用。
+
+
+
+[[protection-relationship-types]]
+== 保護關係類型
+
+ONTAP 支援系統之間的多種保護關係。Console 本機部署會區分這些關係，以便您識別哪種類型的保護適用於特定關係：
+
+* *MetroCluster*：兩個 ONTAP 叢集之間的同步、雙向保護關係，通常用於持續可用度。
+* *SnapMirror 非同步複寫*：來源與目的地 Volume 之間排定的單向複寫關係。
+* *SnapMirror Active Sync*：一種同步複寫關係，支援業務關鍵工作負載的自動容錯移轉。
+
+
+.相關資訊
+* link:task-add-systems.html["將儲存系統新增至 NetApp Console 本機部署"]
+

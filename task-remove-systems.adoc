@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: task-remove-systems.html 
+keywords: remove storage systems, delete storage systems, permanently delete, fleet, storage management, ONTAP, StorageGRID, E-Series, netapp console local 
+summary: 從機組移除儲存系統，或將其從 NetApp Console 本機部署中永久刪除。 
+---
+= 從 NetApp Console 本機部署移除儲存系統
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+當儲存系統不再需要在該機組範圍內進行代管時，請將其從機組中移除；或者，當您完全不再希望由 NetApp Console 本機部署來管理該系統時，請將其從組織中永久刪除。
+
+.所需存取權限
+組織管理員或超級管理員。link:reference-iam-platform-roles.html#organization-admin-roles["了解組織管理員權限"]。link:reference-iam-platform-roles.html#super-admin-roles["了解超級管理員權限"]。
+
+組織管理員或超級管理員可以從機組中移除系統，或將其從組織中永久刪除。
+
+
+
+[[remove-a-system-from-a-fleet]]
+== 從機組中移除系統
+
+縮小機組的範圍，而不影響儲存系統本身或其在其他機組中的成員資格。
+
+.步驟
+. 選擇 *儲存設備 > 機隊*。
+. 選擇*系統*。
+. 使用 *機組* 篩選器選擇包含要移除之系統的機組。
+. 選擇系統，然後從行動選單 image:icon-action.png["一個由三個並排的點組成的圖示"] 選擇 *移除系統*。
+. 選擇 *從機組中移除*。
++
+此系統已從所選機組中移除。如果該系統屬於其他機組，則它仍會在這些機組中顯示，且基礎儲存系統本身不受影響。若要稍後將系統重新新增至機組，請在「系統」頁面上選取 *關聯系統*。
+
+
+
+
+
+[[permanently-delete-a-system-from-the-organization]]
+== 從組織永久刪除系統
+
+當您不再希望在組織內的任何地方代管某個系統時，請永久刪除該系統，並請注意，若要再次管理它，您必須重新新增它。
+
+
+NOTE: 只有當系統屬於單一機組且您擁有組織管理員或超級管理員角色時，此選項才可用。
+
+.步驟
+. 選擇 *儲存設備 > 機隊*。
+. 選擇*系統*。
+. 使用 *機組* 篩選器選擇包含要移除之系統的機組。
+. 選擇系統，然後從行動選單 image:icon-action.png["一個由三個並排的點組成的圖示"] 選擇 *移除系統*。
+. 選取核取方塊 *從機組和組織中移除此系統。資料將在保留期間到期後刪除。*
+. 選擇 *從組織中移除*。
++
+該系統已從機組和組織中移除。NetApp Console 本機部署會在保留期間到期時刪除系統資料。如果在此之前重新新增該系統，其資料和歷史記錄將會恢復。
+
++
+** link:task-add-systems.html["了解如何新增儲存系統"]
+** link:task-update-system-credentials.html["了解如何更新儲存系統認證資料"]
+
+
+

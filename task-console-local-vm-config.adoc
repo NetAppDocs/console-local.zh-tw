@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-local-vm-config.html 
-keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host 
-summary: 部署 Console 本機部署後，您可以對現有的 vCenter 或 ESXi 主機進行變更。 
+keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0, 10.43.0.0, maint password 
+summary: 從維護主控台維護 NetApp Console 本機部署 VM，包括維護密碼、路由、搜尋網域、CIDR 和診斷工具。 
 ---
-= 維護您的 vCenter 或 ESXi 主機以進行 NetApp Console 本機部署
+= 維護 NetApp Console 本機部署 VM
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,24 +14,19 @@ summary: 部署 Console 本機部署後，您可以對現有的 vCenter 或 ESXi
 
 
 [role="lead"]
-在 NetApp Console 本機部署中，您可以在部署 Console 本機部署後，對現有的 VCenter 或 ESXi 主機進行變更。
+透過變更維護密碼、更新網路設定及開啟診斷工具，確保執行 NetApp Console 本機部署的虛擬機器安全且可存取。
 
-使用虛擬機器 Web 控制台執行下列維護任務：
-
-* 重新啟動 Console 本機部署
-* 更新靜態路由
-* 更新搜尋網域
-
+若要新增 CPU 或記憶體容量，link:task-console-local-increase-vm-size.html["增加虛擬機器大小"]。
 
 .限制
-您只能透過維護主控台檢視（無法更新）有關 IP 位址、DNS 和閘道的資訊。
+維護控制台會顯示 IP 位址、DNS 和閘道。您無法透過維護控制台變更這些資訊。
 
 
 
-[[access-the-vm-maintenance-console]]
-== 存取虛擬機器維護主控台
+[[access-the-maintenance-console-of-the-console-local-deployment-vm]]
+== 存取 Console 本機部署 VM 的維護主控台
 
-您可以從 vSphere 用戶端存取維護主控台。
+進入維護選單，以便您可以變更設定並對託管 Console 本機部署的 VM 執行診斷。
 
 .步驟
 . 開啟 vSphere 用戶端並登入您的 vCenter。
@@ -42,10 +37,10 @@ summary: 部署 Console 本機部署後，您可以對現有的 vCenter 或 ESXi
 
 
 
-[[change-the-maint-user-password]]
-=== 變更 maint 使用者密碼
+[[change-the-maint-user-password-for-the-console-local-deployment-vm]]
+== 變更 Console 本機部署虛擬機器的 maint 使用者密碼
 
-您可以變更該 `maint`使用者的密碼。
+變更 maint 密碼，使其符合貴公司的安全性標準，這可能需要密碼輪換。
 
 .步驟
 . 開啟 vSphere 用戶端並登入您的 vCenter。
@@ -53,15 +48,24 @@ summary: 部署 Console 本機部署後，您可以對現有的 vCenter 或 ESXi
 . 選擇 *Launch Web Console*。
 . 使用建立虛擬機器執行個體時指定的使用者名稱和密碼登入虛擬機器執行個體。使用者名稱是 `maint`，密碼是建立虛擬機器執行個體時指定的密碼。
 . 點擊 `1`以檢視 `System Configuration`功能表。
-. 輸入 `1`以變更維護使用者密碼，並按照螢幕提示操作。
+. 輸入 `1`以選擇 *更新維護密碼* ，然後按照螢幕提示操作。
 
+
+
+
+[[restart-console-local-deployment]]
+== 重新啟動 Console 本機部署
+
+當 Console 本機部署沒有回應時，請重新啟動它以便再次使用。
+
+必要時，請使用 VM 工具重新啟動主控台本機部署。
 
 
 
 [[view-network-settings-for-the-console-local-deployment-vm]]
-=== 檢視 Console 本地部署虛擬機器的網路設定
+== 檢視 Console 本地部署虛擬機器的網路設定
 
-在 vSphere 用戶端中檢視 Console 本機部署虛擬機器的網路設定，以確認或疑難排解網路問題。您只能檢視（不能更新）以下網路設定： IP 位址和 DNS 詳細資料。
+檢視 IP 位址、DNS 和閘道，以便您可以疑難排解 VM 上的網路問題。
 
 .步驟
 . 開啟 vSphere 用戶端並登入您的 vCenter。
@@ -74,14 +78,15 @@ summary: 部署 Console 本機部署後，您可以對現有的 vCenter 或 ESXi
 
 
 
-[[update-the-static-routes-for-the-console-local-deployment-vm]]
-=== 更新 Console 本機部署 VM 的靜態路由
+[[update-static-routes-for-the-console-local-deployment-vm]]
+== 更新 Console 本機部署虛擬機器的靜態路由
 
-根據需要為 Console 本機部署 VM 新增、更新或移除靜態路由。
+新增、更新或移除靜態路由，以便虛擬機器使用您指定的路徑。
 
 .步驟
 . 開啟 vSphere 用戶端並登入您的 vCenter。
 . 選擇託管 Console 本機部署的虛擬機器執行個體。
+. 對虛擬機器建立快照，以便在變更導致問題時擁有恢復點。如果 VMware Tools 和您的環境支援，請啟用客體檔案系統靜默。
 . 選擇 *Launch Web Console*。
 . 使用建立虛擬機器執行個體時指定的使用者名稱和密碼登入虛擬機器執行個體。使用者名稱是 `maint`，密碼是建立虛擬機器執行個體時指定的密碼。
 . 點擊 `2`以檢視 `Network Configuration`功能表。
@@ -93,17 +98,18 @@ summary: 部署 Console 本機部署後，您可以對現有的 vCenter 或 ESXi
 
 
 
-[[update-domain-search-settings-for-the-console-local-deployment-vm]]
-=== 更新 Console 本機部署虛擬機器的網域搜尋設定
+[[update-search-domains-for-the-console-local-deployment-vm]]
+== 更新 Console 本地部署 VM 的搜尋網域
 
-您可以更新 Console 本機部署虛擬機器的搜尋網域設定。
+更新搜尋網域，使 VM 能夠解析您指定的網域中的名稱。
 
 .步驟
 . 開啟 vSphere 用戶端並登入您的 vCenter。
 . 選擇託管 Console 本機部署的虛擬機器執行個體。
+. 對虛擬機器建立快照，以便在變更導致問題時擁有恢復點。如果 VMware Tools 和您的環境支援，請啟用客體檔案系統靜默。
 . 選擇 *Launch Web Console*。
 . 使用建立虛擬機器執行個體時指定的使用者名稱和密碼登入虛擬機器執行個體。使用者名稱是 `maint`，密碼是建立虛擬機器執行個體時指定的密碼。
-. 點擊 `2``以檢視 `Network Configuration`選單。
+. 點擊 `2`以檢視 `Network Configuration`功能表。
 . 輸入 `8`以更新網域搜尋設定，並依照螢幕提示操作。
 . 按 Enter 鍵。
 . （可選）進行其他變更。
@@ -112,11 +118,36 @@ summary: 部署 Console 本機部署後，您可以對現有的 vCenter 或 ESXi
 
 
 
+[[change-the-pod-and-service-network-cidrs-for-console-local-deployment]]
+[[change-pod-service-network-cidrs]]
+== 變更 Console 本機部署的 pod 和服務網路 CIDR
+
+當 pod 和服務網路與網路上的位址衝突時，請將 pod 和服務網路從預設的 10.42.0.0/16 和 10.43.0.0/16 範圍移出。
+
+
+CAUTION: 更改範圍會重新安裝內部平台並重新啟動 VM。重新啟動完成之前，Console 本機部署將無法使用。
+
+.步驟
+. 開啟 vSphere 用戶端並登入您的 vCenter。
+. 選擇託管 Console 本機部署的虛擬機器執行個體。
+. 對虛擬機器建立快照，以便在變更導致問題時擁有恢復點。如果 VMware Tools 和您的環境支援，請啟用客體檔案系統靜默。
+. 選擇 *Launch Web Console*。
+. 使用建立虛擬機器執行個體時指定的使用者名稱和密碼登入虛擬機器執行個體。使用者名稱是 `maint`，密碼是建立虛擬機器執行個體時指定的密碼。
+. 點擊 `1`以檢視 `System Configuration`功能表。
+. 輸入 `5`以選擇 *更新 Pod/服務網路 CIDR*。
+. 根據提示，輸入新的 pod 網路 CIDR 和新的服務網路 CIDR。
+. 確認預檢報告 `No reachability detected to configured ranges.`
+. 輸入  `yes` 以確認變更。
+. 等待虛擬機器重新啟動。
+
+
+
+
 [[access-the-console-local-deployment-diagnostic-tools]]
 [[connect-vcenter-host]]
-=== 存取 Console 本機部署診斷工具
+== 存取 Console 本機部署診斷工具
 
-存取診斷工具以疑難排解 Console 本機部署問題。NetApp Support 在疑難排解問題時可能會要求您執行此操作。
+開啟診斷工具以便您排解問題，因為 NetApp 支援人員可能會要求您這麼做。
 
 .步驟
 . 開啟 vSphere 用戶端並登入您的 vCenter。
@@ -130,11 +161,9 @@ summary: 部署 Console 本機部署後，您可以對現有的 vCenter 或 ESXi
 
 
 [[access-the-console-local-deployment-diagnostic-tools-remotely]]
-=== 遠端存取 Console 本機部署診斷工具
+== 遠端存取 Console 本機部署診斷工具
 
-您可以使用 Putty 等工具遠端存取診斷工具。透過指派一次性密碼，啟用對 Console 本機部署虛擬機器的 SSH 存取。
-
-SSH 存取可啟用複製和貼上等進階終端機功能。
+設定一次性密碼，以便您可以從自己的電腦執行診斷工具。
 
 .步驟
 . 開啟 vSphere 用戶端並登入您的 vCenter。
@@ -142,6 +171,6 @@ SSH 存取可啟用複製和貼上等進階終端機功能。
 . 選擇 *Launch Web Console*。
 . 使用建立虛擬機器執行個體時指定的使用者名稱和密碼登入虛擬機器執行個體。使用者名稱是 `maint`，密碼是建立虛擬機器執行個體時指定的密碼。
 . 點擊 `3`以檢視 `Support and Diagnostics`功能表。
-. 輸入 `2`以存取診斷工具，並依照螢幕提示設定 24 小時後過期的一次性密碼。
+. 輸入 `2`以設定一次性密碼，並依照螢幕上的提示操作。密碼將在 24 小時後過期。
 . 使用 Putty 等 SSH 工具，透過使用者名稱 `diag`和您設定的一次性密碼連線到 Console 本機部署 VM。
 

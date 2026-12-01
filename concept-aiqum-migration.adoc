@@ -1,0 +1,173 @@
+---
+sidebar: sidebar 
+permalink: concept-aiqum-migration.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NCL, clusters, users, roles, directory server, email server, performance service levels, performance policies, storage classes, fleet, validation, historical data 
+summary: 決定將哪些 Active IQ Unified Manager 資源帶入 NetApp Console 本地部署，並規劃移轉不會匯入的內容。 
+---
+= 規劃從 Active IQ Unified Manager 到 NetApp Console 本地部署的移轉
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+決定將哪些資源從 Active IQ Unified Manager（Unified Manager）遷移到 NetApp Console 本機部署，並規劃移轉未匯入的項目。
+
+
+
+[[requirements-and-limits-for-a-unified-manager-migration]]
+== Unified Manager 移轉的要求與限制
+
+* 擁有超級管理員或控制台操作管理員角色的使用者可以執行移轉。link:task-aiqum-migrate-console.html#before-you-begin["了解如何取得您需要的角色"]。
+* 主控台本機部署支援從 Unified Manager 9.13 或更新版本移轉，以及移轉執行 ONTAP 9.12 或更新版本的叢集。
+
+
+
+
+[[resources-you-can-migrate-from-active-iq-unified-manager]]
+== 您可以從 Active IQ Unified Manager 移轉的資源
+
+移轉精靈會探索下列 Unified Manager 資源，並讓您選擇要匯入的資源：
+
+[cols="1,3"]
+|===
+| 資源 | Console 本機部署如何匯入它 
+
+
+| 叢集 | 主控台本機部署會將您選擇的叢集新增至名為 *Unified Manager Fleet* 的機組。您需要為每個叢集提供 ONTAP 管理員認證資料。 
+
+
+| 本機使用者 | Console 本機部署會匯入您選擇的使用者，並為每個使用者指派一個角色。 
+
+
+| 遠端使用者 | 主控台本機部署會匯入您選取的使用者，並為每個使用者指派一個角色。遠端使用者透過目錄伺服器登入。 
+
+
+| 目錄伺服器 | 您可以選擇移轉 Unified Manager 目錄伺服器，或是不移轉。Console 本機部署使用目錄伺服器進行遠端使用者登入。Console 本機部署僅移轉已啟用的 Active Directory 伺服器。 
+
+
+| 電子郵件伺服器 | 您可以選擇使用 Console 本機部署中已設定的郵件伺服器，或移轉 Unified Manager 郵件伺服器。Console 本機部署使用該郵件伺服器邀請本機使用者並傳送通知。 
+
+
+| 效能服務層級 | 主控台本機部署會將您選擇的每個自訂效能服務層級匯入為效能原則，並為每個匯入的原則建立儲存設備類別。 
+|===
+移轉成功後，您還可以匯入 90 天的歷史資料。
+
+
+
+[[resource-dependencies-in-a-unified-manager-migration]]
+[[resource-dependencies]]
+== Unified Manager 移轉中的資源相依性
+
+有些資源依賴其他資源：
+
+* *本機使用者*：只有在 Unified Manager 或 Console 本機部署具有電子郵件伺服器時，Console 本機部署才會將其匯入。
+* *遠端使用者*：主控台本機部署僅在下列情況下匯入它們：
++
+** 主控台本機部署沒有目錄伺服器，且您移轉 Unified Manager 目錄伺服器。
+** 主控台本機部署已擁有一個與 Unified Manager 目錄伺服器設定相同的 Active Directory 伺服器。主控台本機部署會比較基本 DN 和 IP 位址以確認符合。
+
+
+* *目錄伺服器*：如果主控台本機部署已經有目錄伺服器，精靈會停用移轉 Unified Manager 目錄伺服器的選項。
+
+
+
+
+[[resources-that-console-local-deployment-does-not-import-from-unified-manager]]
+[[resources-not-imported]]
+== Console 本機部署不會從 Unified Manager 匯入的資源
+
+Console 本機部署不會匯入每一個已探索的資源。精靈會顯示每個資源是否已準備好匯入，並解釋未準備好的原因。
+
+* *系統定義的效能服務層級*：Console 本機部署已包含系統定義的效能原則。對於每個層級，如果儲存設備類別不存在，它會建立一個儲存設備類別，並將您的工作負載與其建立關聯。
+* *與現有 Console 本機部署效能原則相符的自訂效能服務等級*：Console 本機部署不會匯入重複項。
+* *透過配置空間設定峰值 IOPS 的效能服務層級*：主控台本機部署不會匯入這些層級。
+* *Console 本機部署無法匯入的使用者*：
++
+** 資料庫使用者、鎖定使用者、維護使用者和遠端群組。
+** 已存在於 Console 本機部署中且具有相同電子郵件地址的使用者。
+** 當 Unified Manager 中沒有可用的目錄伺服器時，或在移轉之後的遠端使用者。
+** 移轉後沒有郵件伺服器可用時的本機使用者。
+
+
+* *OpenLDAP 目錄伺服器*：主控台本機部署僅移轉 Active Directory。
+* *其他 Unified Manager 設定*：Console 本機部署僅移轉叢集、使用者、目錄伺服器、電子郵件伺服器和效能服務層級。它不會移轉其他設定，例如警示設定、臨界值和標籤。
+
+
+
+
+[[console-local-deployment-roles-for-imported-unified-manager-users]]
+[[user-roles-in-console]]
+== 匯入的 Unified Manager 使用者的主控台本機部署角色
+
+控制台本機部署會根據使用者在 Unified Manager 中的角色，為每個匯入的使用者指派一個角色：
+
+[cols="1,1,1"]
+|===
+| Unified Manager 中的角色 | 在 Console 本機部署中的角色 | 範圍 
+
+
+| 應用程式管理員 | 超級管理員 | 組織 
+
+
+| 儲存管理員 | 儲存管理員 | 艦隊 
+
+
+| 操作員 | 儲存檢視器 | 艦隊 
+|===
+對於具有機組範圍的角色，Console 本機部署會將角色指派給 *Unified Manager 機組*。Console 本機部署不會移轉使用者群組。
+
+Console 本機部署會將超級管理員角色指派給每個應用程式管理員。如果您的組織遵循最小權限實務做法，請審查匯入的指派，並在使用者不需要完整管理存取時，為每位使用者指派更具體的角色link:reference-iam-platform-roles.html#super-admin-roles["了解超級管理員權限"]。
+
+
+
+[[migration-statuses-and-next-actions-in-a-unified-manager-migration]]
+== Unified Manager 移轉中的移轉狀態與後續行動
+
+移轉精靈包含三個步驟：*探索*、*審查並驗證資源*和*移轉*。驗證和移轉在背景執行，可能需要幾分鐘。您可以退出精靈，並在 *移轉 Active IQ Unified Manager* 頁面上追蹤進度。
+
+*移轉*表格顯示每次執行的狀態，以及您可以採取的下一個行動：
+
+[cols="1,3"]
+|===
+| 狀態 | 下一步行動 
+
+
+| *驗證失敗* | 選擇 *修復錯誤*，更正錯誤，然後再次驗證。 
+
+
+| *正在移轉* | 請等待移轉完成。您無需執行任何行動。 
+
+
+| *已移轉* | 視需要選擇 *匯入歷史記錄* 以匯入 90 天的歷史資料。 
+
+
+| *部分移轉*，歷史記錄狀態為 *失敗* | 選取 *匯入歷史記錄* 以重試匯入。 
+
+
+| *失敗* | 選擇待處理的行動 *移轉*，僅重試失敗的資源。 
+|===
+如果探索失敗並結束精靈，請為該次執行選取 *重新探索*。
+
+
+
+[[historical-data-you-can-import-from-unified-manager]]
+[[historical-data-you-can-import]]
+== 您可以從 Unified Manager 匯入的歷史資料
+
+移轉成功後，您可以匯入已移轉叢集的 90 天容量和效能歷史記錄，以便 Console 本機部署中的圖表顯示移轉之前的趨勢。
+
+您無法直接從精靈匯入此資料。您需要從 Console 本機部署下載匯出工具，在 Unified Manager 主機上執行該工具，然後上傳它所建立的檔案。
+
+匯入歷史資料前，請考慮以下事項：
+
+* Console 本地部署僅匯入最近 90 天的資料。對於容量歷史記錄，它會匯入最近 30 天每天一個資料點，以及剩餘 60 天每週一個資料點。對於效能歷史記錄，它會匯入最近 30 天的 5 分鐘樣本，以及剩餘 60 天的每小時彙總資料。
+* 如果 Unified Manager 在某個時間內沒有記錄，則 Console 本機部署中的圖表會顯示空白。Console 本機部署不會用零值填滿空白。
+
+
+link:reference-aiqum-metrics-mapping.html["了解哪些圖表顯示匯入的歷史記錄，以及哪些內容不會轉移"]。
+
+link:task-aiqum-migrate-console.html["了解如何從 Unified Manager 移轉至 Console 本機部署"]。

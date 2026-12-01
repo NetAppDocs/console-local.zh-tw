@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: reference-local-known-limitations.html 
-keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, IP range 
+keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, blocked ports, firewall 
 summary: NetApp Console 本機部署中已知限制的參考。 
 ---
 = NetApp Console 本地部署的已知限制
@@ -23,26 +23,28 @@ summary: NetApp Console 本機部署中已知限制的參考。
 
 
 
-[[possible-conflict-with-ip-addresses-in-the-10-42-0-016-and-10-43-0-016-ranges]]
-=== 可能與 10.42.0.0/16 和 10.43.0.0/16 範圍內的 IP 位址衝突
+[[inbound-access-is-limited-to-approved-ports]]
+=== 傳入存取僅限於核准的連接埠
 
-NetApp Console 本機部署使用固定位址空間進行服務間通訊。IP 位址範圍 10.42.0.0/16 和 10.43.0.0/16 用於內部網路。在部署 Console 本機部署之前，請確保這些 IP 位址範圍未指派給提供給 Console 本機部署的 VLAN 上的其他虛擬機器、DHCP 範圍、DNS 記錄或負載平衡器 VIP 集區。
+從 5.1.0 版本開始，Console 本地部署的全新安裝和升級僅允許透過已批准的連接埠進行傳入存取，並區塊所有其他傳入流量。NetApp 不支援對傳入連接埠允許清單進行例外設定。依賴被區塊連接埠的整合或管理流程在安裝或升級後將停止運作。
 
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["了解如何變更虛擬機器介面的 IP 位址。"^]
+升級前，請將相依性移至已核准的安全的連接埠。使用 TCP 連接埠 443 上的 HTTPS 存取 Web 介面。
+
+檢閱 Console 本機部署的 link:reference-ports-on-prem.html#allowed-inbound-ports["允許的傳入連接埠"] 與 link:reference-ports-on-prem.html#blocked-inbound-ports["封鎖的傳入連接埠"]。
 
 
 
 [[shared-linux-hosts-are-not-supported]]
 === 不支援共享的 Linux 主機
 
-NetApp Console 本地部署不支援在與其他應用程式共享的虛擬機器上進行。虛擬機器必須專用於 NetApp Console 本地部署。
+與其他應用程式共享的虛擬機器不支援 Console 本機部署。虛擬機器必須專用於 Console 本機部署。
 
 
 
 [[third-party-agents-and-extensions]]
 === 第三方代理程式和擴充功能
 
-NetApp Console 本地部署虛擬機器不支援第三方代理程式或虛擬機器擴充功能。
+Console 本機部署 VM 不支援第三方代理程式或 VM 擴充。
 
 
 
@@ -59,3 +61,62 @@ NetApp Console 本地部署虛擬機器不支援第三方代理程式或虛擬�
 
 | Active Directory 整合 | 本機使用者和 Active Directory 使用者不支援重複的電子郵件地址。例如，如果初始本機組織管理員之後將自己新增為 Active Directory 使用者，則必須使用不同的電子郵件地址。 
 |===
+
+
+[[storagegrid-limitations]]
+== StorageGRID 的限制
+
+Console 本地部署支援 StorageGRID 11.9、12.0 和 12.1.0。如果某個限制僅適用於其中部分版本，則會列出該版本。
+
+
+
+[[grid-manager-operations-not-available]]
+=== Grid Manager 作業無法使用
+
+下列 Grid Manager 作業無法從 Console 本機部署中使用。若要執行這些作業，請直接登入 Grid Manager。
+
+[cols="1,3"]
+|===
+| Grid Manager 選單 | 作業無法使用 
+
+
+| 使用者 | 登出連結、API 文件連結、變更密碼 
+
+
+| 節點 | 從「節點」>「SANtricity System Manager」標籤存取 SANtricity System Manager。檢視警報時，選取建議動作中的某些連結。指向不支援的 Grid Manager 頁面的連結無法正常運作。 
+
+
+| 租戶 | 從「建立租戶」精靈或「租戶」頁面登入租戶帳戶。使用 Tenant Manager。您可以在 Console 本機部署中建立租戶帳戶，但租戶使用者無法在該處登入。 
+
+
+| ILM | 儲存設備等級連結（11.9 和 12.0） 
+
+
+| 組態 | 網格密碼、安全設定 > 瀏覽器閒置逾時、單一登入、SNMP 代理程式 > BMC 介面的 MIB 檔案 
+
+
+| 維護 | 恢復套件、軟體更新 
+
+
+| 支援 | 網格拓撲（11.9）。日誌收集（11.9）。在 12.0 和 12.1.0 中，支援日誌收集，但無法使用下載日誌。所有指向 Prometheus 計量和 Grafana 儀表板的連結。所有舊版警報選項（11.9）。連結成本（11.9 和 12.0）。NMS 實體（11.9）。 
+|===
+
+
+[[updated-display-names-dont-appear-in-console-local-deployment]]
+=== 更新後的顯示名稱不會顯示在 Console 本機部署中
+
+如果您使用重新命名程序為站台或網格定義新的顯示名稱，則新的顯示名稱不會反映在 Console 本機部署中。系統會繼續顯示系統名稱，而非新的顯示名稱。
+
+
+
+[[error-when-filtering-alerts]]
+=== 篩選警報時發生錯誤
+
+在 Console 本機部署中使用 Grid Manager 時，使用多個篩選器篩選警示頁面的內容會導致錯誤。
+
+
+
+[[error-when-editing-grid-federation-connection]]
+=== 編輯網格聯盟連線時發生錯誤
+
+在 Console 本機部署中使用 Grid Manager 時，編輯網格聯盟連線時可能會出現閘道逾時錯誤。

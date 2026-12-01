@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: 這份關於 NetApp Console 本機部署中 ONTAP 升級的文件是作為技術預覽提供。對於此預覽產品， NetApp 保留在正式發行前修改產品詳細資料、內容和時間表的權利。

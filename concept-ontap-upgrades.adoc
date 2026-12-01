@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: concept-ontap-upgrades.html 
+keywords: ontap upgrade, fleet upgrade, upgrade orchestration, CVE, vulnerability, upgrade readiness, ontap version, netapp console local 
+summary: 在 NetApp Console 本地部署中追蹤整個機組的 ONTAP 版本法規遵循、漏洞暴露情況，以及升級準備和進度。 
+---
+= 了解 NetApp Console 本地部署中的 ONTAP 升級
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console 本機部署可讓您單一檢視整個機組的 ONTAP 版本法規遵循、漏洞暴露情況以及升級準備情況，因此您可以規劃和追蹤 ONTAP 升級，而無需手動將安全性公告與系統試算表進行交叉比對。
+
+
+NOTE: 這份關於 NetApp Console 本機部署中 ONTAP 升級的文件是作為技術預覽提供。對於此預覽產品， NetApp 保留在正式發行前修改產品詳細資料、內容和時間表的權利。
+
+如果沒有整個機組的檢視，要確定哪些系統暴露於特定漏洞，就意味著要逐一對照每個系統的目前版本來檢查安全性公告，而且沒有統一的檢視來顯示哪些系統已準備好升級，或者哪些因素可能會區塊升級成功完成。
+
+在 Console 本機部署中使用 ONTAP 升級以：
+
+* 查看您機組中所有系統的 ONTAP 版本經銷和升級準備。
+* 確定哪些系統暴露於已知漏洞（CVE），以及有多少系統或機組受到影響。
+* 升級前，請審查每個系統的升級準備情況，並解決任何障礙。
+* 追蹤正在進行的升級狀態並審查升級歷史記錄。
+
+
+
+NOTE: StorageGRID 和 E 系列系統不支援升級。本頁面僅涵蓋 ONTAP 升級。
+
+
+
+[[upgrades-dashboard]]
+== 升級儀表板
+
+升級儀表板可為您提供機組升級狀態的每日分類檢視。透過範圍選擇器，您可以檢視整個組織或篩選出特定機組。
+
+儀表板顯示：
+
+* *準備狀況*：有多少系統已準備好升級，有多少系統被阻止升級。
+* *漏洞*：有多少開啟的 CVE 會影響您的機組，以及有多少系統有關鍵漏洞。
+* *正在進行的升級*：目前有多少升級正在進行，有多少升級已暫停。
+* 按機組的總結，顯示每個機組的準備升級比率、關鍵漏洞數量和進行中的升級數量。
+* 一份涵蓋整個機組的漏洞總結，包括開啟的 CVE 數量、受影響的機組和系統，以及嚴重程度細分（關鍵、高、中、低）。
+* 整個機組的 ONTAP 版本經銷與硬體經銷。
+
+
+
+
+[[ontap-upgrades-page]]
+== ONTAP 升級頁面
+
+ONTAP 升級頁面用於審查升級準備情況、監控進行中的升級，以及審查升級記錄。它包含三個索引標籤：
+
+* *準備就緒*：列出每個系統的目前和目標 ONTAP 版本、已知漏洞，以及升級準備就緒狀態（準備就緒或已封鎖）。在解決所有準備就緒問題之前，系統會遭到封鎖。
+* *升級進行中*：列出目前正在升級的系統，包括目前階段（例如下載升級映像或安裝 ONTAP）、遇到的任何問題以及經過的時間。
+* *升級歷史記錄*：列出已完成和失敗的升級，包括結果和遇到的任何問題。
+
+
+.相關資訊
+* link:task-ontap-upgrades-monitor.html["監控 ONTAP 升級準備度與狀態"]
+* link:reference-ontap-upgrade-status.html["了解 ONTAP 升級狀態值"]
+

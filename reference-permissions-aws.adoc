@@ -1,0 +1,104 @@
+---
+sidebar: sidebar 
+permalink: reference-permissions-aws.html 
+keywords: aws, permissions, iam, amazon s3, backup and recovery, search and restore, datalock 
+summary: 檢閱 IAM 使用者在 NetApp Console 本機部署中，針對 NetApp Backup and Recovery 所需的 AWS 權限。 
+---
+= 在 NetApp Console 本機部署中 NetApp Backup and Recovery 的 AWS 權限
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+授予 NetApp Backup and Recovery 所需的 AWS 權限，以便 NetApp Console 本機部署可以管理您在 Amazon S3 中的 Backup and Recovery 資源。
+
+將權限指派給 IAM 使用者，您會將其存取金鑰 ID 和秘密存取金鑰新增至 Console 本機部署。Console 本機部署 VM 會使用這些憑證發出 AWS API 請求。
+
+備份和復原也需要對 ONTAP 叢集擁有 S3 權限。有關 ONTAP 原則和目前目的地要求，請參閱 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["為 NetApp Backup and Recovery 設定 S3 權限"^]。
+
+
+
+[[required-aws-permissions-for-backup-and-recovery]]
+== 備份和還原所需的 AWS 權限
+
+授予這些權限以進行標準 Backup and Recovery 作業：
+
+* s3:GetBucketLocation
+* s3:ListAllMyBuckets
+* s3：ListBucket
+* s3：CreateBucket
+* s3:GetLifecycleConfiguration
+* s3:PutLifecycleConfiguration
+* s3：PutBucketTagging
+* s3:ListBucketVersions
+* s3:GetBucketAcl
+* s3:PutBucketPublicAccessBlock
+* s3:GetObject
+* ec2:DescribeVpcEndpoints
+* kms:ListAliases
+* s3:PutEncryptionConfiguration
+
+
+
+
+[[additional-aws-permissions-for-search-and-restore]]
+== 用於搜尋和復原的額外 AWS 權限
+
+使用「搜尋和復原」時，請授予這些額外權限：
+
+* s3：CreateBucket
+* s3:DeleteObject
+* s3:DeleteObjectVersion
+* s3:GetBucketAcl
+* s3：ListBucket
+* s3:ListBucketVersions
+* s3:ListBucketMultipartUploads
+* s3:PutObject
+* s3:PutBucketAcl
+* s3:PutLifecycleConfiguration
+* s3:PutBucketPublicAccessBlock
+* s3:AbortMultipartUpload
+* s3:ListMultipartUploadParts
+
+
+
+
+[[additional-aws-permissions-for-datalock]]
+== 適用於 DataLock 的額外 AWS 權限
+
+使用 DataLock 時，請授予這些額外權限：
+
+* s3:GetObjectVersionTagging
+* s3:GetBucketObjectLockConfiguration
+* s3:GetObjectVersionAcl
+* s3:PutObjectTagging
+* s3:DeleteObject
+* s3:DeleteObjectTagging
+* s3:GetObjectRetention
+* s3:DeleteObjectVersionTagging
+* s3:PutObject
+* s3:GetObject
+* s3:PutBucketObjectLockConfiguration
+* s3:GetLifecycleConfiguration
+* s3:ListBucketByTags
+* s3:GetBucketTagging
+* s3:DeleteObjectVersion
+* s3:ListBucketVersions
+* s3：ListBucket
+* s3：PutBucketTagging
+* s3：GetObjectTagging
+* s3:PutBucketVersioning
+* s3:PutObjectVersionTagging
+* s3:GetBucketVersioning
+* s3:GetBucketAcl
+* s3:BypassGovernanceRetention
+* s3:PutObjectRetention
+* s3:GetBucketLocation
+* s3:GetObjectVersion
+
+
+設定權限後，link:task-adding-aws-accounts.html["將 AWS 憑證新增至主控台本機部署"]。

@@ -1,0 +1,109 @@
+---
+sidebar: sidebar 
+permalink: task-adding-aws-accounts.html 
+keywords: aws, amazon s3, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, access key, secret key, iam user, permissions, backup target, backup and recovery 
+summary: 在 NetApp Console 本機部署中建立和管理 AWS 認證資料，以便 NetApp Backup and Recovery 可以使用 Amazon S3 備份目標。 
+---
+= 在 NetApp Console 本機部署中建立與管理 Backup and Recovery 的 AWS 認證資料
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+在 NetApp Console 本機部署中新增和維護 AWS 認證資料，以便 NetApp Backup and Recovery 可以存取您授權的 Amazon S3 儲存桶。
+
+.所需存取權限
+超級管理員、組織管理員、資料夾管理員或機組管理員。link:reference-iam-predefined-roles.html["了解存取角色"]。
+
+
+
+[[create-an-aws-iam-user-and-access-key]]
+== 建立 AWS IAM 使用者和存取金鑰
+
+建立具有所需權限的 IAM 使用者和存取金鑰，以便 Console 本機部署可以管理 AWS 中授權的 Backup and Recovery 資源。
+
+.步驟
+. 建立 IAM 使用者。請參閱 https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html["在您的 AWS 帳戶中建立一個 IAM 使用者"^]。
+. 建立客戶管理的 IAM 原則，允許 link:reference-permissions-aws.html["NetApp Backup and Recovery 的 AWS 權限"]。
++
+請參閱 https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html["建立 IAM 原則"^]。
+
+. 將客戶管理的原則附加到 IAM 使用者。請參閱 https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html["新增 IAM 身分權限"^]。
+. 為 IAM 使用者建立存取金鑰。請參閱 https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html["管理 IAM 使用者存取金鑰"^]。
+. 將存取金鑰 ID 和秘密存取金鑰儲存在安全的位置。AWS 僅在您建立金鑰時顯示秘密存取金鑰。
+
+
+新的 AWS 認證資料可能需要幾分鐘才能生效。
+
+
+
+[[add-aws-credentials-to-netapp-console-local-deployment]]
+== 將 AWS 認證資料新增至 NetApp Console 本機部署
+
+將 AWS 認證資料儲存在 Console 本機部署中，以便 Backup and Recovery 可以發現和管理已授權的 Amazon S3 備份目標。
+
+.開始之前
+* 允許 Console 本機部署虛擬機器透過 HTTPS（TCP 443）連線至 `sts.us-east-1.amazonaws.com`。Console 本機部署會使用它來檢查存取金鑰。link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["了解 AWS 和 Azure 認證資料所需的傳出網域"]。
+* 請使用公有 AWS 雲端的認證資料。Console 本機部署不支援政府雲端，例如 AWS GovCloud（美國）。
+
+
+.步驟
+. 選擇 *Administration > Credentials*。
+. 選擇 *雲端認證資料*。
+. 選擇 *新增認證資料*。
+. 選擇 *Amazon Web Services* 和主控台本機部署作為認證資料位置。
+. 請輸入認證資料名稱、存取金鑰 ID 和秘密存取金鑰。
+. 審查資訊並選擇 *新增*。
+
+
+.結果
+主控台本機部署會儲存認證資料。新增認證資料後，它不會顯示秘密存取金鑰。
+
+
+
+[[use-aws-credentials-with-an-amazon-s3-backup-target]]
+== 將 AWS 認證資料與 Amazon S3 備份目標一起使用
+
+將 Backup and Recovery 連接到授權的 Amazon S3 儲存桶，以便您可以將其用作異地備份目標。
+
+.開始之前
+* 在 NetApp Backup and Recovery 中至少發現一個工作負載。
+* 檢閱 Backup and Recovery 對 ONTAP 叢集所需的 S3 權限。請參閱 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["為 NetApp Backup and Recovery 設定 S3 權限"^]。
+
+
+在 NetApp Backup and Recovery 中探索備份目標，並選擇您儲存在 Console 本機部署中的 AWS 認證資料。Backup and Recovery 會探索認證資料獲授權存取的 Amazon S3 儲存桶，並將其提供作為備份目標。如需相關步驟，請參閱 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["在 NetApp Backup and Recovery 中探索備份目標"^]。
+
+
+
+[[update-stored-aws-credentials]]
+== 更新已儲存的 AWS 認證資料
+
+在 AWS 中輪換存取金鑰後，請取代已儲存的存取金鑰，以便 Backup and Recovery 能夠持續存取您的 Amazon S3 備份目標。
+
+主控台本機部署需要您取代整套認證資料集。
+
+.步驟
+. 選擇 *管理 > 認證資料 > 雲端認證資料*。
+. 對於 AWS 認證資料，選擇行動選單，然後選擇 *編輯認證資料*。
+. 請輸入認證資料名稱、存取金鑰 ID 和秘密存取金鑰。
+. 選擇 *Apply*。
+
+
+
+
+[[delete-stored-aws-credentials]]
+== 刪除已儲存的 AWS 認證資料
+
+移除您不再使用的認證資料集，以便 Backup and Recovery 停止提供它以供備份目標存取。
+
+在刪除認證資料之前，請將使用這些認證資料的任何備份目標變更為另一組認證資料。請參閱 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["在 NetApp Backup and Recovery 中變更備份目標的認證資料"^]。
+
+.步驟
+. 選擇 *管理 > 認證資料 > 雲端認證資料*。
+. 對於 AWS 認證資料，選擇行動選單，然後選擇 *刪除認證資料*。
+. 確認刪除。
+

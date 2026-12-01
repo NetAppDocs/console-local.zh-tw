@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-storage-class-drift-remediate.html 
-keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, drift detection, storage governance, storage standards, netapp console local 
-summary: 尋找、分析和修復 NetApp Console 本地部署中的儲存設備類別漂移。 
+keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, autofix, drift detection, storage governance, storage standards, netapp console local 
+summary: 尋找並修復儲存設備類別漂移，並在 NetApp Console 本機部署中啟用自動修復。 
 ---
 = 修正 NetApp Console 本機部署中的儲存設備類別漂移問題
 :hardbreaks:
@@ -46,12 +46,31 @@ NOTE: 您只能檢視和修復您擁有權限的機組中的工作負載。
 +
 若要尋找組態漂移問題，請比較預期設定和實際設定，以確定發生了哪些變更。
 
-. 選擇建議的補救行動，例如 *Fix It*。
+. 選擇 *審查並修復*。
 . 審查擬議的變更並實施補救措施。
 . 返回「儲存設備 > 儲存類別」，並確認工作負載是否不再顯示為偏移。
 +
-法規遵循評估可能需要幾分鐘才能反映最近的組態變更。如果工作負載仍然顯示為偏離，請返回警示詳細資料頁面並選取 *Analyze* 以審查任何剩餘的發現。
+合規性評估可能需要幾分鐘才能反映最近的組態變更。如果工作負載仍然列為偏離，請返回警示詳細資料頁面並選取 *分析* 以再次執行分析。
 
+
+
+
+
+[[turn-on-autofix-for-a-storage-class]]
+== 為儲存設備類別啟用自動修復
+
+啟用儲存設備類別的自動校正功能，以便 Console 本機部署能夠校正這種偏差。
+
+系統定義的類別在 *自動修復條件* 上列出 *啟用自動成長* 和 *恢復 Snapshot 原則*。*啟用自動成長* 會在觸發 *Volume 使用率超出限制* 警報時恢復預期的自動成長設定。*恢復 Snapshot 原則* 用於修正 *Snapshot 原則漂移* 警報。
+
+在使用者定義的類別中，*自動修復條件* 顯示 *不支援自動修復* 和 *此自訂原則沒有關聯的自動修復*。
+
+.步驟
+. 選擇 *Storage > Storage classes*。
+. 選擇系統定義的儲存設備類別。
+. 選取 *Autofix conditions*。
+. 針對您想要 Console 本機部署套用的修正，啟用 *Active*。
+. 在 *啟動自動修復* 對話方塊中，選擇 *啟動自動修復*。
 
 
 

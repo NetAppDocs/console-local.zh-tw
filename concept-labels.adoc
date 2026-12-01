@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: concept-labels.html 
+keywords: labels, metadata, label catalog, labeling rules, inheritance, labels API, business context, netapp console local 
+summary: 了解 NetApp Console 本機部署中的標籤如何讓您將業務上下文（例如站台、環境和應用程式）附加到儲存設備物件。 
+---
+= 了解 NetApp Console 本機部署中的標籤
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+標籤是鍵值對，例如  `Site=Bangalore`、 `Environment=Production` 或  `Application=ERP`，您可以將其附加至系統、SVM、Volume 或 LUN，以記錄該儲存設備背後的業務背景。標籤在 *管理* 下集中代管，並在整個組織內共享的，為 NetApp Console 本機部署及其使用者提供共享的詞彙，以回答僅憑基礎架構詳細資訊無法回答的問題，例如 Volume 支援哪個應用程式、屬於哪個站台，或是擁有者是誰。
+
+
+
+[[what-labels-solve]]
+== 標籤解決的問題
+
+如果沒有標籤，關於儲存設備物件所屬的應用程式、站台、環境或擁有者的資訊通常存在於 Console 本機部署之外，例如命名慣例、試算表或機構知識中。標籤將這些內容脈絡整合到儲存設備物件本身，這意味著無論您在 Console 本機部署中的哪個位置工作，都可以使用這些資訊：
+
+* *儲存物件具有自己的上下文。*當您探索系統或建立 Volume 或 LUN 時，您可以在該工作流程中為其套用類似 `Application=ERP`或 `Environment=Dev`的標籤。
+* *標籤規則可大規模套用該情境。*您可以定義條件，例如系統的 IP 範圍或 SVM 允許的協定，而不是一次標記一個資源，這樣相符的資源就會自動標記，並在需要時設定例外。
+
+
+
+
+[[how-labels-work]]
+== 標籤如何運作
+
+Console 本地部署中的標籤由幾個相關概念構成：
+
+* *標籤目錄*：部署中可用的標籤鍵詞彙表。每個鍵都有一組已定義的值。當標籤規則、物件指派或篩選器正在使用某個鍵或值時，您無法編輯或刪除該鍵或值；請先移除這些相依性。
+* *標籤規則*：自動規則可根據特定資源類型（例如系統、SVM、Volume 或 LUN）的條件，為給定類型的資源套用標籤。例如，對於系統，可以使用系統名稱或 IP 位址；對於 SVM，可以使用允許的協定和父系統。規則可以執行一次，也可以後續執行，您可以在儲存規則之前預覽規則將影響哪些資源。
+* *繼承*：標籤規則上的一個選用設定，名為 *套用至子物件* ，它會將規則的標籤從相符的物件複製到其子物件，例如從系統複製到其下的 SVM 、 Volume 和 LUN 。繼承僅透過規則進行；您手動套用、在探索或資源配置期間套用的標籤，將保留在該單一物件上。子物件可以使用自己的值置換繼承的值，並且子物件的值優先link:task-labels-manage.html["了解如何建立標籤規則"]。
+* *Labels API*：用於建立、讀取、更新和查詢標籤的 API，供其他 Console 本機部署功能與整合用來讀取和寫入標籤。
+
+
+您可以在「管理」下定義和管理標籤目錄和標籤規則。標籤管理員角色擁有此組態，僅在組織層級指派，並且可以將標籤套用於儲存資源。標籤使用者角色可以將現有標籤套用至儲存資源，但不能建立或管理標籤或標籤規則。它可以指派到組織、資料夾或機組層級，以限定其可以標記的儲存設備。組織管理員可以將標籤管理員和標籤使用者角色指派給成員，但僅擁有組織管理員角色並不能取得目錄或套用標籤的權限link:reference-iam-labels-roles.html["了解標籤存取角色"]。
+
+
+
+[[where-labels-appear-in-console-local-deployment]]
+== 標籤在 Console 本機部署中的位置
+
+定義並套用標籤後，Console 本地部署的多個區域都會使用它們：
+
+* *庫存*：檢視資源上的標籤，包括在探索或配置期間套用的標籤，以及新增或移除範圍內資源的手冊標籤。
+* *系統探索與資源配置*：為新探索的系統或新建立的 Volume 或 LUN 套用標籤，作為選用步驟。
+
+
+您可以透過 UI 或 Labels API 將標籤套用至 Console 本機部署。Console 本機部署不會將標籤寫入回 ONTAP 、 Unified Manager 或其他來源系統。

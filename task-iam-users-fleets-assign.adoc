@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-users-fleets-assign.html 
 keywords: assign members, fleet, folder, access control, roles, storage management, netapp console 
-summary: 審核或變更 NetApp Console 本機部署中資料夾和儲存設備機組的成員存取指派。 
+summary: 審查或變更哪些成員有權存取 NetApp Console 本機部署中的資料夾或機組。 
 ---
 = 在 NetApp Console 本地部署中檢視或變更機組存取指派
 :hardbreaks:
@@ -14,7 +14,9 @@ summary: 審核或變更 NetApp Console 本機部署中資料夾和儲存設備�
 
 
 [role="lead"]
-審核或變更 NetApp Console 本機部署中資料夾和儲存設備機組的成員存取權限指派。資料夾和機組管理員通常在此檢視中工作，因為它僅顯示他們管理的範圍。
+審查或變更哪些成員有權存取 NetApp Console 本機部署中的資料夾或機組。
+
+資料夾和機組管理員通常在此檢視中工作，因為它僅顯示他們管理的範圍。
 
 .所需存取權限
 超級管理員、組織管理員、資料夾管理員或機組管理員。link:reference-iam-predefined-roles.html["了解存取角色"]。
@@ -62,7 +64,7 @@ NOTE: 如果成員的角色是從資料夾或組織繼承的，則無法在機�
 ** *更改成員角色*：對於任何角色不是 Organization admin 的成員，請選擇其現有角色並選擇新角色。此變更僅套用於目前權限範圍；從較高權限範圍繼承的角色不會顯示在此。
 ** *移除此範圍內的成員存取*：對於在此資料夾或機組中直接定義角色的成員，移除該角色即可撤銷其在此範圍內的存取權。此操作不會將該成員從您的組織中移除，也不會影響其在其他範圍內擁有的角色。
 +
-link:task-iam-manage-roles.html#remove-a-member-from-your-organization["從您的組織中移除成員"]。
+link:task-iam-manage-roles.html#remove-a-member-from-your-organization["從您的組織中刪除成員"]。
 
 
 

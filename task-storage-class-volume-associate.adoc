@@ -1,0 +1,82 @@
+---
+sidebar: sidebar 
+permalink: task-storage-class-volume-associate.html 
+keywords: associate storage class, update storage class, disassociate storage class, volume, storage class, netapp console local 
+summary: 在 NetApp Console 本機部署中，將儲存設備類別與現有 Volume 建立關聯，或變更或移除該關聯。 
+---
+= 在 NetApp Console 本機部署中將儲存設備類別與 Volume 關聯
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+將儲存設備類別與現有 Volume 建立關聯，以便根據該類別監控該 Volume。
+
+
+
+[[associate-a-storage-class]]
+== 關聯儲存設備類別
+
+為沒有儲存類別的 Volume 新增儲存類別，以便該類別治理該 Volume。
+
+.步驟
+. 選擇 *儲存設備 > 機隊*。
+. 選擇 *庫存*。
+. 選取 *Volumes* 索引標籤。
+. 選擇 Volume 的行動選單 image:icon-action.png["一個有三個點的圖示"]，然後選擇 *關聯儲存設備類別*。
+. 展開儲存設備類別以審查其套用的設定。
++
+自訂儲存設備類別顯示附註 *目前尚不支援自訂原則監視器。*
+
+. 選擇儲存設備等級。
+. 選取 *關聯*。
+. 在 *關聯儲存設備類別* 對話方塊中，審查每個設定的 *目前* 和 *新* 值。
+. 選擇 *Apply*。
+
+
+
+
+[[change-the-storage-class-for-a-volume]]
+== 變更 Volume 的儲存設備類別
+
+當 Volume 的需求發生變化時，將 Volume 移動到不同的儲存設備類別，以便 Volume 跟隨新的類別。
+
+.步驟
+. 選擇 *儲存設備 > 機隊*。
+. 選擇 *庫存*。
+. 選取 *Volumes* 索引標籤。
+. 選擇 Volume 的行動選單 image:icon-action.png["一個有三個點的圖示"]，然後選擇 *更新儲存設備類別*。
+. 展開儲存設備類別以審查其套用的設定。
++
+自訂儲存設備類別顯示附註 *目前尚不支援自訂原則監視器。*
+
+. 選擇其他儲存設備等級。
++
+該 Volume 的目前類別已被選取，在您選擇其他類別之前，*關聯* 將無法使用。
+
+. 選取 *關聯*。
+. 在 *關聯儲存設備類別* 對話方塊中，審查每個設定的 *目前* 和 *新* 值。
+. 選擇 *Apply*。
+
+
+
+
+[[remove-a-storage-class-from-a-volume]]
+== 從 Volume 移除儲存設備類別
+
+當您不再希望某個儲存設備類別治理 Volume 時，請將該類別從 Volume 中移除。
+
+.步驟
+. 選擇 *儲存設備 > 機隊*。
+. 選擇 *庫存*。
+. 選取 *Volumes* 索引標籤。
+. 選擇 Volume 的行動選單 image:icon-action.png["一個有三個點的圖示"]，然後選擇 *取消關聯儲存設備類別*。
+. 在 *取消關聯儲存設備類別？* 對話方塊中，選擇 *取消關聯儲存設備類別*。
++
+該 Volume 保留其目前的設定，但不再繼承其儲存設備類別的效能、容量、資料保護或安全性原則。
+
+

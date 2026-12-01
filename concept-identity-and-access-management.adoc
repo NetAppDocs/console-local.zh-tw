@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-identity-and-access-management.html 
 keywords: iam overview, overview, how iam works, iam example, organization, folders, fleets, resources, members, roles, permissions, resource hierarchy, identity and access management, access roles, iam, authentication, directory users, AD, Active Directory, directory services 
-summary: '使用 NetApp Console 本地部署的身分識別與存取管理 (IAM)，根據您的業務層級結構（例如按位置、部門或機組）來建置和控制資源存取。' 
+summary: 在 NetApp Console 本機部署中使用身分與存取管理（IAM）來依位置、部門或機組控制資源存取。 
 ---
 = 了解 NetApp Console 本地部署身分識別與存取管理
 :hardbreaks:
@@ -53,15 +53,7 @@ NetApp Console 本機部署同時支援本機身分識別和外部身分識別�
 [[how-authorization-works]]
 == 授權的運作方式
 
-使用者登入後，NetApp Console 本機部署使用角色型存取控制 （RBAC） 來決定該使用者可以看到什麼以及可以執行什麼操作。
-
-Active Directory 或 LDAP 整合負責驗證。NetApp Console 本機部署授權仍保持分隔：管理員在組織、資料夾或機組層級指派預先定義的角色，以控制每個成員可以存取的內容。
-
-同一角色根據其指派範圍的不同，可獲得不同的有效存取。此模式可讓您賦予中央管理員廣泛的存取，同時將區域或團隊層級管理員的權限限制在其管理的機組範圍內。
-
-您在組織或資料夾層級指派的角色會由子作用域繼承。這種繼承模型是 NetApp Console 如何在資料夾和機組之間委派存取的關鍵所在。
-
-NetApp 設計 NetApp Console 本機部署角色時遵循最小權限原則，因此每個角色只包含其任務所需的權限。
+使用者登入後，NetApp Console 本機部署會使用角色型存取控制 (RBAC) 來決定該使用者可以檢視和執行哪些操作。Active Directory 或 LDAP 整合僅處理登入。您可以在組織、資料夾或機組層級指派預先定義的角色，這些角色會由其下方的範圍繼承。
 
 link:concept-iam-rbac.html#role-inheritance["了解 NetApp Console 本地部署中的角色型存取控制和角色繼承"]。
 
@@ -70,15 +62,11 @@ link:concept-iam-rbac.html#role-inheritance["了解 NetApp Console 本地部署�
 [[how-the-iam-hierarchy-works]]
 == IAM 層級結構的工作原理
 
-NetApp Console 本機部署使用階層來分組資源並限定存取範圍。組織位於頂層，其次是資料夾，再其次是機組，最後是與這些機組相關聯的資源（包括可能的子資料夾）。
+NetApp Console 本機部署將資源按階層分組：組織，然後是資料夾，然後是機組，最後是與這些機組關聯的資源。您的資料夾和機組設計決定了每個角色指派的適用範圍，並允許您委派管理。例如，資料夾或機組管理員只能管理其擁有的階層部分。
 
-這種層級結構使得委派成為可能。例如，組織管理員可以管理整個組織的存取，而 Folder 或機組管理員只能管理其所屬層級內的資源和成員。
+* link:concept-folders-fleets-overview.html["了解 NetApp Console 本地部署中的資料夾和機組"]。
+* link:task-iam-manage-folders-fleets.html["了解如何將資料夾和機組新增至您的組織"]。
 
-NetApp Console IAM 由三種類型的元件構成：定義層次結構的組織元件、在該層次結構中指派的資源，以及控制誰可以存取什麼的成員和角色。
-
-由於角色會透過此層級結構繼承，因此您的資料夾和機組設計會直接影響每個存取指派的套用範圍。
-
-link:task-iam-manage-folders-fleets.html["了解如何將機組加入您的組織。"^]。
 
 
 
@@ -100,11 +88,13 @@ link:task-manage-member-security.html["了解如何管理成員安全性"]。
 
 NetApp Console 本機部署中的 IAM 包括審查和匯出與存取相關的活動的功能。
 
-在「稽核」頁面，您可以審查與管理組織相關的行動，例如新增成員、建立機組和關聯資源。您也可以依 Tenancy 服務篩選稽核記錄，以專注於 IAM 相關變更，或將稽核日誌匯出至外部系統。
+在「稽核」頁面，您可以審查與管理組織相關的動作，例如新增成員、建立機組和關聯資源。您也可以依租戶服務篩選稽核記錄，以便專注於與 IAM 相關的變更。透過 Webhook 將稽核日誌匯出至設定為通知審查人員或啟動存取審查工作流程的應用程式。
 
 可稽核性是 IAM 的一項重要原則，因為它可讓您驗證誰變更了存取權限、變更發生的時間，以及變更是否成功。
 
 link:task-audit-console-activity.html["了解如何稽核 NetApp Console 本機部署活動"]。
+
+link:reference-audit-actions-services.html["了解「稽核」頁面中的服務和操作"]。
 
 
 

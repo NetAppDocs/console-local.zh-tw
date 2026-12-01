@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-dashboard-get-started.html 
 keywords: dashboards, quick start, get started, custom dashboards, predefined dashboards, monitoring, netapp console local 
-summary: 透過審查首頁和預先定義的儀表板、建立自訂儀表板並保持其最新狀態，即可開始在 NetApp Console 本機部署中使用儀表板。 
+summary: 檢閱首頁和預先定義的儀表板，建立自訂儀表板，並在 NetApp Console 本機部署中保持其最新狀態。 
 ---
 = 開始在 NetApp Console 本機部署中使用儀表板
 :hardbreaks:

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: reference-console-assistant-operations.html 
 keywords: Console assistant, AI-assisted management, agentic operations, metrics, storage provisioning, ONTAP management, netapp console local 
-summary: 審查 NetApp Console 本機部署中 Console 助理所支援的面向客戶操作類別。 
+summary: 檢閱 Console 助理在 NetApp Console 本機部署中支援的儲存設備、計量、警報和 ONTAP 作業。 
 ---
 = 在 NetApp Console 本機部署中支援的 Console 助理操作
 :hardbreaks:
@@ -16,7 +16,7 @@ summary: 審查 NetApp Console 本機部署中 Console 助理所支援的面向�
 [role="lead"]
 在 NetApp Console 本機部署中使用 Console 助手，您可以提出自然語言問題並執行選定的儲存設備操作。可用操作取決於您被指派的存取角色。注意：本文件說明如何將 LLM 連接至 Console 助手以啟用 AI 功能，目前僅提供技術預覽版。對於此預覽產品，NetApp 保留在正式發布前修改產品詳情、內容和時間表的權利。
 
-對於無需更改基礎架構的問題和分析，請使用 Console 助手的「唯讀」模式。對於可能變更儲存設備或 ONTAP 系統的支援操作，請使用「讀取/寫入」模式。助手會顯示建議的變更，並在執行寫入作業前要求確認。
+在 *Read-only* 模式下使用 Console 助理進行提問與分析，無需變更基礎架構。對於可能變更儲存設備或 ONTAP 系統的支援作業，請使用 *Read-write* 模式。您為每項功能選擇的自主層級，決定了助理在採取行動前是否會要求您核准。link:task-console-asst-use.html#console-assistant-capabilities["了解如何選擇 Console 助理在採取行動前何時詢問"]。
 
 
 
@@ -36,15 +36,15 @@ Console 助手支援以下操作類別。可用操作取決於您的版本、已
 | 計量與分析 | 唯讀 | 在允許的範圍內，分析支援的容量、效能和其他計量。 
 
 
-| 儲存資源配置 | 讀取/寫入 | 在審查並確認擬議作業後，規劃和資源配置支援的 Volume 或 LUN。 
+| 警報調查 | 唯讀 | 調查作用中警報，並確定哪些警報需要在您的權限範圍內注意。 
 
 
-| 警報調查和補救 | 唯讀或讀寫 | 在更改儲存設備之前，調查作用中警報並審查支援的補救措施。 
+| 儲存資源配置 | 唯讀或讀寫 | 取得 *唯讀* 模式下的放置建議。以 *讀寫* 模式配置支援的 Volume、LUN 或 CIFS/SMB 共享。核准取決於管理儲存設備層級。 
 
 
 | ONTAP 管理 | 唯讀或讀寫 | 檢視或對與 Console 關聯的系統執行受支援的管理作業。 
 |===
-使用您指派的角色以及組織、資料夾或機組範圍來確定助理可以存取哪些系統和工作負載。助理不會繞過 Console 本機部署存取控制。
+使用您指派的角色以及組織、資料夾或機組範圍來確定助理可以存取哪些系統和工作負載。助理不會繞過 Console 本機部署存取控制。link:reference-iam-predefined-roles.html["了解 NetApp Console 本機部署存取角色"]。
 
 
 
@@ -53,29 +53,25 @@ Console 助手支援以下操作類別。可用操作取決於您的版本、已
 
 詢問您權限範圍內資源的儲存容量、效能及其他計量的唯讀問題。如果這些細節與您的問題相關，請提供資源、計量和時間段。
 
-助手傳回分析結果，但不會以*唯讀*模式變更儲存設備。
+助理傳回分析結果，且不會在*唯讀*模式下變更儲存設備。
 
 使用 Console 助理可以進行自然語言查詢，並對授權範圍內的資源進行高階分析。當您需要對單一 Volume 進行詳細的時間型分析時，請使用 Workload Analyzer，分析內容包括延遲、處理量、資源使用率、容量、事件和預測。link:concept-workload-analyzer.html["了解工作負載分析器。"]
+
+
+
+[[alert-investigation]]
+== 警報調查
+
+請助手調查您授權範圍內的資源是否有作用中警報。助手會傳回分析結果，並且不會在*唯讀*模式下變更儲存設備。
 
 
 
 [[storage-provisioning]]
 == 儲存資源配置
 
-請用自然語言描述工作負載及其儲存設備需求。助理可以推薦儲存設備類別和放置位置、識別缺少的詳細資訊，並提供資源配置方案供審查。
+請用自然語言描述工作負載及其儲存設備需求。助理可以推薦合適的機組和系統部署方案。
 
-批准計劃後，助手將根據您的角色權限和儲存類別原則，佈建受支援的 Volume 或 LUN 作業。link:task-provisioning-agentic.html["了解如何使用人工智慧輔助工作流程資源配置儲存設備"]。
-
-
-
-[[alert-investigation-and-remediation]]
-== 警報調查和補救
-
-請助手調查作用中警報。它會分析警報並可能建議補救行動。如果支援的補救措施會更改儲存設備，助手會顯示該行動供審查，並在執行前要求您確認。
-
-在助理變更儲存設備之前，請審查建議的補救措施詳細資訊並確認該行動。
-
-link:reference-alert-remediation.html["了解警報補救措施。"]
+當 *管理儲存設備* 設定為 *詢問* 時，請在助理配置 Volume、LUN 或共享之前核准計畫。當 *管理儲存設備* 設定為 *允許* 時，助理會在不要求核准的情況下進行配置。此作業會維持在您的角色權限與儲存類別原則範圍內。link:task-provisioning-agentic.html["了解如何使用人工智慧輔助工作流程資源配置儲存設備"]。
 
 
 
@@ -84,23 +80,9 @@ link:reference-alert-remediation.html["了解警報補救措施。"]
 
 使用自然語言請求對已註冊的 ONTAP 系統執行受支援的管理作業。如果您知道目標叢集、儲存虛擬機器 （SVM） 或資源，請提供相關資訊，以便助理能夠使用正確的內容。
 
-請審查您的要求是僅讀取資訊還是變更 ONTAP 系統，然後確認任何擬進行的寫入作業。可用的操作集取決於 Console 本機部署版本以及指派給您帳戶的權限。
+請檢查您的要求是僅讀取資訊還是變更 ONTAP 系統。當 *管理儲存設備* 設定為 *詢問* 時，助理會在變更系統之前確認提議的寫入。當 *管理儲存設備* 設定為 *允許* 時，助理會在不詢問的情況下進行變更。可用的作業集取決於 Console 本機部署版本以及指派給您帳戶的權限。
 
 link:task-console-asst-use.html["了解如何使用 Console 助手。"]
-
-
-
-[[permissions-and-scope]]
-== 權限和範圍
-
-助理使用已登入使用者的權限和資源範圍。您指派的組織、資料夾或機組範圍決定了助理可以存取哪些系統和工作負載。
-
-* 您的角色決定了您可以檢視或變更哪些資源和作業。
-* 儲存類別原則限制了 AI 輔助的儲存資源配置。
-* 助理不會繞過 Console 本機部署存取控制。
-
-
-link:reference-iam-predefined-roles.html["了解 NetApp Console 本機部署存取角色"]。
 
 
 
@@ -116,5 +98,6 @@ link:reference-iam-predefined-roles.html["了解 NetApp Console 本機部署存�
 
 * link:concept-llm-integration.html["了解 LLM 在 NetApp Console 本機部署中的整合"]
 * link:task-console-asst-use.html["使用 NetApp Console 助手"]
+* link:task-audit-console-activity.html#review-console-assistant-workflows["在「稽核」頁面中審查主控台助理工作流程"]
 * link:reference-llm-supported-models.html["支援的 LLM 提供者和模型"]
 

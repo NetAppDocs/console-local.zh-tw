@@ -1,0 +1,175 @@
+---
+sidebar: sidebar 
+permalink: task-install-console-local-ova.html 
+keywords: install, on-premises installation, vCenter, ESXi, VMware, OVA, deployment size, small, medium, large, NetApp Console local deployment 
+summary: 透過從本機系統或內容庫部署 OVA，在 VMware vCenter 中安裝 NetApp Console 本機部署。 
+---
+= 安裝 NetApp Console 本機部署（透過 VMware vCenter 中的 OVA）
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+在 VMware vCenter 中部署 NetApp Console 本機部署，以將儲存管理作業保留在組織的基礎架構中。
+
+從 NetApp 支援網站下載 OVA 或複製其 URL。
+
+
+
+[[prepare-to-install-netapp-console-local-deployment]]
+== 準備安裝 NetApp Console 本機部署
+
+安裝前，請確認 VM 主機符合要求，且 NetApp Console 本機部署可以存取所需的網路。若要使用 NetApp 資料服務（例如 NetApp Backup and Recovery），請為 NetApp Console 本機部署建立雲端供應商憑證。
+
+
+
+[[choose-a-deployment-size-for-netapp-console-local-deployment]]
+=== 選擇 NetApp Console 本機部署的部署規模
+
+根據您計劃管理的 ONTAP、StorageGRID 和 E 系列系統的數量來選擇部署規模。
+
+主機必須擁有您所選規格的預留 vCPU 和記憶體容量。您可以稍後變更為較大的規格，但無法變更為較小的規格。link:task-console-local-increase-vm-size.html["了解如何增加虛擬機器大小"]。
+
+[cols="1,1,1,2"]
+|===
+| 部署規模 | 預留 vCPU | 預留記憶體容量 | 您可以管理的系統 
+
+
+| 小型 | 12 | 48 GB | 最多約 10 個系統 
+
+
+| 中 | 16 | 64 GB | 大約 10 到 40 個系統 
+
+
+| 大型（預覽） | 24 | 80 GB | 大約 40 到 80 個系統 
+|===
+實際容量取決於系統規模和工作負載。請聯絡您的 NetApp 帳戶代表以取得規模指導。
+
+
+NOTE: Large 版本作為技術預覽版提供。對於此預覽產品，NetApp 保留在正式發布前修改產品詳細資訊、內容和時間表的權利。
+
+
+
+[[review-vmware-host-requirements-for-netapp-console-local-deployment]]
+=== 審查 NetApp Console 本機部署的 VMware 主機要求
+
+在部署 NetApp Console 本機部署之前，請確認主機符合要求。
+
+除了為部署規模預留的虛擬 CPU 和記憶體容量之外，主機還必須滿足以下要求：
+
+* CPU：適用於您部署規模的 vCPU（已預留）
+* RAM：部署規模所需的記憶體容量（已預留）
+* 磁碟空間：900 GB（建議採用厚置備）
+* vSphere 7.0u3 或更高版本，虛擬硬體版本 19 或更高版本
+
+
+[NOTE]
+====
+* 當 VM 啟動時，ESXi 主機上的 CPU 和記憶體容量會被預留，而不僅僅是分配。請確保目標主機至少有與您的部署規模相符的 vCPU 和記憶體容量可作為預留容量。主機上現有的 VM 預留會減少可用容量。
+* 資料儲存必須符合最低磁碟寫入效能要求：fsync p99 寫入延遲 ≤ 20 毫秒，4K 隨機寫入 IOPS ≥ 200。延遲超過 50 毫秒或 IOPS 低於 30 會導致部署故障。
+* 不支援 IPv6。需要靜態 IPv4 位址。
+* 在 vCenter 環境中安裝 NetApp Console 本機部署，而非直接在 ESXi 主機上。
+
+
+====
+
+
+[[set-up-network-access-for-netapp-console-local-deployment]]
+=== 設定 NetApp Console 本地部署的網路存取
+
+確認您的網路未使用預設位址範圍進行內部通訊。
+
+預設情況下，NetApp Console 本機部署使用 10.42.0.0/16 和 10.43.0.0/16 範圍作為其內部 Pod 和服務網路。部署前，請確保這些範圍未指派給 Console 本機部署所用 VLAN 上的其他虛擬機器、DHCP 範圍、DNS 記錄或負載平衡器 VIP 集區。如果已指派，請部署 Console 本機部署，然後變更 Pod 和服務網路 CIDR。link:task-console-local-vm-config.html#change-pod-service-network-cidrs["了解如何變更 pod 和服務網路 CIDR"]。
+
+如果您的環境對虛擬機器強制執行外部防火牆原則，請審查link:reference-ports-on-prem.html#allowed-inbound-ports["NetApp Console 本機部署允許的傳入連接埠"]。
+
+
+
+[[install-netapp-console-local-deployment-in-vmware-vcenter]]
+== 在 VMware vCenter 中安裝 NetApp Console 本機部署
+
+將預先配置的 OVA 部署到您的 VMware vCenter 環境中。
+
+
+
+[[download-the-netapp-console-local-deployment-ova]]
+=== 下載 NetApp Console 本機部署 OVA
+
+. 從 https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["NetApp 支援網站"^]下載 Console 本機部署軟體。
+
+
+
+
+[[deploy-the-netapp-console-local-deployment-ova-in-vmware-vcenter]]
+=== 在 VMware vCenter 中部署 NetApp Console 本機部署 OVA
+
+登入 VMware vCenter 以部署 NetApp Console 本機部署。
+
+.步驟
+. 如果您的環境需要，請將自簽名憑證上傳到受信任憑證清單中。安裝後，您可以替換此憑證。
+. 從本機系統或程式庫。
++
+[cols="1,3"]
+|===
+| 來源 | 步驟 
+
+
+| 本地系統  a| 
+.. 按一下右鍵並選取 *部署 OVF 範本……*。
+.. 輸入 OVA URL 或瀏覽至其位置，然後選取 *下一步*。
+
+
+
+
+| 內容庫  a| 
+.. 前往您的內容庫並選擇 Console OVA。
+.. 選擇 *行動 > 從此範本新增 VM*。
+
+
+|===
+. 完成部署 OVF 範本精靈。
+. 選擇虛擬機器的名稱和資料夾，然後選擇 *下一步*。
+. 選擇運算資源，然後選擇 *下一步*。
+. 審查範本詳細資料，然後選擇 *下一步*。
+. 接受授權合約，然後選取 *下一步*。
+. 在 *組態* 中，選取環境的部署規模，然後選取 *下一步*。
+. 選擇顯式 Proxy、透明的 Proxy 或不使用 Proxy。
+. 選擇符合主機要求的資料存放區，然後選擇 *下一步*。
+. 選擇可傳出存取所需端點的 IPv4 網路，然後選擇 *下一步*。
+. 在 *Customize template* 視窗中、填寫以下欄位：
++
+** *虛擬機器組態*
++
+*** *維護密碼*：設定 `maint`可以存取 NetApp Console 本機部署維護主控台之使用者的密碼。
+*** *NTP 伺服器*：指定一個或多個 NTP 伺服器用於時間同步。link:reference-ports-on-prem.html#required-outbound-ntp-port["了解所需的傳出 NTP 連接埠"]。
+*** *Hostname*：輸入不含搜尋網域的 VM 主機名稱。例如，針對 FQDN `console10.searchdomain.company.com`，請輸入 `console10`。
+*** *主 DNS*：指定用於名稱解析的主 DNS 伺服器。
+*** *輔助 DNS*：指定用於名稱解析的輔助 DNS 伺服器。
+*** *搜尋網域*：指定用於解析主機名稱的搜尋網域。例如，輸入  `searchdomain.company.com` 以用於 FQDN  `console10.searchdomain.company.com`。
+*** *IPv4 位址*：輸入與主機名稱對應的 IP 位址。
+*** *IPv4 子網路遮罩*：請輸入 IPv4 位址的子網路遮罩。
+*** *IPv4 閘道位址*：輸入 IPv4 位址的閘道。
+
+
+
+
+. 選取 *下一步*。
+. 審查 *準備完成* 頁面，然後選擇 *完成*。
++
+vSphere 工作列顯示部署進度。
+
+. 啟動虛擬機器。
+
+
+
+
+[[replace-the-self-signed-certificate-with-a-ca-signed-https-certificate]]
+== 將自簽名憑證替換為由 CA 簽署的 HTTPS 憑證
+
+將預設的自簽憑證替換為 CA 簽署的 HTTPS 憑證，以滿足貴組織的安全性要求。
+
+link:task-install-ca-cert.html["了解如何安裝由 CA 簽署的 HTTPS 憑證"]。

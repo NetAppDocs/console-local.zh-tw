@@ -24,15 +24,15 @@ Console 代理程式需要在 `/var`中使用此空間，因為 Docker 或 Podma
 --
 
 
-* CPU：16 個核心或 16 個 vCPUs（已保留）
-* RAM：64 GB（已保留）
-* 磁碟空間：596 GB（建議採用厚置備）
+* CPU：適用於您部署規模的 vCPU（已預留）
+* RAM：部署規模所需的記憶體容量（已預留）
+* 磁碟空間：900 GB（建議採用厚置備）
 * vSphere 7.0u3 或更高版本，虛擬硬體版本 19 或更高版本
 
 
 [NOTE]
 ====
-* VM 啟動時，ESXi 主機上的 CPU 和記憶體容量會預留，而不僅僅是分配。請確保目標主機至少有 16 個 CPU 核心和 64 GB 的可用預留容量。主機上現有的 VM 預留會減少可用容量。
+* 當 VM 啟動時，ESXi 主機上的 CPU 和記憶體容量會被預留，而不僅僅是分配。請確保目標主機至少有與您的部署規模相符的 vCPU 和記憶體容量可作為預留容量。主機上現有的 VM 預留會減少可用容量。
 * 資料儲存必須符合最低磁碟寫入效能要求：fsync p99 寫入延遲 ≤ 20 毫秒，4K 隨機寫入 IOPS ≥ 200。延遲超過 50 毫秒或 IOPS 低於 30 會導致部署故障。
 * 不支援 IPv6。需要靜態 IPv4 位址。
 * 在 vCenter 環境中安裝 NetApp Console 本機部署，而非直接在 ESXi 主機上。
@@ -42,9 +42,7 @@ Console 代理程式需要在 `/var`中使用此空間，因為 Docker 或 Podma
 
 NOTE: Console 代理程式保留了 19000 到 19200 的 UID 和 GID 範圍。此範圍固定，無法修改。如果您的主機上有任何第三方軟體正在使用此範圍內的 UID 或 GID，則代理程式安裝將會失敗。NetApp 建議使用未安裝任何第三方軟體的主機，以避免衝突。
 
-NetApp Console 本機部署使用固定位址空間進行服務間通訊。IP 位址範圍 10.42.0.0/16 和 10.43.0.0/16 用於內部網路。在部署 Console 本機部署之前，請確保這些 IP 位址範圍未指派給提供給 Console 本機部署的 VLAN 上的其他虛擬機器、DHCP 範圍、DNS 記錄或負載平衡器 VIP 集區。
-
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["了解如何變更虛擬機器介面的 IP 位址。"^]
+預設情況下，NetApp Console 本機部署使用 10.42.0.0/16 和 10.43.0.0/16 範圍作為其內部 Pod 和服務網路。部署前，請確保這些範圍未指派給 Console 本機部署所用 VLAN 上的其他虛擬機器、DHCP 範圍、DNS 記錄或負載平衡器 VIP 集區。如果已指派，請部署 Console 本機部署，然後變更 Pod 和服務網路 CIDR。link:task-console-local-vm-config.html#change-pod-service-network-cidrs["了解如何變更 pod 和服務網路 CIDR"]。
 
 Hypervisor:: 需要一台經過認證、能夠執行受支援作業系統的裸機或託管 Hypervisor。
 

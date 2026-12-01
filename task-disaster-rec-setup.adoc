@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: task-disaster-rec-setup.html 
+keywords: disaster recovery, set up, get started, license, BYOL, roles, replication plans, failover, failback, data services, netapp console local 
+summary: 在 NetApp Console 本機部署中，透過指派角色、新增授權，然後設定並使用服務，來設定 NetApp Disaster Recovery。 
+---
+= 在 NetApp Console 本機部署中設定 NetApp Disaster Recovery
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+使用 NetApp Disaster Recovery 保護您的 VMware 和 Kubernetes 應用程式，並在停電、故障或計畫性維護後快速恢復它們。在 NetApp Console 本機部署中指派角色並新增授權，然後在服務中設定複寫和恢復。
+
+.所需存取權限
+組織管理員或超級管理員可以指派角色並新增授權。link:reference-iam-predefined-roles.html["了解存取角色"]。
+
+
+
+[[control-who-can-use-disaster-recovery-in-console-local-deployment]]
+== 控制誰可以在 Console 本機部署中使用災難恢復
+
+賦予每位成員其恢復職責所需的災難恢復存取，以便他們能夠在服務中工作。
+
+* 選擇與每位成員的恢復職責相符的災難恢復角色。link:reference-iam-disaster-rec-roles.html["審查災難恢復角色"]。
+* 在組織、資料夾或機組層級分配角色。link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["了解如何為成員新增存取角色"]。
+
+
+
+
+[[license-disaster-recovery-in-console-local-deployment]]
+== Console 本機部署中的災難恢復授權
+
+將災難恢復授權新增至 Console 本機部署，以便您可以使用該服務。
+
+災難恢復僅支援自帶授權（BYOL）授權。
+
+* 將授權檔案上傳至 Console 本機部署。link:task-manage-licenses.html#add-a-license["了解如何新增授權"]。
+* https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["了解災難恢復授權"^]。
+
+
+
+
+[[protect-and-recover-workloads-with-disaster-recovery]]
+== 利用災難恢復保護和恢復工作負載
+
+設定複寫和恢復服務中的工作負載，以確保應用程式始終受到保護。
+
+Console 本機部署不使用 Console 代理程式。請跳過災難恢復文件中的 Console 代理程式先決條件。
+
+* 準備環境、建立複寫計畫，並恢復工作負載。 https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-quick-start.html["了解如何設定和恢復工作負載"^]
+

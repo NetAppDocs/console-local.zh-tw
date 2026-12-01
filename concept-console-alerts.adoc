@@ -29,6 +29,19 @@ NetApp Console 本機部署會產生警示，以識別內部部署 ONTAP 叢集�
 
 
 
+[[alerts-and-events]]
+== 警報和事件
+
+Console 本機部署區分兩種類型的訊號：
+
+* *警報* 是具有從開啟至解決之生命週期的狀態條件，例如 Volume 接近容量臨界值。警報會保持作用中，直到底層條件消除或您將其解決為止。解決警報會結案該警報執行個體，但不會將警報移至事件摘要。
+* *事件*是指離散的、時間點發生的事件，沒有開啟或已解決的狀態，例如備份作業的啟動、完成或失敗。事件可能仍需後續跟進，但在「事件」頁面上無需結案或解決任何事項。
+
+
+link:concept-alert-event-rules.html["了解警報和事件監控器"]和link:task-console-events-monitor.html["了解事件頁面"]。
+
+
+
 [[alert-severity-and-impact-areas]]
 == 警報嚴重程度和影響區域
 
@@ -45,7 +58,7 @@ NetApp Console 本機部署會產生警示，以識別內部部署 ONTAP 叢集�
 
 * *ONTAP alerts* 源自 Console 本機部署所探索的內部部署叢集上的 ONTAP 事件管理系統 （EMS），以及從 ONTAP 收集的監控計量。link:https://docs.netapp.com/us-en/ontap-ems/acp-auto-events.html["深入瞭解 ONTAP EMS 和可用警示。"^]
 * *NetApp Backup and Recovery alerts* 源自備份與還原作業。link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["了解更多關於 NetApp Backup and Recovery 警報的資訊。"^]
-* 您的權限決定了您可以檢視哪些機組。將檢視範圍限定為整個組織、特定機組或單一系統。「系統健全狀況」標籤顯示每個系統的狀態，「警報」標籤顯示所選範圍的目前警報清單。
+* 您的權限決定您可以檢視哪些機組。從範圍選擇器中，選擇 *全部* 或特定機組。此範圍適用於 *警報*、*事件* 和 *系統健全狀況* 標籤。
 * CSV 匯出反映了目前範圍、搜尋文字和篩選條件。
 
 
@@ -54,7 +67,9 @@ NetApp Console 本機部署會產生警示，以識別內部部署 ONTAP 叢集�
 [[notification-rules]]
 == 通知規則
 
-建立通知規則，以確定哪些警報會產生通知以及誰會收到通知。通知規則具有以下特徵：
+建立警報通知規則，以確定哪些警報會產生通知以及誰會收到通知。通知規則具有以下特徵：
+
+儲存設備管理員可以檢視、建立、修改和刪除警報通知規則。儲存設備檢視者可以檢視通知，但不能管理警報通知規則。link:reference-iam-storage-roles.html["了解儲存設備角色權限"]。
 
 * 它會比對服務（例如 ONTAP 管理或 Backup and Recovery）、嚴重性、影響區域和目標系統上的警示。
 * 對於電子郵件發送，它會將通知發送給具有指定存取角色的使用者。對於 Webhook 發送，它會將警報資料發送到已設定的端點——對該資料的存取由接收應用程式控制，而非由 Console 本地部署控制。
@@ -62,12 +77,17 @@ NetApp Console 本機部署會產生警示，以識別內部部署 ONTAP 叢集�
 * 在計劃維護所需時間期間，可以將其靜音，以抑制預期的警示。
 
 
-Console 本機部署包含一條預設通知規則，該規則在安裝後立即生效。預設規則會監控所有服務和系統是否有關鍵嚴重性警報，並將通知僅傳送至 Console 通知中心——在您進行設定之前，不會設定電子郵件或 Webhook 傳送。您可以檢視和調整此規則，並建立自訂規則以符合您的環境。
+Console 本機部署包含一條預設通知規則，該規則在安裝後立即作用中。預設規則會監控所有服務的嚴重程度警示，並將通知僅傳送至 Console 通知中心—在您進行設定之前，不會設定電子郵件或 Webhook 傳送。您可以檢視和調整此規則，並建立自訂規則以符合您的環境。
 
 資訊層級警示會顯示在「警示」頁面中，但除非您明確建立包含「資訊」嚴重性層級的規則，否則不會透過通知傳送。
 
 .相關資訊
 * link:task-alerts-monitor.html["監控和調查警報"]
+* link:task-console-events-monitor.html["檢視事件"]
+* link:concept-alert-event-rules.html["了解警報和事件監控器"]
 * link:task-alert-rules-manage.html["建立和管理通知規則"]
 * link:reference-ontap-alerts.html["了解 NetApp Console 本地部署中的 ONTAP 警示"]
+* link:reference-e-series-alerts.html["了解 NetApp Console 本機部署中的 E 系列警示"]
+* link:reference-storagegrid-alerts.html["了解 NetApp Console 本機部署中的 StorageGRID 警示"]
+* link:reference-vm-alerts.html["了解 Console 本機部署虛擬機器警報"]
 

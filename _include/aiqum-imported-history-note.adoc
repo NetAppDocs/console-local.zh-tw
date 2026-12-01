@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: 如果您是從 Active IQ Unified Manager 移轉，有些圖表會顯示您匯入的歷史記錄。link:reference-aiqum-metrics-mapping.html["了解哪些圖表會顯示匯入的歷史資料，以及哪些歷史資料不會帶入。"]

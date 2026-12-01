@@ -1,0 +1,224 @@
+---
+sidebar: sidebar 
+permalink: task-aiqum-migrate-console.html 
+keywords: Active IQ Unified Manager, AIQUM, migration, NetApp Console local deployment, cluster migration, users, directory server, email server, performance service levels, validate, fleet, historical data, import history, exporter 
+summary: 將叢集、使用者、伺服器設定和服務層級從 Active IQ Unified Manager 移轉至 NetApp Console 本機部署，然後匯入 90 天的歷史記錄。 
+---
+= 將 Active IQ Unified Manager 遷移至 NetApp Console 本機部署
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+將您的叢集、使用者、目錄伺服器和郵件伺服器設定，以及效能服務層級，從 Active IQ Unified Manager （Unified Manager）移轉至 NetApp Console 本機部署，以便您可以在同一個位置進行管理。移轉成功後，匯入 90 天的容量和效能歷史記錄，以保留您的趨勢資料。
+
+.所需角色
+超級管理員或 Console 操作管理員。link:reference-iam-console-operations-roles.html["了解 Console 操作角色"]。
+
+
+
+[[before-you-begin]]
+== 開始之前
+
+請確保您擁有所需的角色。獲取它的方式取決於您部署 Console 本地部署的方式：
+
+* *全新安裝 5.1.0 版本*：第一個登入的使用者擁有組織管理員和控制台操作管理員角色，因此該使用者可以移轉。如果您將任一角色轉移給其他使用者，請 link:task-iam-manage-roles.html["審查每位成員所扮演的角色"] 尋找擁有控制台操作管理員角色的使用者。
+* *升級至 5.1.0 版本*：link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["新增主控台操作管理員角色"] 給已擁有組織管理員角色的使用者，然後使用該使用者進行移轉link:task-upgrade-console-local.html#assign-console-operations-admin-before-migration["了解升級後該做什麼"]。
+
+
+請收集下列詳細資料，以便您可以將 Console 本機部署連線至 Unified Manager 和您的叢集，而不會出現驗證錯誤：
+
+* 您的 Unified Manager 執行個體的位址，以及維護使用者的使用者名稱和密碼。
+* 您要移轉的每個叢集的 ONTAP 管理員密碼。
+* 如果您要移轉 Unified Manager 電子郵件伺服器，且該伺服器需要密碼，則需要提供該伺服器的密碼。
+* 如果您要移轉 Unified Manager 目錄伺服器，請提供該伺服器的密碼。
+
+
+確保 Console 本機部署可以存取您的 Unified Manager 執行個體和叢集。
+
+主控台本機部署支援從 Unified Manager 9.13 或更新版本移轉，以及移轉執行 ONTAP 9.12 或更新版本的叢集。
+
+
+
+[[time-limits-and-repeat-runs-for-unified-manager-migrations]]
+== Unified Manager 移轉的時間限制與重複執行
+
+規劃何時執行與重新執行移轉，以便在已儲存的進度視窗內完成，並避免重複已完成的工作。
+
+* 主控台本機部署會在每個步驟儲存您的進度。在執行開始後的 72 小時內，從其擱置的行動繼續執行。72 小時後，請開始新的執行。
+* 此執行使用 Console 本機部署所探索的資源與設定。它不包含您在探索後於 Unified Manager 或 Console 本機部署中所做的變更。若要包含這些變更，請啟動新的執行。
+* 如果在探索之後將目錄伺服器新增至 Console 本機部署中，則移轉不會取代它。Console 本機部署會將 Unified Manager 目錄伺服器標記為失敗並顯示原因。
+* 您可以多次移轉同一個 Unified Manager 執行個體。控制台本機部署會將您已匯入的物件標記為失敗，並顯示原因。
+
+
+
+
+[[migrate-clusters-users-and-settings-from-active-iq-unified-manager]]
+== 從 Active IQ Unified Manager 移轉叢集、使用者和設定
+
+選擇要引入 Console 本機部署的 Unified Manager 資源，並在移轉前進行檢查，以確保只匯入您想要的內容。
+
+.步驟
+. 選擇 *管理 > 移轉 Active IQ Unified Manager*。
+. 選擇 *開始移轉*。
+. 在 *探索* 頁面上，輸入 *Unified Manager 位址*、*使用者名稱* 和 *密碼*，然後選擇 *下一步*。
++
+主控台本機部署會連線至 Unified Manager，並探索您可以匯入的資源。Unified Manager 中的任何內容都不會改變。
+
++
+如果探索失敗且您結束精靈，請在 *移轉* 表格中針對該次執行選取 *重新探索*，以再次探索資源。
+
+. 在 *審查與驗證資源* 頁面上，審查每個區段並視需要更新選取項目。預設情況下，Console 本機部署會選取所有符合條件的資源。
++
+.. 在 *Clusters* 中，輸入要移轉的每個叢集的 ONTAP 管理員密碼。使用者名稱預設為 `admin`。如果使用者名稱為空，請輸入使用者名稱。取消選取任何不想移轉之叢集的核取方塊。
++
+若要一次更新多個叢集的密碼，請使用 *更新密碼* 批次行動。此行動僅更改密碼，不會更改使用者名稱。
+
++
+Console 本機部署會將選取的叢集新增至名為 *Unified Manager Fleet* 的機組。
+
+.. 在 *電子郵件伺服器* 中，選擇用於邀請本機使用者和傳送通知的電子郵件伺服器：
++
+*** *Console*：使用 Console 本機部署現有的電子郵件伺服器。
+*** *Unified Manager*：移轉 Unified Manager 郵件伺服器。如果郵件伺服器需要密碼，請輸入密碼。否則，不會顯示密碼欄位。
++
+如果主控台本機部署和 Unified Manager 都沒有電子郵件伺服器，則主控台本機部署無法匯入本機使用者。
+
+
+
+.. 在 *目錄伺服器* 中，選擇用於遠端使用者登入的目錄伺服器：
++
+*** *Unified Manager*：移轉 Unified Manager 目錄伺服器。選擇主伺服器，可選擇 *新增其他伺服器*，然後輸入密碼。
+*** *無*：不要移轉目錄伺服器。
++
+Console 本機部署僅移轉已啟用的 Active Directory 伺服器。如果 Console 本機部署中已有目錄伺服器，或 Unified Manager 沒有目錄伺服器，則無法移轉目錄伺服器。
+
+
+
+.. 在 *本機使用者* 中，選擇要匯入的使用者。
++
+*控制台角色* 欄位顯示每個使用者獲得的控制台本機部署角色。link:concept-aiqum-migration.html#user-roles-in-console["了解每個使用者獲得的 Console 本機部署角色"]。
+
++
+如果某個使用者的 *準備匯入* 為 *否*，則 Console 本機部署無法匯入該使用者。請選取資訊圖示以查看原因。
+
++
+Console 本機部署不會要求輸入本機使用者密碼。移轉完成後，系統會向每個匯入的使用者發送電子郵件邀請以設定密碼。
+
+.. 在 *遠端使用者* 中，選擇要匯入的使用者。
++
+Console 本機部署僅在移轉後目錄伺服器可用時才會匯入遠端使用者。如果 Console 本機部署已經有目錄伺服器，則其設定必須與 Unified Manager 目錄伺服器相符。link:concept-aiqum-migration.html#resource-dependencies["了解目錄伺服器規則"]。
+
+.. 在 *效能服務層級* 中，選擇要匯入的自訂效能服務層級。
++
+Console 本機部署會將每個選定的效能服務層級匯入為效能原則，並為每個原則建立一個儲存設備類別，以便工作負載保持其效能設定。它不會匯入系統定義的層級、與現有效能原則相符的層級，或透過分配空間設定峰值 IOPS 的層級。link:concept-aiqum-migration.html#resources-not-imported["了解移轉不會匯入的內容"]。
+
+
+
+. 選取 *驗證*。
++
+驗證可能需要幾分鐘。若要在驗證執行時結案進度視窗，請選取 *離開*。在 *移轉 Active IQ Unified Manager* 頁面上追蹤進度。
+
++
+如果您選擇移轉 Unified Manager 電子郵件伺服器，驗證會傳送一封主旨為「測試 Unified Manager 至 Console 移轉的 SMTP 組態」的測試電子郵件至您 Console 本機部署使用者的電子郵件地址。
+
+. 如果驗證失敗，請修復錯誤並再次驗證。link:#fix-validation-errors["修復驗證錯誤"]。
+. 驗證成功後，選擇 *下一步*。
+. 在 *移轉* 頁面上，審查 *已探索和已選取的資源* 表格。此表格將要移轉的資源與 Console 本機部署在 Unified Manager 中探索到的資源進行比較。
+. 選擇 *移轉*。
++
+精靈關閉，移轉在背景執行。
+
+. 在「移轉 Active IQ Unified Manager」頁面上，追蹤執行的「移轉狀態」。狀態會從「正在移轉」變成「已移轉」。如果移轉失敗，狀態將顯示為「失敗」，待處理行動為「移轉」。選擇「移轉」可僅重試失敗的資源。
+
+
+
+
+[[fix-validation-errors-in-a-unified-manager-migration]]
+[[fix-validation-errors]]
+== 修復 Unified Manager 移轉中的驗證錯誤
+
+修正封鎖驗證的認證資料或資源選擇，以便您可以繼續移轉而無需重新開始。
+
+如果驗證失敗，Console 本機部署會醒目提示發生錯誤的區段。在精靈中修復錯誤，或離開精靈並稍後再返回執行。
+
+.步驟
+. 如果您離開了精靈，請前往 *管理 > 移轉 Active IQ Unified Manager*。在 *移轉* 表中，找到狀態為 *驗證失敗* 的執行，然後選取 *修復錯誤*。
+. 展開每個顯示 *驗證失敗* 的區段。
+. 若要查看叢集驗證失敗的原因，請選擇叢集旁邊的錯誤圖示。
++
+例如，叢集可能會拒絕認證資料或無法連線。
+
+. 修正錯誤：
++
+** 請輸入叢集、郵件伺服器或目錄伺服器的正確密碼。
+** 取消選取您不想移轉的任何叢集的核取方塊，例如無法存取的叢集。
+
+
+. 選取 *驗證*。
+
+
+
+
+[[confirm-migrated-clusters-and-users-in-console-local-deployment]]
+== 在 Console 本機部署中確認已移轉的叢集和使用者
+
+驗證您選擇的叢集和使用者是否已到達 Console 本機部署，以便您可以識別任何未匯入的叢集和使用者。
+
+移轉狀態變為 *已移轉* 後，請完成這些檢查。
+
+.步驟
+. 若要確認叢集，請選擇 *儲存設備 > 機組*，然後選擇 *Unified Manager 機組*。機組會列出您移轉的叢集。
+. 若要確認使用者，請選擇 *管理 > 身分和存取 > 成員*。清單會顯示您匯入的本機使用者和遠端使用者。
+
+
+確認移轉後，擁有組織管理員角色的使用者可以新增成員並建立機組，而無需繼續使用 *Unified Manager 機組*。link:task-iam-manage-members-permissions.html["了解如何新增成員和分配角色"]。link:task-iam-manage-folders-fleets.html["學習如何管理資料夾和機組"]。
+
+
+
+[[import-90-days-of-unified-manager-history]]
+[[import-historical-data]]
+== 匯入 90 天的 Unified Manager 歷史記錄
+
+匯入您已移轉叢集的 90 天容量與效能歷史記錄，以便 Console 本機部署中的圖表包含移轉之前的趨勢link:reference-aiqum-metrics-mapping.html["了解哪些圖表顯示匯入的歷史記錄，以及哪些內容不會轉移"]。
+
+.匯入前
+* 請確保 Unified Manager 主機安裝了 Java 11 或更高版本。
+* 請確保您擁有一個對 `netapp_performance`、 `netapp_model`、 `ocum` 和 `opm` 資料庫具有讀取（SELECT）存取的 MySQL 帳戶。匯出器套裝組合中的 README 說明如何建立此類帳戶。
+* 請確保執行匯出程式的主機可以存取 Unified Manager MySQL 執行個體。這通常是 Unified Manager 主機。
+* 一次只執行一個歷史記錄匯入，並為每次移轉執行上傳一個歸檔。
+
+
+.步驟
+. 選擇 *管理 > 移轉 Active IQ Unified Manager*。
+. 在 *移轉* 表中，找到狀態為 *已移轉* 的執行，然後選擇 *匯入歷史記錄*。
+. 選擇 *下載* 以取得匯出器套裝組合（一個 `.tar`檔案）。
++
+該套裝組合包含一個 JAR 檔案、一個 README 檔案和一個清單檔案。每個套裝組合僅適用於一次移轉。如需進行另一次移轉，請下載新的套裝組合，並使用相同下載檔案中的 JAR 檔案和清單檔案。不同日期新增的叢集可能具有不同的匯出視窗。
+
+. 將套裝組合複製到 Unified Manager 主機並擷取。使用頁面上的命令，並遵循適用於您主機類型（VMware vSphere OVA、Linux 或 Windows）的 README。
+. 使用您的 MySQL 使用者名稱執行匯出程序，並在提示時輸入 MySQL 密碼。
++
+匯出器會建立一個 `.zst`歷史資料歸檔，預設命名為 `data.ndjson.zst`。
+
++
+如果匯出器警告已跳過某些群組，則檔案仍然存在，但缺少警告所列叢集上這些指標群組的資料。請儲存輸出結果，以備聯絡支援時使用。
+
++
+如果匯出程式在中斷 MySQL 連線後報告「匯出中止」，則表示檔案不完整。請勿上傳該檔案。修復 MySQL 問題後，再次執行匯出程式。它將重新開始。
+
+. 將歸檔複製到可以存取 Console 本機部署的電腦。在步驟 4 *上傳歸檔* 中，選取歸檔，然後選取 *匯入*。
++
+Console 本機部署會在背景驗證檔案並匯入資料。匯入開始後，您可以離開此頁面。
+
+. 在 *遷移* 表的 *歷史狀態* 欄位中追蹤匯入情況。
++
+在您上傳檔案之前，狀態為 *n/a*。上傳檔案後，狀態會變更為 *正在匯入*，然後變更為 *已完成*、*部分完成* 或 *失敗*。
+
+
+
+如果匯入失敗，執行會在 *遷移狀態* 列中顯示 *部分遷移*，並在 *歷史記錄狀態* 列中顯示 *失敗*。針對該次執行再次選擇 *匯入歷史記錄* 以進行重試。Console 本機部署會保留已匯入的資料並將其略過。您可以重試最多三次或最多三天，以先到者為準。之後，Console 本機部署會刪除已上傳的歸檔，且待處理行動將顯示 *n/a*。

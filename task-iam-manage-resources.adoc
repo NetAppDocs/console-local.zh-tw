@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-resources.html 
 keywords: resource, hierarchy, association, access, resource permissions, resource hierarchy, iam, identity and access management 
-summary: 透過將使用者新增至 NetApp Console 本機部署組織中的機組和資料夾，來控制使用者對資源的存取。在機組層級授予使用者存取權限。 
+summary: 透過將資源新增至您的 NetApp Console 本機部署組織中的機組和資料夾來控制使用者存取，並在機組層級授予存取。 
 ---
 = 在 NetApp Console 本機部署中管理資料夾和機組中的資源
 :hardbreaks:

@@ -16,7 +16,7 @@ summary: 在 NetApp Console 本機部署的警報總覽頁面中，查看整個�
 [role="lead"]
 監控並調查 NetApp Console 本地部署中的警示，以維持儲存設備健全狀況並將中斷情況降至最低。
 
-您可以查看整個組織或特定機組的作用中警報，按嚴重程度和影響範圍進行優先排序，並調查根本原因，以便在問題提報之前加以解決。如果警報包含建議的行動或 Fix It 選項，您可以直接從調查階段進入修復階段。
+檢視整個組織或特定機組的作用中警報，按嚴重程度和影響範圍進行優先排序，並調查根目錄原因，以便在問題提報之前解決它們。當警報包含 *審查並修復* 時，您可以直接從調查進入修復。
 
 .所需存取權限
 所有角色。警報僅顯示您有權檢視的資源。如果您在可用資源清單中看不到某個資源，則表示您沒有檢視其警報的權限。link:reference-iam-predefined-roles.html["了解存取角色"]。
@@ -36,9 +36,12 @@ NOTE: 您也可以設定通知規則，透過電子郵件或 Webhook 接收提�
 [[available-alerts]]
 == 可用警報
 
-NetApp Console 本地部署支援 ONTAP 和 NetApp Backup and Recovery 的警示。
+NetApp Console 本機部署支援 ONTAP、E 系列、StorageGRID 以及 NetApp Backup and Recovery 的警報。
 
 * link:reference-ontap-alerts.html["了解 NetApp Console 本地部署中的 ONTAP 警示"]
+* link:reference-e-series-alerts.html["了解 NetApp Console 本機部署中的 E 系列警示"]
+* link:reference-storagegrid-alerts.html["了解 NetApp Console 本機部署中的 StorageGRID 警示"]
+* link:reference-vm-alerts.html["了解 Console 本機部署虛擬機器警報"]
 * link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["了解更多關於 NetApp Backup and Recovery 警報的資訊。"^]
 
 
@@ -47,7 +50,7 @@ NetApp Console 本地部署支援 ONTAP 和 NetApp Backup and Recovery 的警示
 [[view-the-alerts-dashboard]]
 == 檢視警報儀表板
 
-使用警報儀表板可以快速檢視所選範圍內的目前警報活動。儀表板按嚴重程度和影響區域匯總了作用中警報，並包含一個圖表，顯示過去 24 小時內的警報分佈，以便您快速發現趨勢。
+使用警報儀表板可以快速檢視所選範圍內的目前警報活動。儀表板按嚴重性和影響範圍彙總了作用中警報，而 *過去 24 小時關鍵警報趨勢* 圖表顯示了關鍵警報的變化情況，以便您快速發現趨勢。
 
 您可以篩選儀表板，以專注於關鍵警報或特定影響區域的警報。
 
@@ -127,7 +130,7 @@ image:screenshot-alerts-search.png["按名稱或執行摘要搜尋提醒"]
 ** 選擇特定機組，僅查看該機組的警報
 
 
-. 在任一標籤頁中，選擇要調查的警報名稱以檢視其詳細資訊。
+. 在 *警報* 標籤上，選擇警報名稱。在 *系統健全狀況* 標籤上，選擇系統的 *檢視警報*，然後選擇警報名稱。
 +
 image:screenshot-alerts-investigate.png["檢視警示詳細資料"]
 
@@ -142,7 +145,7 @@ image:screenshot-alerts-details.png["檢視警示詳細資料並瀏覽至 System
 [[remediate-an-alert]]
 == 修復警報
 
-當警報包含建議的行動或 Fix It 選項時，可以使用該選項從調查階段過渡到修復階段，而無需離開警報詳細資料。
+當警報包含 *審查與修復* 時，可利用它在不離開警報詳細資料的情況下，從調查階段過渡到補救階段。
 
 .步驟
 . 選擇「健全狀況 > 警示 > 總覽」。
@@ -153,11 +156,26 @@ image:screenshot-alerts-details.png["檢視警示詳細資料並瀏覽至 System
 
 
 . 選擇要修復的警報。
-. 審查警示詳細資料，然後選擇建議的行動或「Fix It」選項（如果有）。
-. 請依照引導步驟進行修復，然後返回警示詳細資料以確認警示狀態。
+. 審查警報詳細資料，然後選取 *審查並修復*（如果可用）。
+. 審查建議的行動，然後選擇 *修復*。返回警報詳細資料以確認警報狀態。
 
 
 如果該行動解決了問題，則該範圍內的警報將不再顯示為作用中。如果警報仍然處於作用中，請再次審查警報詳細資訊並繼續調查。
+
+
+
+[[apply-bulk-remediation-to-grouped-alerts]]
+== 對群組警示套用大量修復
+
+同時修復多個物件上的相同警報，這樣只需執行一次行動即可。
+
+.步驟
+. 選擇 *健全狀況 > 警報 > 可修復警報*。
+. 展開警報群組，然後選取 *審查並修復*。
+. 選擇要包含的物件，然後選擇 *繼續*。
+. 填寫建議行動顯示的所有欄位。例如，對於 *調整 Volume*，請輸入比目前大小更大的 *新大小*，這將套用於每個選取的物件。
+. 選擇 *修復*。
+
 
 
 
@@ -178,8 +196,8 @@ image:screenshot-alerts-details.png["檢視警示詳細資料並瀏覽至 System
 ** 選擇特定機組，僅查看該機組的警報
 
 
-. 選擇「系統健全狀況」標籤，檢視所選範圍內作用中警報的完整清單。
-. 在任一標籤頁中，選擇要調查的警報名稱以檢視其詳細資訊。
+. 選擇 *警示* 索引標籤。
+. 選擇要調查的警報名稱。
 +
 image:screenshot-alerts-investigate.png["檢視警示詳細資料"]
 

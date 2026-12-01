@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-platform-roles.html 
-keywords: predefined roles, iam roles, Organization admin, Folder or fleet admin, Super admin, Federation admin, platform roles, role, iam, identity and access management, netapp console local 
-summary: 為使用者指派平台角色，以授予其管理 NetApp Console 本機部署、指派角色、新增使用者和管理聯盟的權限。 
+keywords: resource organization, delegated administration, centralized governance, regional autonomy, secure user access, least privilege, Organization admin, Folder or fleet admin, Federation admin, Federation viewer, Super admin, Super viewer, administration roles, platform roles 
+summary: 在 NetApp Console 本機部署中的管理角色會委派資源組織、成員存取和目錄服務管理。 
 ---
-= NetApp Console 本機部署平台存取角色
+= NetApp Console 本機部署的管理角色權限
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,34 +14,32 @@ summary: 為使用者指派平台角色，以授予其管理 NetApp Console 本�
 
 
 [role="lead"]
-為使用者指派平台角色，以授予其管理 NetApp Console 本機部署、指派角色、新增使用者、建立機組和管理使用者身分驗證的權限。
+NetApp Console 本機部署中的組織管理員、資料夾或機組管理員、聯合和超級角色會委派資源組織、成員存取和目錄服務管理。
 
-.大型跨國組織的組織角色範例
-XYZ Corporation 按地區（北美、歐洲和亞太地區）組織資料儲存設備存取，提供集中監督的區域控制。
+link:concept-iam-choose-roles.html#platform-role-examples["了解如何選擇管理角色"]。
 
-在 XYZ Corporation 的 Console 本機部署中，*組織管理員* 負責建立初始組織，並為每個區域建立分隔的資料夾。每個區域的 *資料夾或機組管理員* 負責組織該區域資料夾內的機組（及其關聯資源）。
-
-具有 *Folder or fleet admin* 角色的區域管理員透過新增資源和使用者來主動管理其資料夾。這些區域管理員還可以新增、移除或重新命名其管理的資料夾和機組。*Organization admin* 繼承所有新資源的權限，從而維護整個組織儲存設備使用量的可見度。
-
-在同一組織內，會為一名使用者指派「Federation admin」角色，用於管理組織與其企業身分提供者 （IdP） 之間的聯盟。該使用者可以新增或移除已聯盟的組織，但無法管理組織內的使用者或資源。「Organization admin」會為另一位使用者指派「Federation viewer」角色，用於檢查聯盟狀態並檢視已聯盟的組織。
-
-下表列出每個 Console 本機部署平台角色可以執行的動作。
+下表指出這些角色各自可執行的動作。
 
 
 
-[[organization-administration-roles]]
+[[organization-admin-and-folder-or-fleet-admin-permissions]]
 [[organization-admin-roles]]
-== 組織管理角色
+== 組織管理員和資料夾或機組管理員權限
+
+比較組織管理員和資料夾或機組管理員可以執行的操作，以決定誰管理整個組織，誰只管理指定的資料夾或機組。
 
 [cols="2,1,1"]
 |===
-| 任務 | 組織管理員 | 資料夾或機組管理員 
+| 任務 | [[organization-admin]]組織管理員 | [[folder-or-fleet-admin]]資料夾或機組管理員 
 
 
-| 從 Console 本機部署建立、修改或刪除系統（新增或探索系統） | 是的 | 是的 
+| 探索或修改系統 | 是的 | 是的 
 
 
-| 建立資料夾和機組，包括刪除 | 是的 | 否 
+| 將系統從機組移除或永久刪除 | 是的 | 否 
+
+
+| 建立或刪除資料夾和機組 | 是的 | 是的 
 
 
 | 重新命名現有資料夾和機組 | 是的 | 是的 
@@ -69,54 +67,41 @@ XYZ Corporation 按地區（北美、歐洲和亞太地區）組織資料儲存�
 |===
 
 
+[[federation-admin-and-federation-viewer-permissions]]
 [[federation-roles]]
-== 聯盟角色
+== 聯邦管理員和聯邦檢視者權限
+
+比較聯盟管理員和聯盟檢視者權限，以決定誰設定目錄服務整合，以及誰只能檢視它們。
 
 [cols="2,1,1"]
 |===
-| 任務 | 聯盟管理員 | Federation 檢視者 
+| 任務 | [[federation-admin]] 聯邦管理員 | [[federation-viewer]]聯邦檢視器 
 
 
-| 建立和更新目錄服務整合 | 是的 | 否 
+| 建立、更新、啟用、停用或刪除目錄服務整合 | 是的 | 否 
 
 
 | 檢視聯盟及其詳細資料 | 是的 | 是的 
 |===
 
 
-[[super-admin-and-viewer-roles]]
+[[super-admin-and-super-viewer-permissions]]
 [[super-admin-roles]]
-== 超級管理員和檢視者角色
+== 超級系統管理員和超級檢視者權限
 
 *Super admin* 角色提供對管理 Console 功能、儲存設備和資料服務的完全存取。此角色適合負責管理和治理的人員。相較之下，*Super viewer* 角色提供唯讀存取，非常適合需要可見度但無需進行任何變更的稽核人員或利害關係人。
 
 組織應謹慎使用 *Super admin* 存取，以最大程度地降低安全性風險，並遵守最小權限原則。大多數組織應指派細粒度的角色，僅授予必要的權限，以降低風險並提高可稽核性。
 
-.超級角色範例
-ABC Corporation 有一個五人小團隊，利用 NetApp Console 進行資料服務和儲存管理。他們沒有分配多個角色，而是將 *Super admin* 角色分配給兩位資深團隊成員，負責所有管理任務，包括使用者管理和資源組態。其餘三名團隊成員則被分配了 *Super viewer* 角色，讓他們可以監控儲存設備健全狀況和資料服務狀態，但無法修改設定。
+*超級管理員*角色包含所有已記錄的系統管理員權限，*超級檢視者*角色包含所有已記錄的檢視者權限。
 
-[cols="2,1"]
+[cols="1,2"]
 |===
-| 角色 | 繼承的角色 
+| 角色 | 存取 
 
 
- a| 
-超級管理員
- a| 
-* 組織管理員
-* 資料夾或機組管理員
-* 備份與恢復超級管理員
-* 儲存管理員
+| [[super-admin]]超級系統管理員 | 包含所有系統管理員角色權限。 
 
 
-
-
- a| 
-超級檢視器
- a| 
-* 組織檢視器
-* 備份檢視器
-* 儲存檢視器
-
-
+| ［［super-viewer］］超級檢視者 | 包含所有檢視者角色權限。 
 |===

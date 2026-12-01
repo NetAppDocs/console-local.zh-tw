@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: 在新增成員之前，請設定電子郵件伺服器，因為 Console 本機部署會透過它傳送邀請。若要新增目錄使用者或群組，也請整合您的目錄服務。link:task-console-configure-notifications-delivery.html#configure-an-email-server["了解如何設定電子郵件伺服器"]。link:task-iam-active-directory-integrate.html["了解如何與您的目錄服務整合"]。

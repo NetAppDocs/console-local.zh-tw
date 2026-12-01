@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-monitor-storage.html 
 keywords: monitor, health, performance, alerts, workload analyzer, remediation, netapp console local, console local 
-summary: NetApp Console 本機部署提供機組範圍的健全狀況儀表板、深入的 Volume 分析、可設定的警示，以及引導式或自動化修復，讓您能夠在儲存設備問題影響工作負載之前加以識別並解決。 
+summary: 透過全機組健全狀況儀表板、Volume 分析、可設定的警示以及引導式或自動化修復，在 NetApp Console 本機部署中監控儲存設備。 
 ---
 = NetApp Console 本地部署中的儲存設備監控
 :hardbreaks:

@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-analyst-roles.html 
-keywords: operations support analyst, analyst roles, read-only access, monitoring access, alert access, audit access, identity and access management, access roles, rbac, netapp console local 
-summary: 您可以將「維運支援分析師」角色指派給用戶，以便他們能夠存取警示和監控。擁有此角色的用戶還可以開啟支援案例。 
+keywords: operational awareness, incident investigation, alert response, audit readiness, support efficiency, risk monitoring, Operations support analyst, alert monitoring, notification monitoring, audit activity, storage system visibility, role permissions, application roles 
+summary: 營運支援分析師角色可讓成員存取以監控 NetApp Console 本地部署中的警報、通知和稽核活動。 
 ---
-= 營運支援分析師在 NetApp Console 本地部署中的存取角色
+= NetApp Console 本地部署的維運支援分析師角色
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,12 +14,17 @@ summary: 您可以將「維運支援分析師」角色指派給用戶，以便�
 
 
 [role="lead"]
-在 NetApp Console 本機部署中，您可以將營運支援分析師角色指派給使用者，以便他們存取警示和監控。
+NetApp Console 本地部署中的營運支援分析師角色，可提供成員所需的存取，以監控警報、通知和稽核活動。
+
+link:concept-iam-choose-roles.html#application-role-examples["了解如何選擇儲存管理和監控角色"]。
 
 
 
-[[operational-support-analyst]]
-== 營運支援分析師
+[[operations-support-analyst-permissions]]
+[[operations-support-analyst]]
+== 營運支援分析師權限
+
+查看營運支援分析師的權限，以確認監控警報、通知和稽核活動的成員可以執行哪些操作。
 
 [cols="1,2"]
 |===
@@ -32,5 +37,5 @@ summary: 您可以將「維運支援分析師」角色指派給用戶，以便�
 | 查看稽核頁面和通知 | 是的 
 
 
-| 查看、下載和設定警報 | 是的 
+| 檢視和下載警報，並設定警報通知規則 | 是的 
 |===

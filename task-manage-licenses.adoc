@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-manage-licenses.html 
-keywords: licenses, licensing, NetApp Backup and Recovery, NetApp Console local deployment, BYOL, bring-your-own-license, direct license 
-summary: 管理 NetApp Backup and Recovery 在 NetApp Console 本機部署中的直接授權。 
+keywords: licenses, licensing, NetApp Backup and Recovery, NetApp Disaster Recovery, NetApp Console local deployment, BYOL, bring-your-own-license, direct license 
+summary: 在 NetApp Console 本機部署中，為 NetApp Backup and Recovery 和 NetApp Disaster Recovery 新增、更新和移除 BYOL 授權。 
 ---
 = 在 NetApp Console 本機部署中管理授權
 :hardbreaks:
@@ -14,10 +14,7 @@ summary: 管理 NetApp Backup and Recovery 在 NetApp Console 本機部署中的
 
 
 [role="lead"]
-在 NetApp Console 本機部署中管理 NetApp Backup and Recovery 授權。這是一個浮動授權，可用於與您的 NetApp Console 組織關聯的所有系統。如果授權提供的備份容量足夠，則無需購買其他授權。您可以新增、更新和移除授權，並檢視其已使用容量、授權容量和授權到期日。
-
-
-NOTE: NetApp Console 本機部署不需要授權。NetApp Backup and Recovery 是目前唯一在 NetApp Console 本機部署中支援直接授權的服務。此授權也稱為自帶授權（BYOL）。如需詳細資訊，請參閱 link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["NetApp Backup and Recovery 授權文件"^]。
+透過新增與維護自帶授權（BYOL）授權，在 NetApp Console 本機部署中授權 NetApp Backup and Recovery 與 NetApp Disaster Recovery。
 
 .所需存取權限
 您必須擁有超級管理員或組織管理員角色才能管理 Console 本機部署中的授權。
@@ -30,7 +27,7 @@ NOTE: NetApp Console 本機部署不需要授權。NetApp Backup and Recovery �
 透過上傳授權檔案，將授權新增至您的 Console 組織。
 
 .開始之前
-您需要雲端服務序號和 NetApp Console 組織 ID 來產生授權檔案。
+您需要雲端服務序號和 NetApp Console 組織 ID 來產生授權檔案。了解 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["備份與還原授權"^]和 https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["災難復原授權"^]。
 
 .步驟
 . 選擇 *Administration > Licenses*。
@@ -80,7 +77,7 @@ NOTE: NetApp Console 本機部署不需要授權。NetApp Backup and Recovery �
 [[remove-a-license]]
 == 移除授權
 
-從您的 Console 組織中移除授權。移除授權是永久性的。移除的授權將不再為 NetApp Backup and Recovery 貢獻容量或持續時間。如果授權過期，現有原則的備份和還原將繼續進行，但您無法建立新的備份原則或將保護擴展到其他工作負載和資料存放區。
+從您的 Console 組織中移除授權。移除授權是永久性的。了解授權在 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["備份與還原授權"^] 和 https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["災難復原授權"^] 中過期時會發生什麼情況。
 
 .步驟
 . 選擇 *Administration > Licenses*。

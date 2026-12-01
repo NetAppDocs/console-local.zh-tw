@@ -1,0 +1,94 @@
+---
+sidebar: sidebar 
+permalink: reference-permissions-azure.html 
+keywords: azure, permissions, service principal, blob storage, backup and recovery, search and restore 
+summary: 查看 Microsoft Entra 服務主體在 NetApp Console 本機部署中，針對 NetApp Backup and Recovery 所需的 Azure 權限。 
+---
+= 在 NetApp Console 本機部署中 NetApp Backup and Recovery 的 Azure 權限
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+授予 NetApp Backup and Recovery 所需的 Azure 權限，以便 NetApp Console 本機部署可以管理您在 Blob Storage 中的 Backup and Recovery 資源。
+
+將權限指派給您將其認證新增至 Console 本機部署的 Microsoft Entra 服務主體。Console 本機部署 VM 會使用這些認證來發出 Azure API 要求。
+
+
+
+[[required-azure-permissions-for-backup-and-recovery]]
+== Backup and Recovery 所需的 Azure 權限
+
+授予這些權限以進行標準 Backup and Recovery 作業：
+
+* Microsoft.Storage/storageAccounts/listkeys/action
+* Microsoft.Storage/storageAccounts/read
+* Microsoft.Storage/storageAccounts/寫入
+* Microsoft.Storage/storageAccounts/blobServices/containers/讀取
+* Microsoft.Storage/storageAccounts/listAccountSas/行動
+* Microsoft.Resources/subscriptions/locations/read
+* Microsoft.Resources/subscriptions/resourceGroups/讀取
+* Microsoft.Resources/subscriptions/resourcegroups/resources/read
+* Microsoft.Resources/subscriptions/resourceGroups/寫入
+* Microsoft.Storage/storageAccounts/managementPolicies/讀取
+* Microsoft.Storage/storageAccounts/managementPolicies/寫入
+* Microsoft.Authorization/locks/write
+* Microsoft.Authorization/locks/read
+
+
+您可以建立具有這些權限的自訂角色。取代預留位置，並將角色指派到包含備份儲存設備資源的最小範圍內。
+
+[source, json]
+----
+{
+  "Name": "NetApp Backup and Recovery",
+  "Description": "Permissions required for NetApp Backup and Recovery.",
+  "Actions": [
+    "Microsoft.Storage/storageAccounts/listkeys/action",
+    "Microsoft.Storage/storageAccounts/read",
+    "Microsoft.Storage/storageAccounts/write",
+    "Microsoft.Storage/storageAccounts/blobServices/containers/read",
+    "Microsoft.Storage/storageAccounts/listAccountSas/action",
+    "Microsoft.Resources/subscriptions/locations/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/read",
+    "Microsoft.Resources/subscriptions/resourcegroups/resources/read",
+    "Microsoft.Resources/subscriptions/resourceGroups/write",
+    "Microsoft.Storage/storageAccounts/managementPolicies/read",
+    "Microsoft.Storage/storageAccounts/managementPolicies/write",
+    "Microsoft.Authorization/locks/write",
+    "Microsoft.Authorization/locks/read"
+  ],
+  "NotActions": [],
+  "AssignableScopes": [
+    "/subscriptions/{subscriptionId}"
+  ]
+}
+----
+
+
+[[additional-azure-permissions-for-advanced-backup-and-recovery-operations]]
+== 進階備份和復原作業的其他 Azure 權限
+
+授予這些額外權限以進行進階備份和復原作業以及搜尋和還原：
+
+* Microsoft.KeyVault/vaults/accessPolicies/寫入
+* Microsoft.KeyVault/vaults/read
+* Microsoft.ManagedIdentity/userAssignedIdentities/assign/action
+* Microsoft.Network/networkInterfaces/delete
+* Microsoft.Network/networkInterfaces/讀取
+* Microsoft.Network/networkSecurityGroups/delete
+* Microsoft.Network/privateDnsZones/讀取
+* Microsoft.Network/privateDnsZones/寫入
+* Microsoft.Network/privateEndpoints/讀取
+* Microsoft.Network/privateEndpoints/寫入
+* Microsoft.Network/virtualNetworks/參加/行動
+* Microsoft.Resources/deployments/delete
+
+
+如需目前的目的地要求，請參閱 https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html["設定 NetApp 備份與還原的備份目的地"^]。
+
+設定權限後，link:task-adding-azure-accounts.html["將 Azure 憑證新增至 Console 本機部署"]。

@@ -17,6 +17,9 @@ summary: 工作負載分析器中所有可用計量的參考資訊，依分析�
 在 NetApp Console 本機部署中，工作負載分析器會顯示六個部分的計量。每個計量的執行摘要都說明分析器如何在圖表上呈現該計量，以及其所指示的 Volume 行為資訊。
 
 
+NOTE: 如果您是從 Active IQ Unified Manager 移轉，有些圖表會顯示您匯入的歷史記錄。link:reference-aiqum-metrics-mapping.html["了解哪些圖表會顯示匯入的歷史資料，以及哪些歷史資料不會帶入。"]
+
+
 
 [[qos-reference-lines-in-latency-charts]]
 === 延遲圖表中的 QoS 參考線

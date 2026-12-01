@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-console-operations-roles.html 
+keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles 
+summary: 控制台操作角色將組態與對 NetApp Console 本機部署中的電子郵件、Proxy、通知和移轉設定的唯讀存取分隔。 
+---
+= 用於 NetApp Console 本機部署的控制台操作角色
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+控制台操作角色控制誰可以設定以及誰只能檢視 NetApp Console 本機部署中的電子郵件、Proxy、通知傳遞和移轉設定。
+
+第一個登入 Console 本機部署的使用者將自動獲得「組織管理員」和「Console 操作管理員」角色，以便該使用者可以在「Console > 系統組態」頁面上設定所有內容，包括從 Active IQ Unified Manager 移轉。若要授予其他使用者這些權限，請將「Console 操作管理員」角色新增至該使用者link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["了解如何為現有成員新增存取角色"]。
+
+link:concept-iam-choose-roles.html#platform-role-examples["了解如何選擇用於管理 Console 本機部署的角色"]。
+
+
+
+[[console-operations-role-permissions]]
+== 控制台操作角色權限
+
+比較 Console 操作管理員和 Console 操作檢視者權限，以決定誰可以設定 Console > 系統組態頁面，以及誰只能檢視該頁面。
+
+[cols="2,1,1"]
+|===
+| 權限 | [[console-operations-admin]]Console 操作管理 | [[console-operations-viewer]]控制台操作檢視器 
+
+
+| 檢視電子郵件和 Proxy 組態 | 是的 | 是的 
+
+
+| 設定通知傳遞和 Proxy 設定 | 是的 | 否 
+
+
+| 檢視 Console 組態警報 | 是的 | 否 
+
+
+| 檢視 Console 移轉警報 | 是的 | 是的 
+
+
+| 檢視移轉組態 | 是的 | 是的 
+
+
+| 設定移轉設定 | 是的 | 否 
+|===

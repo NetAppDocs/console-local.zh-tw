@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-llm-troubleshoot-integration.html 
 keywords: LLM, AI, troubleshooting, openai, openai-compatible proxy, endpoint, api key, netapp console 
-summary: 使用快速分類流程，針對設定、助理可用度、執行階段錯誤及認證資料問題，對 NetApp Console 本機部署中的 LLM 整合進行疑難排解。 
+summary: 使用分類流程來排解 NetApp Console 本機部署中的 LLM 整合問題，包括設定、助理可用度、執行階段錯誤和認證資料問題。 
 ---
 = 排查 NetApp Console 本地部署中的 LLM 整合問題
 :hardbreaks:

@@ -1,0 +1,245 @@
+---
+sidebar: sidebar 
+permalink: concept-iam-choose-roles.html 
+keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment 
+summary: 將每個使用者的 NetApp Console 本機部署角色與其管理、儲存管理和資料服務職責對應。 
+---
+= 選擇 NetApp Console 本機部署使用者的存取角色
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+在 NetApp Console 本機部署中，將每個人的角色與其管理、儲存設備和資料服務職責相匹配，可以讓他們只擁有所需的存取。
+
+決定誰負責管理 Console 本地部署，誰負責處理儲存設備，以及誰負責保護或調查資料。然後，在包含其所需資源的資料夾或機組中，為每個使用者提供涵蓋其工作的最受限角色。
+
+* link:concept-iam-rbac.html["了解角色和範圍如何控制存取"]。
+* link:reference-iam-predefined-roles.html["比較所有已記錄的存取角色"]。
+* link:concept-folders-fleets-overview.html#organization-design-examples["了解資料夾和機組如何設定任務邊界"]。
+
+
+
+
+[[prepare-before-you-assign-roles]]
+[[prepare-before-assigning-roles]]
+== 在指派角色之前做好準備
+
+首先建立資料夾和機組，因為您需要在這些範圍內指派角色。小型組織可以使用預設機組。在新增成員之前，您還需要設定電子郵件伺服器，對於目錄使用者，還需要設定目錄服務。link:task-iam-fleet-mgmt-get-started.html["了解如何設定身分和存取"]。
+
+
+
+[[start-with-what-each-user-does]]
+[[match-jobs-to-roles]]
+== 首先要了解每個使用者都做了什麼
+
+找到與使用者職位相符的執行摘要，並指派其旁邊的角色。當職位跨越多列時，請指派每個角色。每個角色的權限都是累加的。
+
+[cols="3,2"]
+|===
+| 使用者 | 分配 
+
+
+2+| *管理 Console 本機部署* 
+
+
+| 將資源整理成資料夾和機組，並管理整個組織的存取 | link:reference-iam-platform-roles.html#organization-admin["*組織管理員*"]，加上 link:reference-iam-console-operations-roles.html#console-operations-admin["*控制台操作管理員*"] 如果使用者也在「主控台」>「系統組態」頁面上設定 Proxy 或移轉設定 
+
+
+| 領導一個區域或團隊，並管理其機組、資源和成員 | link:reference-iam-platform-roles.html#folder-or-fleet-admin["*資料夾或機組管理員*"]在該資料夾或機組 
+
+
+| 管理企業目錄服務整合 | link:reference-iam-platform-roles.html#federation-admin["*聯邦管理員*"]，或 link:reference-iam-platform-roles.html#federation-viewer["*聯邦檢視者*"] 以在不變更的情況下進行審查 
+
+
+| 配置「控制台」>「系統配置」頁面上的設定，例如通知傳遞、Proxy 和移轉 | link:reference-iam-console-operations-roles.html#console-operations-admin["*控制台操作管理員*"]，或 link:reference-iam-console-operations-roles.html#console-operations-viewer["*主控台操作檢視器*"] 以在不變更的情況下檢查它們 
+
+
+| 負責小型團隊的所有管理、儲存設備和資料服務 | link:reference-iam-platform-roles.html#super-admin["*超級管理員*"] 
+
+
+| 需要廣泛的可見度而不進行變更，例如稽核員 | link:reference-iam-platform-roles.html#super-viewer["*超級檢視者*"] 
+
+
+2+| *管理和監控儲存設備* 
+
+
+| 發現並修改儲存設備系統 | link:reference-iam-storage-roles.html#storage-admin["*儲存管理員*"]，如果使用者必須從機組中移除系統，則加上 link:reference-iam-platform-roles.html#organization-admin["*組織管理員*"] 或 link:reference-iam-platform-roles.html#super-admin["*超級管理員*"] 
+
+
+| 發現系統並管理其健全狀況，但不得修改或刪除它們 | link:reference-iam-storage-roles.html#system-health-specialist["*系統健全狀況專家*"] 
+
+
+| 監控儲存設備系統和通知，但不進行管理 | link:reference-iam-storage-roles.html#storage-viewer["*儲存設備檢視器*"] 
+
+
+| 監控警報、通知和稽核活動 | link:reference-iam-analyst-roles.html#operations-support-analyst["*營運支援分析師*"] 
+
+
+| 維護標籤目錄和標籤規則，或僅套用已核准的標籤 | link:reference-iam-labels-roles.html#label-admin["*標籤管理員*"]在組織層級，或link:reference-iam-labels-roles.html#label-user["*標籤使用者*"]僅套用標籤 
+
+
+2+| *與資料服務搭配運作* 
+
+
+| 透過備份和恢復保護工作負載 | link:reference-iam-backup-rec-roles.html#backup-and-recovery-super-admin["*備份和恢復超級管理員*"] 設定服務並執行所有行動。對於分隔職責，link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-admin["*備份和恢復備份管理員*"]、link:reference-iam-backup-rec-roles.html#backup-and-recovery-restore-admin["*備份和恢復還原管理員*"]、link:reference-iam-backup-rec-roles.html#backup-and-recovery-clone-admin["*備份和恢復 Clone 管理員*"] 或 link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-viewer["*備份和恢復備份檢視器*"] 
+
+
+| 使用災難恢復功能複製和恢復工作負載 | link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin["*災難恢復管理者*"] 設定服務並執行所有行動。對於分隔職責，link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin["*災難恢復容錯移轉管理員*"]、link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin["*災難恢復應用程式管理員*"] 或 link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer["*災難恢復檢視器*"] 
+|===
+
+
+[[choose-where-to-assign-each-role]]
+[[choose-scope]]
+== 選擇指派每個角色的位置
+
+為每個角色分配最窄的權限範圍，使其涵蓋使用者的所有工作內容：
+
+* 在組織指派，以便為使用者授予跨每個資料夾和機組的角色。
+* 在資料夾中指派，讓使用者對一個區域或部門內的所有機組擁有相同的存取。
+* 將使用者指派到某個機組，以限制其只能使用該機組的資源。
+
+
+資料夾分配適用於其下的所有機組。較低層級的分配會增加權限，但無法移除使用者從較高層級繼承的存取。
+
+在包含該職責資源的範圍內指派每個角色。例如，負責管理一個機組的儲存設備系統和保護的使用者，需要在該機組擁有 *儲存設備管理員* 和 *備份與恢復備份管理員* 權限。
+
+* link:concept-iam-rbac.html#role-inheritance["了解角色繼承的運作方式"]。
+
+
+
+
+[[choose-roles-for-administering-console-local-deployment]]
+[[platform-role-examples]]
+== 選擇用於管理 Console 本機部署的角色
+
+決定如何將管理分割給中央負責人、區域負責人和專家。
+
+
+
+[[decide-what-the-first-user-keeps]]
+[[plan-first-user-roles]]
+=== 決定第一個使用者保留哪些內容
+
+第一個登入的使用者僅擁有 *組織管理員* 和 *控制台操作管理員*：
+
+* *組織管理員* 允許該使用者管理存取和機組。
+* *控制台操作管理員* 允許該使用者設定控制台 > 系統設定頁面上的所有內容，包括從 Active IQ Unified Manager 移轉。
+
+
+新增其他管理員後，請將這些角色保留給該使用者，或將其移轉給一或多個其他使用者：
+
+* 如果您移動 *Console operations admin*，請將其指派給同時擁有 *Organization admin* 的使用者。該使用者隨後可以設定組態、移轉，並授予其他使用者存取。
+* Console 本機部署始終至少需要一名組織管理員。在從第一個使用者移除該角色之前，請先將該角色指派給其他使用者。
+
+
+
+
+[[delegate-administration-to-regional-leads]]
+[[delegate-platform-administration]]
+=== 將管理委派給區域負責人
+
+在按區域劃分儲存設備系統的組織中，應按職責分割管理：
+
+* 中央治理負責人擁有 *組織管理者* 權限。此角色也會設定 LLM 整合，並可從機組中移除系統或永久刪除系統。
+* 區域負責人擁有其區域資料夾的 *資料夾或機組管理員* 權限。他們管理其機組、資源和成員，並可以探索或修改系統。他們僅管理其所管理的資料夾和機組的權限。他們無法從機組中移除系統、永久刪除系統、設定 LLM 整合或設定通知傳遞。
+
+
+
+
+[[keep-administration-with-a-small-team]]
+[[centralize-platform-administration]]
+=== 將管理控制在較小的團隊內
+
+請謹慎使用 *超級管理員*。為不需要完整管理存取的使用者指派更具體的角色。
+
+* link:reference-iam-platform-roles.html["審查組織管理員、資料夾或機組管理員、聯盟和超級角色權限"]。
+* link:reference-iam-console-operations-roles.html["審查 Console 操作角色權限"]。
+
+
+
+
+[[choose-roles-for-storage-management-and-monitoring]]
+[[application-role-examples]]
+== 選擇儲存管理和監控角色
+
+決定誰來更改儲存設備系統，誰只負責查看儲存系統，以及誰來管理標籤。
+
+
+
+[[divide-storage-monitoring-and-label-work]]
+[[divide-storage-monitoring-label-work]]
+=== 分割儲存設備、監控和標籤工作
+
+當儲存設備團隊將支援的儲存設備系統新增至機組並監控其健全狀況時，請圍繞這些邊界進行規劃：
+
+* *儲存管理員* 可以在 Console 本機部署中探索、修改和刪除系統。
+* *系統健全狀況專家*可以輸入 System Manager 憑證，但無法檢視通知。
+* *儲存檢視器* 可以檢視指定範圍內的通知，但無法探索系統。
+* *運維支援分析師*不僅可以檢視警報，還可以設定警報。
+* link:reference-iam-storage-roles.html["審查儲存設備角色權限"]。
+* link:reference-iam-analyst-roles.html["審查營運支援分析師權限"]。
+* link:reference-iam-labels-roles.html["審查標籤角色權限"]。
+
+
+
+
+[[choose-roles-for-data-services]]
+[[data-service-role-examples]]
+== 選擇資料服務的角色
+
+決定誰負責保護、還原或 Clone 資料，以及誰負責規劃和執行災難恢復。
+
+
+
+[[divide-backup-restore-and-clone-work]]
+[[separate-protection-responsibilities]]
+=== 分割備份、還原和 Clone 工作
+
+保護團隊可以將備份、還原和 Clone 職責分配給其所保護機組中的不同使用者。在備份和恢復角色中，只有 *備份和恢復超級管理員* 才能新增主機、安裝外掛程式、新增主機、執行個體和 vCenter 憑證，以及啟動授權。當您分隔其他職責時，請規劃一位能夠完成該設定的使用者。
+
+* link:reference-iam-backup-rec-roles.html["審查備份和恢復角色權限"]。
+
+
+
+
+[[divide-replication-planning-from-failover]]
+[[separate-recovery-responsibilities]]
+=== 將複寫規劃與容錯移轉分割
+
+當恢復團隊複寫工作負載並執行容錯移轉時，請圍繞這些邊界進行規劃：
+
+* *災難恢復應用程式管理員* 建立和修改複寫計畫並執行測試容錯移轉，但無法執行容錯移轉、容錯回復或移轉。
+* *災難恢復容錯移轉管理員* 執行容錯移轉、容錯回復和移轉，也可以建立和修改複寫計畫，但不能新增站台或叢集。
+* 只有*災難恢復管理員*才能新增站台或叢集、探索工作負載和建立報告。請安排一名使用者來完成該設定。
+* link:reference-iam-disaster-rec-roles.html["審查災難恢復角色權限"]。
+
+
+
+
+[[assign-roles-to-service-accounts-and-federated-groups]]
+[[plan-member-types]]
+== 為服務帳戶和聯合群組指派角色
+
+每個成員（包括服務帳戶、目錄使用者和聯合群組）都需要至少一個角色才能存取 Console 本機部署。
+
+* 為聯合群組指派角色，使其所有成員擁有相同的存取權限。
+* 為每個服務帳戶提供其整合所需的權限最小的角色。
+
+
+
+
+[[review-console-local-deployment-access-as-responsibilities-change]]
+[[review-access]]
+== 隨著職責變更，請審查 Console 本地部署存取
+
+當成員更換工作、加入新團隊或離職時，請審查其存取。新增或變更角色以符合新的職責。若要終止成員的所有存取，請刪除該成員，因為您無法移除成員的最後一個角色。
+
+* link:task-iam-manage-roles.html["審查成員在組織中所扮演的角色"]。
+* link:task-iam-users-fleets-assign.html["審查哪些人有權存取資料夾或機組"]。
+* link:task-iam-manage-members-permissions.html["新增成員並指派初始角色"]。
+
