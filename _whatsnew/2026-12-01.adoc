@@ -43,13 +43,13 @@
 
 ==== 透過 Proxy 路由傳出流量
 
-您現在可以設定明確或透明的 Proxy 伺服器，以便來自 NetApp Console 本機部署的傳出網際網路流量遵循您組織的網路原則。 https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["了解 Proxy 伺服器組態"^]。
+現在，您可以為來自 NetApp Console 本機部署的傳出網際網路流量設定明確或透明的 Proxy 伺服器，以便該流量遵循您組織的網路原則。 https://docs.netapp.com/us-en/console-local/task-proxy-configure.html["了解 Proxy 伺服器組態"^]。
 
 
 
 ==== 使用 CA 簽署的憑證保護連線
 
-現在您可以為 NetApp Console 本機部署安裝由 CA 簽署的 HTTPS 憑證，以確保連線符合您組織的安全性原則 https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["了解 CA 簽署的 HTTPS 憑證"^]。
+現在您可以為 NetApp Console 本機部署安裝由 CA 簽署的憑證，以符合您組織的安全性原則。 https://docs.netapp.com/us-en/console-local/task-install-ca-cert.html["了解 CA 簽署的 HTTPS 憑證"^]。
 
 
 
@@ -71,15 +71,15 @@
 
 
 
-==== 變更 AutoSupport 傳送日誌和警報至 NetApp 支援部門的時機
+==== 啟用 AutoSupport 並將日誌傳送至 NetApp 支援部門
 
-您現在可以審查 AutoSupport 在 NetApp Console 本機部署中的設定，並變更其將儲存系統日誌和警示傳送至 NetApp Support 的時間。AutoSupport 預設為開啟。 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["了解 AutoSupport 組態"^]。
+AutoSupport 現已可用，並預設為啟用。您可以將其開啟或關閉，並選擇將日誌傳送給 NetApp 支援團隊的星期和時間。您也可以隨需傳送 AutoSupport 訊息 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["了解 AutoSupport 組態"^]。
 
 
 
 ==== 升級前，請將連線從封鎖的傳入連接埠移開
 
-5.1.0 版本會阻止除 TCP 連接埠 22、443 和 6443 之外的所有傳入流量進入 NetApp Console 本機部署。使用其他連接埠（例如用於 Web 介面的 TCP 連接埠 9083）的整合在安裝或升級後將停止運作，因此請在升級前將其移至允許的連接埠，例如連接埠 443 上的 HTTPS https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["了解 NetApp Console 本機部署的網路連接埠"^]。
+5.1.0 版本會封鎖所有傳入 NetApp Console 本機部署的流量，但 TCP 連接埠 22、443 和 6443 除外。使用其他連接埠的整合（例如 Web 介面使用的 TCP 連接埠 9083）在您安裝或升級後將停止運作，因此請在升級前將其移至允許的連接埠，例如連接埠 443 上的 HTTPS。僅保持開啟最低限度的必要連接埠，可顯著提升您的安全性狀態。 https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["了解 NetApp Console 本機部署的網路連接埠"^]
 
 
 
@@ -89,9 +89,9 @@
 
 
 
-==== 選擇部署規模，之後再增加
+==== 根據您的 NetApp 資產規模選擇部署
 
-現在，當您安裝 NetApp Console 本機部署時，您可以根據規劃管理的儲存系統數量，選擇小型、中型或大型部署規模。您可以隨著環境的成長而增加規模，但無法回復到較小的規模。 https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["了解如何從 OVA 檔案安裝"^] 和  https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["了解如何增加虛擬機器容量"^]。
+現在，當您安裝 NetApp Console 本機部署時，您可以根據計畫管理的儲存設備系統數量，選擇小型、中型或大型（預覽版）部署規模。您可以隨著環境的成長增加規模，但無法回復到較小的規模。 https://docs.netapp.com/us-en/console-local/task-install-console-local-ova.html["了解如何從 OVA 檔案安裝"^] 和 https://docs.netapp.com/us-en/console-local/task-console-local-increase-vm-size.html["了解如何增加虛擬機器容量"^]。
 
 
 

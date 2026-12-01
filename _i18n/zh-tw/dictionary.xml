@@ -2930,10 +2930,8 @@
   <block id="ec569107fc782efa10da677bb609e371" category="paragraph">現在，您可以啟用本機管理員使用者，以便在 Active Directory 無法使用或沒有組織管理員可用時，保留對 NetApp Console 本機部署的緊急存取。在停電期間使用它來管理使用者並更新角色。<block ref="7badcaad4f2844e33466dc9ae4b69f5b" category="inline-link-rx"></block>。</block>
   <block id="b4358b02a9f163c87da1a01264109625" category="section-title">透過 Proxy 路由傳出流量</block>
   <block id="424593ff13f74e5f93039816ee96c32f" category="inline-link">了解 Proxy 伺服器組態</block>
-  <block id="dbc994f7c820563e7b6436256b4919dd" category="paragraph">您現在可以設定明確或透明的 Proxy 伺服器，以便來自 NetApp Console 本機部署的傳出網際網路流量遵循您組織的網路原則。<block ref="07558127404bc9ab361b6861ce1b69d4" category="inline-link-rx"></block>。</block>
   <block id="38126b0178da4e0a43f0df630528ea09" category="section-title">使用 CA 簽署的憑證保護連線</block>
   <block id="215fe504e565ace3dcd6beab6077261e" category="inline-link">了解 CA 簽署的 HTTPS 憑證</block>
-  <block id="e82177644201091de0eb542860bf67f7" category="paragraph">現在您可以為 NetApp Console 本機部署安裝由 CA 簽署的 HTTPS 憑證，以確保連線符合您組織的安全性原則<block ref="d4d217f447e015f6195866ff1ff1d5d9" category="inline-link-rx"></block>。</block>
   <block id="577450cfdbe40adb86f62e7cd1052921" category="section-title">在「稽核」頁面中審查主控台助理工作流程</block>
   <block id="224a53836ed826f196afab0e62378030" category="inline-link">了解如何審查 Console 助理工作流程</block>
   <block id="ac9af2b46c2d51dc52a1a60546819847" category="paragraph">現在，您可以在 NetApp Console 本機部署的「稽核」頁面中找到 Console 助理工作流程，與其他已稽核的行動並列。展開工作流程以審查其詳細資料，包括系統建議。<block ref="a9f162a34f10c4778a153ba661d5da44" category="inline-link-rx"></block></block>
@@ -2943,20 +2941,15 @@
   <block id="08b47c7d33544e42103f8b6eb8824201" category="section-title">將稽核日誌匯出到 Webhook 目標位置</block>
   <block id="010d658ce881c0f74d4b5c13304447a8" category="inline-link">了解如何匯出稽核日誌</block>
   <block id="bc12513c8cb3a7b54b69d49275bc3d81" category="paragraph">現在您可以將稽核日誌從 NetApp Console 本機部署匯出至 webhook 目標，以便外部應用程式在記錄的行動需要注意時，通知您的團隊或啟動審查工作流程<block ref="8ccfaf27e86837f5d2d3f67bf88ba582" category="inline-link-rx"></block>。</block>
-  <block id="e3749f4c91ea71e072329af954b61a7a" category="section-title">變更 AutoSupport 傳送日誌和警報至 NetApp 支援部門的時機</block>
   <block id="64bbb89707268ca4ecbd54198eb59e38" category="inline-link">了解 AutoSupport 組態</block>
-  <block id="b504b6e8df0e1737dec8e4e0ec05836b" category="paragraph">您現在可以審查 AutoSupport 在 NetApp Console 本機部署中的設定，並變更其將儲存系統日誌和警示傳送至 NetApp Support 的時間。AutoSupport 預設為開啟。<block ref="7f45c31d350d3b84482ef5012f585df8" category="inline-link-rx"></block>。</block>
   <block id="294d43e584c65d71669844628f39a0d6" category="section-title">升級前，請將連線從封鎖的傳入連接埠移開</block>
   <block id="479f5b79ea8f835a8ca2c383098ad079" category="inline-link">了解 NetApp Console 本機部署的網路連接埠</block>
-  <block id="b87bab459653cda8b9ac9a2bf1e83cc1" category="paragraph">5.1.0 版本會阻止除 TCP 連接埠 22、443 和 6443 之外的所有傳入流量進入 NetApp Console 本機部署。使用其他連接埠（例如用於 Web 介面的 TCP 連接埠 9083）的整合在安裝或升級後將停止運作，因此請在升級前將其移至允許的連接埠，例如連接埠 443 上的 HTTPS<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block>。</block>
   <block id="e9cfc6fc50b59a87e2895e280a551232" category="section-title">從 Active IQ Unified Manager 移轉</block>
   <block id="fdc609c4afe680826af3d7c953e302ab" category="inline-link">了解移轉規劃</block>
   <block id="f33a08416e0671f5fc1ce54207ff8527" category="inline-link">了解如何從 Unified Manager 移轉</block>
   <block id="e895e9c0b7655441a6b2919a780b5bae" category="paragraph">現在，您可以透過一次引導式移轉，將 Active IQ Unified Manager 叢集、使用者和設定移轉至 NetApp Console 本機部署，然後匯入 90 天的歷史資料以保留您的趨勢。<block ref="b916542514db04f93fe1c7f1e9c377d8" category="inline-link-rx"></block> 和 <block ref="5ee4b8b21ccc2fef2515de6b5f076289" category="inline-link-rx"></block>。</block>
-  <block id="40133cf27ca82562c5229674846478f2" category="section-title">選擇部署規模，之後再增加</block>
   <block id="92212e588a562273bb6807d06fea0bc8" category="inline-link">了解如何從 OVA 檔案安裝</block>
   <block id="f8b60c1349857bb1ab57d59855d09fdd" category="inline-link">了解如何增加虛擬機器容量</block>
-  <block id="8f53a497d16b02c4353df0cab5bf72cb" category="paragraph">現在，當您安裝 NetApp Console 本機部署時，您可以根據規劃管理的儲存系統數量，選擇小型、中型或大型部署規模。您可以隨著環境的成長而增加規模，但無法回復到較小的規模。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 和 <block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
   <block id="058a54755e3d4b02e2a62b9a7c73b53f" category="section-title">更改 pod 和服務網路 CIDR</block>
   <block id="555c93a7198d801b1763f2a4bc6cacdb" category="paragraph">現在，當預設範圍與您的網路衝突時，您可以從維護主控台變更 NetApp Console 本機部署的內部 pod 和服務網路範圍。這項變更會重新啟動 VM，因此請規劃停機。<block ref="b71c709f52c9809d294c17b2926895e7" category="inline-link-rx"></block></block>
   <block id="566ccd27e9d21ed0e7f05024df798f41" category="section-title">取得虛擬機器資源、憑證過期和組態變更失敗的警報</block>
@@ -5739,4 +5732,11 @@
   <block id="ba79e708b67753ab0636a6c199d2db28" category="sidebar">StorageGRID 警報參考</block>
   <block id="0f45c597932db40049b084b7282f5def" category="sidebar">主控台本機部署虛擬機器警報參考</block>
   <block id="bc518d2ffb075bbb43bf9a4ca3c101f9" category="sidebar">從 Active IQ Unified Manager 匯入的歷史資料</block>
+  <block id="9b49fd21b0bc257941823c76dcd0f7ef" category="paragraph">現在，您可以為來自 NetApp Console 本機部署的傳出網際網路流量設定明確或透明的 Proxy 伺服器，以便該流量遵循您組織的網路原則。<block ref="07558127404bc9ab361b6861ce1b69d4" category="inline-link-rx"></block>。</block>
+  <block id="ef4afb9fbd9622825684307da6dfbba5" category="paragraph">現在您可以為 NetApp Console 本機部署安裝由 CA 簽署的憑證，以符合您組織的安全性原則。<block ref="d4d217f447e015f6195866ff1ff1d5d9" category="inline-link-rx"></block>。</block>
+  <block id="4158afd9f5288175c767479bf9e1ebf4" category="section-title">啟用 AutoSupport 並將日誌傳送至 NetApp 支援部門</block>
+  <block id="5de3ad470dc41ab5e9b1710f25016cb1" category="paragraph">AutoSupport 現已可用，並預設為啟用。您可以將其開啟或關閉，並選擇將日誌傳送給 NetApp 支援團隊的星期和時間。您也可以隨需傳送 AutoSupport 訊息<block ref="7f45c31d350d3b84482ef5012f585df8" category="inline-link-rx"></block>。</block>
+  <block id="bb9f5114df569c66d5678781a29f9c65" category="paragraph">5.1.0 版本會封鎖所有傳入 NetApp Console 本機部署的流量，但 TCP 連接埠 22、443 和 6443 除外。使用其他連接埠的整合（例如 Web 介面使用的 TCP 連接埠 9083）在您安裝或升級後將停止運作，因此請在升級前將其移至允許的連接埠，例如連接埠 443 上的 HTTPS。僅保持開啟最低限度的必要連接埠，可顯著提升您的安全性狀態。<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block></block>
+  <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">根據您的 NetApp 資產規模選擇部署</block>
+  <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">現在，當您安裝 NetApp Console 本機部署時，您可以根據計畫管理的儲存設備系統數量，選擇小型、中型或大型（預覽版）部署規模。您可以隨著環境的成長增加規模，但無法回復到較小的規模。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 和<block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
 </blocks>
