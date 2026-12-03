@@ -5699,9 +5699,6 @@
   <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">根據您的 NetApp 資產規模選擇部署</block>
   <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">現在，當您安裝 NetApp Console 本機部署時，您可以根據計畫管理的儲存設備系統數量，選擇小型、中型或大型（預覽版）部署規模。您可以隨著環境的成長增加規模，但無法回復到較小的規模。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 和<block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
   <block id="332c5ee23c62d09df03f0747c1bb5968" category="inline-link-macro">了解部署規模</block>
-  <block id="984e0739ecf0e8db6949b7d5df255f82" category="list-text">Unified Manager 中的系統數量必須低於您的主控台本機部署規模的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
-  <block id="7709800a48a4e19454f8b7dac74b8c18" category="paragraph">請確保 Unified Manager 中的系統數量低於控制台本機部署規模的限制。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
-  <block id="33fdcfb726a4875fdaa3f9ae8bd50952" category="list-text">在 *審查與驗證資源* 頁面上，審查每個區段並視需要更新選取項目。預設情況下，主控台本機部署會選取所有符合條件的資源。如果 Unified Manager 中的系統數量達到主控台本機部署規模的限制，精靈會顯示錯誤。</block>
   <block id="f65ba2aed764df6d26b463b1e1d8b237" category="paragraph">具有超級管理員、組織管理員或儲存管理員角色的使用者可以從 Console 本機部署開啟 Grid Manager。</block>
   <block id="034ab09dc618503356ca820aa7694620" category="list-text">在 *系統* 頁面上選取 StorageGRID 系統，然後在右側面板中選取 *進入系統*。</block>
   <block id="a764860b0ff14358dc61c3e16bbf03cd" category="list-text">在 Grid Manager 中安裝有效的憑證。如需相關指示，請參閱<block ref="b22c43adadd465553c2888778ad4bf93" category="inline-link-rx"></block>。</block>
@@ -5761,4 +5758,7 @@
   <block id="657a2bd82724972cd8bc7e77f8cfa219" category="list-text">HTTP 和 HTTPS</block>
   <block id="514e1c2a83548d35757307270f26cdaa" category="list-text">雲端或網路中的代理伺服器</block>
   <block id="dabdc981ceb3760341e6005d6472710f" category="list-text">主控台本機部署不支援包含 @ 字元的密碼。</block>
+  <block id="217b721941aec82a600bd6e06b9e20ef" category="list-text">Console 本機部署中已有的系統加上您要移轉的系統，總數必須低於部署規模的限制：小型部署少於 10 個系統，中型部署少於 40 個系統，大型部署（預覽版）少於 80 個系統。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
+  <block id="23cf51760a45ebc873219b09609e6189" category="paragraph">請確保 Console 本地部署中已有的系統數量加上您選擇移轉的系統數量不超過部署規模的限制：小型部署少於 10 個系統，中型部署少於 40 個系統，大型部署（預覽版）少於 80 個系統。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
+  <block id="30ef76c3ee7e72f7113b13f10b5abf51" category="list-text">在 *審查和驗證資源* 頁面上，審查每個部分並根據需要更新選擇。預設情況下， Console 本機部署會選擇所有符合條件的資源。如果 Console 本機部署中已有的系統加上您選擇的系統數量達到部署規模的限制， *叢集* 部分將顯示錯誤並阻止 *驗證* 和 *下一步* 操作。清除叢集的核取方塊，直到總數低於限制，然後選擇 *驗證* 。</block>
 </blocks>
