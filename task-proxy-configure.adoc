@@ -32,8 +32,8 @@ summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器
 
 * 透明的 Proxy 伺服器
 * 顯式 Proxy 伺服器
-* HTTP 和 HTTPS。
-* Proxy 伺服器可以位於雲端，也可以位於您的網路中。
+* HTTP 和 HTTPS
+* 雲端或網路中的代理伺服器
 
 
 
@@ -53,21 +53,18 @@ summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器
 .. 指定 HTTP Proxy 伺服器和連接埠。
 .. 如果 Proxy 伺服器要求，請上傳 PEM 格式的憑證檔案。
 .. 如果伺服器需要基本身分驗證，請指定使用者名稱和密碼。
-
-
 +
 請注意下列事項：
 
 +
-+
-
-+
-** 使用者可以是本機使用者或網域使用者。
-** 對於網域使用者，您必須輸入 \ 的 ASCII 碼，如下所示：domain-name%92user-name
+*** 使用者可以是本機使用者或網域使用者。
+*** 對於網域使用者，您必須輸入 \ 的 ASCII 碼，如下所示：domain-name%92user-name
 +
 例如：netapp%92proxy
 
-** 主控台不支援包含 @ 字元的密碼。
+*** 主控台本機部署不支援包含 @ 字元的密碼。
+
+
 
 
 . 如果您選擇透明的 Proxy 作為 Proxy 類型：

@@ -16,7 +16,7 @@ summary: 搜尋稽核日誌、審查 API 請求和 Console 助理工作流程、
 [role="lead"]
 透過搜尋、追蹤、下載和匯出稽核日誌，尋找在 NetApp Console 本機部署中變更資源的使用者，以支援事件調查和法規遵循審查。
 
-.所需角色
+.所需存取權限
 超級管理員、組織管理員、資料夾或機組管理員、維運支援分析師、超級檢視者或組織檢視者。link:reference-iam-predefined-roles.html["了解存取角色"]。
 
 

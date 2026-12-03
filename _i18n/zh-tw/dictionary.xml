@@ -5476,8 +5476,6 @@
   <block id="73dfafee0feefafba4f69d4583b67a5e" category="paragraph">確認您的 Proxy 類型、協定和託管位置是否受支援，以便規劃 Console 本機部署的傳出連線。</block>
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">透明的 Proxy 伺服器</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">顯式 Proxy 伺服器</block>
-  <block id="8eb81fefb79eb5ed1b35cb0907801664" category="list-text">HTTP 和 HTTPS。</block>
-  <block id="38ee58883a35578ed7234236199aa3f9" category="list-text">Proxy 伺服器可以位於雲端，也可以位於您的網路中。</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">透過您組織的 Proxy 路由 Console 本機部署的傳出網際網路流量，以符合需要 Proxy 存取的網路原則。</block>
   <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">在 *系統組態* 頁面上，從 *Proxy* 圖塊中選取 *編輯*。</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">選擇 Proxy 類型。您可以選擇顯式或透明的。您選擇的類型將決定後續的組態步驟。</block>
@@ -5488,7 +5486,6 @@
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">如果伺服器需要基本身分驗證，請指定使用者名稱和密碼。</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">對於網域使用者，您必須輸入 \ 的 ASCII 碼，如下所示：domain-name%92user-name</block>
   <block id="5596775e1e7017bff2ae389af56efd57" category="paragraph">例如：netapp%92proxy</block>
-  <block id="d501be4ceca84059df2debf5daf16e11" category="list-text">主控台不支援包含 @ 字元的密碼。</block>
   <block id="d1b5f137ff63b60243155548810ffc07" category="list-text">如果您選擇透明的 Proxy 作為 Proxy 類型：</block>
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">上傳透明的 Proxy 伺服器的 PEM 格式憑證檔案。</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">更新用於 Console 本地部署的 Proxy 伺服器</block>
@@ -5761,4 +5758,7 @@
   <block id="1563111564ba1636d03aefbf14407fd3" category="inline-link-macro">了解所需的傳出存取</block>
   <block id="ea19dd56bce9eb6b9f22b42797d75a7a" category="list-text">設定 Proxy 以允許來自 Console 本地部署的流量傳輸至其所需的端點，例如<block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block>和<block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block>以用於 AutoSupport。<block ref="40e01cbed8b13f0b9884bbcf51496373" category="inline-link-macro-rx"></block>。</block>
   <block id="7e8b6ee4bd8699f069faa593068c87a8" category="section-title">為 NetApp Console 本機部署設定明確或透明的 Proxy</block>
+  <block id="657a2bd82724972cd8bc7e77f8cfa219" category="list-text">HTTP 和 HTTPS</block>
+  <block id="514e1c2a83548d35757307270f26cdaa" category="list-text">雲端或網路中的代理伺服器</block>
+  <block id="dabdc981ceb3760341e6005d6472710f" category="list-text">主控台本機部署不支援包含 @ 字元的密碼。</block>
 </blocks>

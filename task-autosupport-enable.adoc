@@ -21,7 +21,7 @@ summary: 在 NetApp Console 本機部署中設定 AutoSupport，以將儲存系�
 
 NOTE: 控制台本機部署會自動啟用 AutoSupport。使用此工作來審查組態或變更傳送訊息的時間。
 
-.所需角色
+.所需存取權限
 超級管理員或 Console 操作管理員。link:reference-iam-console-operations-roles.html["了解 Console 操作角色"]。
 
 .開始之前

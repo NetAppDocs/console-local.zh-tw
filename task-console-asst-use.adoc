@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: task-console-asst-use.html 
-keywords: console assistant, ai assistant, Console assistant, provision storage, natural language, netapp console local deployment, read-only, read-write, ask, allow, stop a task, performance, capacity 
+keywords: console assistant, ai assistant, provision storage, natural language, netapp console local deployment, read-only, read-write, ask, allow, stop a task, performance, capacity 
 summary: 使用 Console 助理取得儲存設備指導、容量和效能問題、資源配置，以及在 NetApp Console 本機部署中支援的作業。 
 ---
 = 在 NetApp Console 本機部署中使用 Console 助理

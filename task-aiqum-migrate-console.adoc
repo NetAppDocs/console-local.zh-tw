@@ -16,7 +16,7 @@ summary: 將叢集、使用者、伺服器設定和服務層級從 Active IQ Uni
 [role="lead"]
 將您的叢集、使用者、目錄伺服器和郵件伺服器設定，以及效能服務層級，從 Active IQ Unified Manager （Unified Manager）移轉至 NetApp Console 本機部署，以便您可以在同一個位置進行管理。移轉成功後，匯入 90 天的容量和效能歷史記錄，以保留您的趨勢資料。
 
-.所需角色
+.所需存取權限
 超級管理員或 Console 操作管理員。link:reference-iam-console-operations-roles.html["了解 Console 操作角色"]。
 
 
