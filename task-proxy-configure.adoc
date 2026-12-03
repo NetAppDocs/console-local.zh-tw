@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-proxy-configure.html 
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
-summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器，以透過 Proxy 路由傳出網際網路流量。 
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints 
+summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器，以透過 Proxy 路由傳出網際網路流量（包括 AutoSupport）。 
 ---
 = 設定 NetApp Console 本機部署以使用 Proxy 伺服器
 :hardbreaks:
@@ -19,6 +19,10 @@ summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器
 .所需存取權限
 超級管理員、組織管理員或控制台操作管理員。link:reference-iam-console-operations-roles.html["了解 Console 操作角色"]。
 
+.開始之前
+* 設定 Proxy 以允許來自 Console 本地部署的流量傳輸至其所需的端點，例如 `https://support.netapp.com`和 `https://mysupport.netapp.com`以用於 AutoSupport。link:reference-ports-on-prem.html#required-outbound-access["了解所需的傳出存取"]。
+
+
 
 
 [[supported-proxy-configurations]]
@@ -34,8 +38,8 @@ summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器
 
 
 
-[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
-== 為 NetApp Console 本機部署啟用明確 Proxy
+[[configure-an-explicit-or-transparent-proxy-for-netapp-console-local-deployment]]
+== 為 NetApp Console 本機部署設定明確或透明的 Proxy
 
 透過您組織的 Proxy 路由 Console 本機部署的傳出網際網路流量，以符合需要 Proxy 存取的網路原則。
 

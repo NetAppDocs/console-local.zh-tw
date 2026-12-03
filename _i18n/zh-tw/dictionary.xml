@@ -2905,7 +2905,6 @@
   <block id="722ecf4117b58b2040a8b9e3c0e63b9c" category="paragraph"><block ref="126a4dc1d5db4e3011d232b08f749f70" category="inline-link-rx"></block>。</block>
   <block id="357f66d353a7db99ace2722977c10ee7" category="paragraph"><block ref="f4acde8060b36490eb55e299ec5b6e49" category="inline-link-rx"></block>。</block>
   <block id="f8a608ad9b8151d28cef8c989fc88592" category="doc">管理功能</block>
-  <block id="1ee8f5ccba3d89ca6c07d13586f1560e" category="paragraph">管理功能可協助您設定、安全的與維護 NetApp Console 本機部署，包括存取、網路連線、稽核、支援資料、移轉和虛擬機器。升級前，請審查傳入連接埠變更，因為封鎖的連接埠上的連線將停止運作。</block>
   <block id="8e17c7782364f702e18ff6a32ffe8f5d" category="section-title">使用主控台操作角色控制對系統設定的存取</block>
   <block id="08fd8f01ebc0717f1b528ccfa7f153fb" category="inline-link">了解 Console 操作角色</block>
   <block id="292c4f611d82559fecafe427e3cd49c4" category="paragraph">現在，您可以控制誰能在 NetApp Console 本機部署的「Console &gt; 系統組態」頁面上進行設定，以及誰只能檢視設定。Console 維運管理員設定這些設定，而 Console 維運檢視者審查這些設定而不進行變更<block ref="e87e37afcf08a6ca3f2709b9a607dabf" category="inline-link-rx"></block>。</block>
@@ -4366,9 +4365,7 @@
   <block id="991cfb073d9ea205a1f9c94047047b1b" category="paragraph">如需目前的目的地要求，請參閱<block ref="08e9f29bf9682c71ff66611b29a86eab" category="inline-link-rx"></block>。</block>
   <block id="808d5ee26b9d3946ab8d7070fd6f9645" category="inline-link-macro">將 Azure 憑證新增至 Console 本機部署</block>
   <block id="026ccbe184ead0f16196c0463ce39941" category="paragraph">設定權限後，<block ref="e64d8a3b8b9ee97fc003b6c67ffc7bb0" category="inline-link-macro-rx"></block>。</block>
-  <block id="eafee397d90f337a58fa73848b44c8b6" category="summary">NetApp Console 本機部署允許或封鎖的傳入連接埠，以及其用於 NTP、憑證和 AutoSupport 所需的傳出連接埠、網域和 URL。</block>
   <block id="b585ad9b1dacfa1e75df105fa5e980fe" category="doc">NetApp Console 本地部署的網路需求</block>
-  <block id="575d7b42bcbe14587eb889f31e509f6c" category="paragraph">檢閱 NetApp Console 本機部署允許或封鎖的傳入連接埠，以及其所需的傳出存取，以便您可以在安裝或升級之前設定網路存取。</block>
   <block id="fcd4d0228d3e2f045677071ba872df20" category="section-title">允許 NetApp Console 本機部署的傳入連接埠</block>
   <block id="2e7e218e1b07462df0a032e796801ee0" category="paragraph">從 5.1.0 版本開始，主控台本機部署在全新安裝或升級後，僅允許來自您網路的傳入 TCP 流量通過 22、443 和 6443 連接埠。主控台本機部署的虛擬機器防火牆會強制執行此原則，並阻止所有其他傳入流量。NetApp 不支援對此允許清單的任何例外情況。</block>
   <block id="96b761b2e693df0b22bc6d7e5c164e87" category="paragraph">在升級到 5.1.0 版本之前，請先識別使用被封鎖連接埠的整合或管理程序，並將它們移至允許的連接埠，例如連接埠 443 上的 HTTPS。使用被封鎖連接埠的整合在升級後將停止運作，且升級不會對此發出警告。例如，如果您在 TCP 連接埠 9083 上存取 Web 介面，請將 URL 變更為在 TCP 連接埠 443 上使用 HTTPS。</block>
@@ -4393,11 +4390,6 @@
   <block id="2f2ef870d901faf841569ba28f24dbd8" category="list-text">TCP 9083</block>
   <block id="d137173fa219d75d61a073b9a5c86326" category="inline-link-macro">Console 本機部署的已知限制</block>
   <block id="6b771a520377a5d36602ce46755c0b96" category="paragraph">在安裝或升級之前，請查看 <block ref="0c9fc8f2522e0a57b693a8f7af543981" category="inline-link-macro-rx"></block> 以了解相關限制。</block>
-  <block id="2d05e831817700e1f4867e4adc4269f9" category="section-title">NetApp Console 本機部署所需的傳出 NTP 連接埠</block>
-  <block id="748148aa8c1a98cd4956e8c48390ea3c" category="paragraph">允許 Console 本機部署虛擬機器透過 UDP 連接埠 123 連線至您的網路時間協定（NTP）伺服器，以進行時間同步。</block>
-  <block id="bb76789981db05d43871c9c3488578a3" category="section-title">NetApp Console 本機部署中 AWS 和 Azure 憑證所需的傳出網域</block>
-  <block id="6c3fdfc0d7147984b12d37d95afc47be" category="paragraph">允許從 Console 本機部署 VM 建立下列傳出連線，以便您可以新增 AWS 或 Azure 認證。如果您為 Console 本機部署設定 Proxy 伺服器，也請允許 Proxy 上的網域。這些傳出規則與 Console 本機部署允許的傳入連接埠是分隔的。</block>
-  <block id="eae639a70006feff484a39363c977e24" category="cell">網域</block>
   <block id="2fdd430d982b9371b3cfaa467f23f497" category="cell">需要</block>
   <block id="f5791a18ace280c34a57c2ee7a726d7b" category="cell">用於</block>
   <block id="8353d19175824a43cd92cc72cbc74db9" category="cell"><block ref="5ef887046be9c56adb9d5abd94ab64d2" prefix="" category="inline-code"></block></block>
@@ -4409,8 +4401,6 @@
   <block id="6af6d9c09c7c6d946cb4c6b0ec972596" category="cell">將服務主體登入 Microsoft Entra ID</block>
   <block id="45ebeb26ff1bddb939b67d98a689d482" category="cell"><block ref="91ff4b9f667fa25204de538ead3a0b93" prefix="" category="inline-code"></block></block>
   <block id="b76c94cadf0a7c3c466ca66690c63578" category="cell">列出服務主體可以存取的 Azure 訂閱</block>
-  <block id="f24a614e64550933e3083dec97e601f0" category="section-title">在 NetApp Console 本機部署中，AutoSupport 所需的傳出 URL</block>
-  <block id="e88229583d47b86c6d1aab1e533d6db6" category="paragraph">允許 Console 本機部署 VM 透過 HTTPS（TCP 443）連線至<block ref="12ee6802acdb4f5b1d8dfec3ab08405d" prefix=" " category="inline-code"></block>，以便 AutoSupport 訊息能夠送達 NetApp 支援。如果您為 Console 本機部署設定了 Proxy 伺服器，也請在 Proxy 上允許該 URL。</block>
   <block id="90594aad6e916cb6bbca1e6bd76a9029" category="paragraph">NetApp Console 本機部署包含所有四種原則類型的系統定義原則。在建立或自訂儲存設備類別時，請確定哪種原則最符合您的工作負載需求。</block>
   <block id="c7d29698e4449ed1df888c7e7fd134c9" category="list-text">適用於平台預設容量表現可接受的一般工作負載。</block>
   <block id="b32b22c0ce06bd239c0e80f65665d306" category="list-text">適用於包含敏感或業務關鍵資料且需要勒索軟體保護的工作負載。</block>
@@ -4892,14 +4882,11 @@
   <block id="ce640b936d206f0b0bb877663eea9d30" category="list-text"><block ref="ce640b936d206f0b0bb877663eea9d30" category="inline-link-macro-rx"></block></block>
   <block id="685eccee97a1e19a06dd99146a3283d4" category="inline-link-macro">從稽核日誌匯出中移除 Webhook 目的地</block>
   <block id="27150c8be1f4c32e37feae1ff3003f54" category="list-text"><block ref="27150c8be1f4c32e37feae1ff3003f54" category="inline-link-macro-rx"></block></block>
-  <block id="c67b6d322afa3b385d52b5083fad521c" category="summary">在 NetApp Console 本機部署中設定 AutoSupport，以將儲存系統日誌和警示傳送至 NetApp 支援，並變更訊息排程。</block>
   <block id="44ab8d5e0ce2a670c121bda2763e8fc5" category="doc">設定 AutoSupport</block>
   <block id="156ef2787c6b04c1926270a5cfd279ca" category="paragraph">在 NetApp Console 本地部署中設定 AutoSupport，以自動將儲存系統日誌和警示傳送至 NetApp 支援部門，以進行主動式監控和問題解決。</block>
   <block id="0ee43194a9fd0db0cd832caba2ccb8be" category="inline-link-macro">了解如何手動傳送日誌檔案以與 NetApp 支援共享</block>
   <block id="12f583767ed477531fadae4052fd6356" category="paragraph">您也可以根據需要手動傳送 AutoSupport 訊息。<block ref="16d9b6f5f536d173eab47f292623aa96" category="inline-link-macro-rx"></block>。</block>
   <block id="bc26d96eac07f25559a4b39fade9a9da" category="admonition">控制台本機部署會自動啟用 AutoSupport。使用此工作來審查組態或變更傳送訊息的時間。</block>
-  <block id="166cae04f99742834fd7515dbddb7779" category="inline-link-macro">了解 AutoSupport 所需的傳出 URL</block>
-  <block id="43299accc631c8cd276e109d63031771" category="list-text">允許 Console 本機部署虛擬機器透過 HTTPS（TCP 443）連線至<block ref="12ee6802acdb4f5b1d8dfec3ab08405d" prefix=" " category="inline-code"></block>。<block ref="bd8ef00c70c4d66d2493464d0d474bdf" category="inline-link-macro-rx"></block>。</block>
   <block id="820e2401cd628a6dc49063b80fcfc944" category="list-text">選擇 *管理 &gt; 控制台* 以檢視系統組態頁面。</block>
   <block id="ae710cf7d300d59bd5d3056f35631fd6" category="list-text">在 *AutoSupport 訊息* 圖塊上選取 *編輯*，開啟 AutoSupport 組態頁面。</block>
   <block id="bb6270ca8f40cd04fa4cabae76a7185b" category="list-text">審查 AutoSupport 設定。</block>
@@ -5483,7 +5470,6 @@
   <block id="aba90f7865c37461ac8bd690f20ebfd2" category="list-text">*建立新的啟動器群組*：輸入新啟動器群組的名稱，然後從已發現的清單中選擇啟動器，或手動輸入。</block>
   <block id="3c9c2e4e9257c980b773ee10be238d9f" category="list-text">（選用）將一個或多個標籤套用至 LUN，以記錄業務背景，例如應用程式或環境。套用至 LUN 的標籤僅保留在該 LUN 上；如果此工作流程也建立 LUN 的父 Volume，則新 Volume 不會接收 LUN 的標籤。若要為該 Volume 加上標籤，請選取 *新增*，然後選取 *Volume*，或從 *清單* 新增標籤。如需詳細資訊，請參閱 <block ref="12b764f0e936387ccbc0a697be21b223" category="inline-link-macro-rx"></block>。</block>
   <block id="9e5aec8f7ce0f6a5b5a5a5da28d51bef" category="paragraph">LUN 建立會以背景工作執行。工作啟動時會發出通知確認，LUN 建立完成後 LUN 表格會自動重新整理。如果建立失敗或逾時，也會發出通知告知您。</block>
-  <block id="f93128e6738c719ab534d3e4940f7833" category="summary">為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器，以透過 Proxy 路由傳出網際網路流量。</block>
   <block id="e6b578708b3e8bc008490f1351b582f8" category="doc">設定 NetApp Console 本機部署以使用 Proxy 伺服器</block>
   <block id="f357bd0af336d9b4bf2412854b66e272" category="paragraph">當網路原則要求傳出網際網路流量通過 Proxy 時，為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器。</block>
   <block id="a61760780b3fc9ea0ef68e506eef86c3" category="section-title">支援的 Proxy 組態</block>
@@ -5492,7 +5478,6 @@
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">顯式 Proxy 伺服器</block>
   <block id="8eb81fefb79eb5ed1b35cb0907801664" category="list-text">HTTP 和 HTTPS。</block>
   <block id="38ee58883a35578ed7234236199aa3f9" category="list-text">Proxy 伺服器可以位於雲端，也可以位於您的網路中。</block>
-  <block id="7545918ba591a3b11f895f87087e1da2" category="section-title">為 NetApp Console 本機部署啟用明確 Proxy</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">透過您組織的 Proxy 路由 Console 本機部署的傳出網際網路流量，以符合需要 Proxy 存取的網路原則。</block>
   <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">在 *系統組態* 頁面上，從 *Proxy* 圖塊中選取 *編輯*。</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">選擇 Proxy 類型。您可以選擇顯式或透明的。您選擇的類型將決定後續的組態步驟。</block>
@@ -5714,7 +5699,6 @@
   <block id="ef4afb9fbd9622825684307da6dfbba5" category="paragraph">現在您可以為 NetApp Console 本機部署安裝由 CA 簽署的憑證，以符合您組織的安全性原則。<block ref="d4d217f447e015f6195866ff1ff1d5d9" category="inline-link-rx"></block>。</block>
   <block id="4158afd9f5288175c767479bf9e1ebf4" category="section-title">啟用 AutoSupport 並將日誌傳送至 NetApp 支援部門</block>
   <block id="5de3ad470dc41ab5e9b1710f25016cb1" category="paragraph">AutoSupport 現已可用，並預設為啟用。您可以將其開啟或關閉，並選擇將日誌傳送給 NetApp 支援團隊的星期和時間。您也可以隨需傳送 AutoSupport 訊息<block ref="7f45c31d350d3b84482ef5012f585df8" category="inline-link-rx"></block>。</block>
-  <block id="bb9f5114df569c66d5678781a29f9c65" category="paragraph">5.1.0 版本會封鎖所有傳入 NetApp Console 本機部署的流量，但 TCP 連接埠 22、443 和 6443 除外。使用其他連接埠的整合（例如 Web 介面使用的 TCP 連接埠 9083）在您安裝或升級後將停止運作，因此請在升級前將其移至允許的連接埠，例如連接埠 443 上的 HTTPS。僅保持開啟最低限度的必要連接埠，可顯著提升您的安全性狀態。<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block></block>
   <block id="5864a64e79490ca23067e45a1c9f4ddc" category="section-title">根據您的 NetApp 資產規模選擇部署</block>
   <block id="b5ae8c52170607368232c31be5358a47" category="paragraph">現在，當您安裝 NetApp Console 本機部署時，您可以根據計畫管理的儲存設備系統數量，選擇小型、中型或大型（預覽版）部署規模。您可以隨著環境的成長增加規模，但無法回復到較小的規模。<block ref="b1192597e3d07b7db5017eaca09b92a8" category="inline-link-rx"></block> 和<block ref="dff33b25d0f55b9cb4bf16cacb5ce39c" category="inline-link-rx"></block>。</block>
   <block id="332c5ee23c62d09df03f0747c1bb5968" category="inline-link-macro">了解部署規模</block>
@@ -5750,4 +5734,31 @@
   <block id="7c65263c8c9d9d8b3008a370b9de90c6" category="admonition">升級過程中，同名的現有映像將會被覆蓋。如果您要升級多個系統，且映像來源需要不同的憑證，請將這些系統包含在分隔的升級中。</block>
   <block id="42bfcf85094a94c9a1f4c81d54e1dffa" category="list-text">選擇 *下一步* 進入 *審查* 步驟。</block>
   <block id="ce443b229646ee34f5684a766364c679" category="list-text">從<block ref="507683dced259d5417b8876aa25c58a0" category="inline-link-rx"></block>下載 Console 本機部署 ISO。</block>
+  <block id="59bdfdf7c5aa6dadf6be8814c525fe4d" category="paragraph">管理功能可協助您設定、安全的與維護 NetApp Console 本機部署，包括存取、網路連線、稽核、支援資料、移轉和虛擬機器。</block>
+  <block id="04342ad0ca00ed8ff26a725284ae9420" category="paragraph">5.1.0 版本會封鎖所有傳入 NetApp Console 本機部署的流量，但 TCP 連接埠 22、443 和 6443 除外。使用其他連接埠的整合與管理程序（例如在 TCP 連接埠 9083 上存取 Web 介面），在您安裝或升級後將停止運作，且升級不會發出警告。請在升級前將它們移至允許的連接埠，例如連接埠 443 上的 HTTPS。僅開啟最低限度所需的連接埠可顯著提升您的安全性狀態<block ref="29b122acceece5f0b7a5e7161d2dbafd" category="inline-link-rx"></block>。</block>
+  <block id="b4d58818d0bd764acbb12f5731831065" category="summary">NetApp Console 本機部署允許或封鎖的傳入連接埠，以及其用於 NTP、憑證和 AutoSupport 所需的傳出連接埠與端點。</block>
+  <block id="0c37bee72afbd7ab4550e5ccfea731fa" category="paragraph">檢閱 NetApp Console 本機部署允許或封鎖的傳入連接埠，以及其所需的傳出連接埠與端點，以便您在安裝或升級之前設定網路存取。</block>
+  <block id="148cac92b18f5ffcc8f17ded28272007" category="section-title">NetApp Console 本機部署所需的傳出存取</block>
+  <block id="f4a3374d0f5c2b36547dd813cf283227" category="paragraph">在這些表中開啟傳出連接埠，並確保 Console 本機部署 VM 可以連線至其中列出的端點。如果您為 Console 本機部署設定了 Proxy 伺服器，也請在 Proxy 上允許這些端點。</block>
+  <block id="be8226fe0c6443f6cad5815ef0b97b33" category="section-title">時間同步</block>
+  <block id="12007e1d59f4d09c87dbe2c438256244" category="cell">目的地</block>
+  <block id="fe6ab194ac71912e1f212ded9b8d8f1b" category="cell">您的 NTP 伺服器</block>
+  <block id="202cb962ac59075b964b07152d234b70" category="cell">123</block>
+  <block id="f5ef036b4d8b630721e51fe23489fbc9" category="cell">UDP</block>
+  <block id="f1f6cc43eca5d2c9fb43d6a8920a22b5" category="cell">同步時間</block>
+  <block id="664aa2213aaa670e7335fa46336c19d7" category="section-title">AWS 和 Azure 憑證</block>
+  <block id="79a938b456863cc991f93415339a6837" category="paragraph">允許 Console 本機部署虛擬機器存取這些端點，以便您可以新增 AWS 或 Azure 憑證。</block>
+  <block id="2a6ba72e93aa7fa676d07973ed2716bb" category="cell">端點</block>
+  <block id="3894fdb679122557ce416c0e2f6be6dc" category="section-title">AutoSupport 端點</block>
+  <block id="9f11b9480e4f6284ce68f88a5223d80c" category="paragraph">[[required-outbound-url-for-autosupport]]允許 Console 本地部署虛擬機器存取這些端點，以便 AutoSupport 訊息能夠到達 NetApp 支援。</block>
+  <block id="b1eaa9f9f70fc56dc3a261f68a657abd" category="cell"><block ref="77f4cfb5ba8d095881ac19e534f696db" prefix="" category="inline-code"></block></block>
+  <block id="ecf43afcb32673816173d0ddacd44357" category="cell">發送 AutoSupport 訊息</block>
+  <block id="e6e046e8a67c6e382c3d55955f986dca" category="cell"><block ref="f0102735f7980e36c06db3319701ce90" prefix="" category="inline-code"></block></block>
+  <block id="5b1d972bc07048496d51f5e5335763e8" category="summary">在 NetApp Console 本機部署中設定 AutoSupport，以將儲存系統日誌和警示傳送給 NetApp 支援、變更訊息排程，並允許 AutoSupport 所需的端點（包括在 Proxy 伺服器上）。</block>
+  <block id="43f335e334f4065da56d63cde4673534" category="inline-link-macro">了解 AutoSupport 所需的傳出端點</block>
+  <block id="38627c2cd9b353324c14186136fcc4d3" category="list-text">允許 Console 本機部署虛擬機器透過 HTTPS（TCP 443）存取<block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block> 和<block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block>。<block ref="b3251d35fe66460859db90be094f8f95" category="inline-link-macro-rx"></block>。</block>
+  <block id="3f31b121080dcc47e02b284e1fea77ab" category="summary">為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器，以透過 Proxy 路由傳出網際網路流量（包括 AutoSupport）。</block>
+  <block id="1563111564ba1636d03aefbf14407fd3" category="inline-link-macro">了解所需的傳出存取</block>
+  <block id="ea19dd56bce9eb6b9f22b42797d75a7a" category="list-text">設定 Proxy 以允許來自 Console 本地部署的流量傳輸至其所需的端點，例如<block ref="77f4cfb5ba8d095881ac19e534f696db" prefix=" " category="inline-code"></block>和<block ref="f0102735f7980e36c06db3319701ce90" prefix=" " category="inline-code"></block>以用於 AutoSupport。<block ref="40e01cbed8b13f0b9884bbcf51496373" category="inline-link-macro-rx"></block>。</block>
+  <block id="7e8b6ee4bd8699f069faa593068c87a8" category="section-title">為 NetApp Console 本機部署設定明確或透明的 Proxy</block>
 </blocks>

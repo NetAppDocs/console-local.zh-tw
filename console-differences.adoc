@@ -16,8 +16,8 @@ summary: 將 NetApp Console （SaaS）與 NetApp Console 本地部署進行比�
 [role="lead"]
 比較 NetApp Console 和 NetApp Console 本機部署，以決定哪一個適合您的環境、儲存設備系統和資料服務。NetApp Console 使用您部署在環境中的 Console 代理程式。Console 本機部署是一個無代理程式的虛擬機器（VM），可透過原則驅動型儲存管理來管理內部部署的 ONTAP 、 StorageGRID 和 E 系列系統。
 
-
-NOTE: 如果您管理雲端與內部部署環境，並希望由 NetApp 處理平台基礎架構，請選擇 NetApp Console。如果您管理大型內部部署儲存環境，且需要原則驅動型的儲存管理，以及保留在您專屬基礎架構中的管理流量，請選擇 NetApp Console 本機部署。
+[role="lead"]
+如果您管理雲端與內部部署環境，並希望由 NetApp 處理平台基礎架構，請選擇 NetApp Console。如果您管理大型內部部署儲存環境，且需要原則驅動型的儲存管理，以及保留在您專屬基礎架構中的管理流量，請選擇 NetApp Console 本機部署。
 
 
 

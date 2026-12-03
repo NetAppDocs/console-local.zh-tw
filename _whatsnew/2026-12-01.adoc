@@ -7,7 +7,13 @@
 [[administration-features]]
 === 管理功能
 
-管理功能可協助您設定、安全的與維護 NetApp Console 本機部署，包括存取、網路連線、稽核、支援資料、移轉和虛擬機器。升級前，請審查傳入連接埠變更，因為封鎖的連接埠上的連線將停止運作。
+管理功能可協助您設定、安全的與維護 NetApp Console 本機部署，包括存取、網路連線、稽核、支援資料、移轉和虛擬機器。
+
+
+
+==== 升級前，請將連線從封鎖的傳入連接埠移開
+
+5.1.0 版本會封鎖所有傳入 NetApp Console 本機部署的流量，但 TCP 連接埠 22、443 和 6443 除外。使用其他連接埠的整合與管理程序（例如在 TCP 連接埠 9083 上存取 Web 介面），在您安裝或升級後將停止運作，且升級不會發出警告。請在升級前將它們移至允許的連接埠，例如連接埠 443 上的 HTTPS。僅開啟最低限度所需的連接埠可顯著提升您的安全性狀態 https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["了解 NetApp Console 本機部署的網路連接埠"^]。
 
 
 
@@ -74,12 +80,6 @@
 ==== 啟用 AutoSupport 並將日誌傳送至 NetApp 支援部門
 
 AutoSupport 現已可用，並預設為啟用。您可以將其開啟或關閉，並選擇將日誌傳送給 NetApp 支援團隊的星期和時間。您也可以隨需傳送 AutoSupport 訊息 https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["了解 AutoSupport 組態"^]。
-
-
-
-==== 升級前，請將連線從封鎖的傳入連接埠移開
-
-5.1.0 版本會封鎖所有傳入 NetApp Console 本機部署的流量，但 TCP 連接埠 22、443 和 6443 除外。使用其他連接埠的整合（例如 Web 介面使用的 TCP 連接埠 9083）在您安裝或升級後將停止運作，因此請在升級前將其移至允許的連接埠，例如連接埠 443 上的 HTTPS。僅保持開啟最低限度的必要連接埠，可顯著提升您的安全性狀態。 https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["了解 NetApp Console 本機部署的網路連接埠"^]
 
 
 

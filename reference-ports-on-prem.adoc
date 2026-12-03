@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: reference-ports-on-prem.html 
-keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
-summary: NetApp Console 本機部署允許或封鎖的傳入連接埠，以及其用於 NTP、憑證和 AutoSupport 所需的傳出連接埠、網域和 URL。 
+keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, endpoints, outbound domains, allow domains, mysupport.netapp.com, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
+summary: NetApp Console 本機部署允許或封鎖的傳入連接埠，以及其用於 NTP、憑證和 AutoSupport 所需的傳出連接埠與端點。 
 ---
 = NetApp Console 本地部署的網路需求
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: NetApp Console 本機部署允許或封鎖的傳入連接埠，以及�
 
 
 [role="lead"]
-檢閱 NetApp Console 本機部署允許或封鎖的傳入連接埠，以及其所需的傳出存取，以便您可以在安裝或升級之前設定網路存取。
+檢閱 NetApp Console 本機部署允許或封鎖的傳入連接埠，以及其所需的傳出連接埠與端點，以便您在安裝或升級之前設定網路存取。
 
 
 
@@ -66,23 +66,36 @@ summary: NetApp Console 本機部署允許或封鎖的傳入連接埠，以及�
 
 
 
-[[required-outbound-ntp-port-for-netapp-console-local-deployment]]
+[[required-outbound-access-for-netapp-console-local-deployment]]
+[[required-outbound-access]]
+== NetApp Console 本機部署所需的傳出存取
+
+在這些表中開啟傳出連接埠，並確保 Console 本機部署 VM 可以連線至其中列出的端點。如果您為 Console 本機部署設定了 Proxy 伺服器，也請在 Proxy 上允許這些端點。
+
+
+
+[[time-synchronization]]
 [[required-outbound-ntp-port]]
-== NetApp Console 本機部署所需的傳出 NTP 連接埠
+=== 時間同步
 
-允許 Console 本機部署虛擬機器透過 UDP 連接埠 123 連線至您的網路時間協定（NTP）伺服器，以進行時間同步。
+[cols="30,10,15,45"]
+|===
+| 目的地 | 連接埠 | 傳輸協定 | 需要 
 
 
+| 您的 NTP 伺服器 | 123 | UDP | 同步時間 
+|===
 
-[[required-outbound-domains-for-aws-and-azure-credentials-in-netapp-console-local-deployment]]
+
+[[aws-and-azure-credentials]]
 [[required-outbound-domains-for-cloud-credentials]]
-== NetApp Console 本機部署中 AWS 和 Azure 憑證所需的傳出網域
+=== AWS 和 Azure 憑證
 
-允許從 Console 本機部署 VM 建立下列傳出連線，以便您可以新增 AWS 或 Azure 認證。如果您為 Console 本機部署設定 Proxy 伺服器，也請允許 Proxy 上的網域。這些傳出規則與 Console 本機部署允許的傳入連接埠是分隔的。
+允許 Console 本機部署虛擬機器存取這些端點，以便您可以新增 AWS 或 Azure 憑證。
 
 [cols="30,8,12,20,30"]
 |===
-| 網域 | 連接埠 | 傳輸協定 | 需要 | 用於 
+| 端點 | 連接埠 | 傳輸協定 | 需要 | 用於 
 
 
 | `sts.us-east-1.amazonaws.com` | 443 | TCP（HTTPS） | 新增 AWS 憑證 | 檢查存取金鑰並讀取其 AWS 帳戶 ID 
@@ -95,8 +108,19 @@ summary: NetApp Console 本機部署允許或封鎖的傳入連接埠，以及�
 |===
 
 
-[[required-outbound-url-for-autosupport-in-netapp-console-local-deployment]]
-[[required-outbound-url-for-autosupport]]
-== 在 NetApp Console 本機部署中，AutoSupport 所需的傳出 URL
+[[autosupport-endpoints]]
+[[required-outbound-endpoints-for-autosupport]]
+=== AutoSupport 端點
 
-允許 Console 本機部署 VM 透過 HTTPS（TCP 443）連線至 `https://support.netapp.com/put/AsupPut`，以便 AutoSupport 訊息能夠送達 NetApp 支援。如果您為 Console 本機部署設定了 Proxy 伺服器，也請在 Proxy 上允許該 URL。
+[[required-outbound-url-for-autosupport]]允許 Console 本地部署虛擬機器存取這些端點，以便 AutoSupport 訊息能夠到達 NetApp 支援。
+
+[cols="45,10,15,30"]
+|===
+| 端點 | 連接埠 | 傳輸協定 | 需要 
+
+
+| `https://support.netapp.com` | 443 | TCP（HTTPS） | 發送 AutoSupport 訊息 
+
+
+| `https://mysupport.netapp.com` | 443 | TCP（HTTPS） | 發送 AutoSupport 訊息 
+|===
