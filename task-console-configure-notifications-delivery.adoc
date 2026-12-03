@@ -81,7 +81,7 @@ SMTPS（連接埠 465）可立即建立加密連線，建議在安全性要求�
 [[configure-a-webhook]]
 == 設定 Webhook
 
-設定 Webhook，以便將來自 Console 本地部署的通知傳送到其他工具或服務。您可以設定多個 Webhook，每個 Webhook 指向不同的端點。例如，一個指向 SIEM，另一個指向值班尋呼服務。
+設定 Webhook，以便將來自 Console 本機部署的通知傳送到其他工具或服務。您可以設定多個 Webhook，每個 Webhook 指向不同的端點。例如，您可以設定一個 Webhook 用於 SIEM，另一個用於待命呼叫服務。
 
 Webhook 也可以接收稽核日誌。link:task-audit-console-activity.html#export-audit-logs-to-external-applications["了解如何將稽核記錄匯出至 Webhook"]。
 
@@ -104,7 +104,7 @@ Webhook 認證資料（例如驗證標頭和權杖）會儲存在 Console 本機
 ** webhook 的描述性名稱。
 ** *描述*：webhook 的用途，例如通知路由或稽核日誌路由。
 ** 接收應用程式提供的端點 URL。
-** HTTP 方法
+** 要使用的 HTTP 方法。
 ** 可選：PEM 格式的自簽名憑證。
 ** 任何必需的標頭或金鑰（身分驗證認證資料）。
 ** 發送 webhook 時使用的格式。支援 JSON 和 OTEL （OpenTelemetry）格式。

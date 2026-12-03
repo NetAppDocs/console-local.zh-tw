@@ -718,7 +718,6 @@
   <block id="4f9d5100edf765a8f2ae1c53a1a257cc" category="paragraph">AI 輔助管理讓使用者能以簡單的語言描述請求，而 Console 本機部署則套用您的儲存設備原則。</block>
   <block id="60fbe3f23efb906d26a4c4bbd9ca4833" category="paragraph">Console 本機部署僅向您設定的端點傳送 LLM 請求。</block>
   <block id="cab4ccf93d529848163ed08f0ada7f06" category="section-title">您可以利用 AI 輔助儲存管理執行哪些作業</block>
-  <block id="39602a23041c5f7b663f3da5d0e00558" category="list-text">*搜尋與指導* 詢問有關儲存環境或 ONTAP 管理的問題。NetApp Console 本機部署會根據文件和目前機組狀態傳回內容相關的答案。</block>
   <block id="5f7253fc639860a02e10fa7f2828ed5c" category="section-title">選擇 Console 助手的唯讀或讀寫存取</block>
   <block id="bbe76109c7fbe5aecb4f4a81f82d5417" category="paragraph">使用者根據自身需求選擇助手存取模式：</block>
   <block id="16b0540580ea8308b554fe60b549af3f" category="section-title">了解控制 Console 助理行動的項目</block>
@@ -2018,14 +2017,12 @@
   <block id="a3013708d2cf8c341a84dca962344504" category="list-text">請輸入您的電子郵件伺服器的新連線詳細資訊。</block>
   <block id="21023e438743ec26a85fc29888772fe0" category="list-text">測試成功後，選擇「儲存」以儲存新組態。</block>
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">設定 Webhook</block>
-  <block id="f19efafccb40e70e49d027a90324485e" category="paragraph">設定 Webhook，以便將來自 Console 本地部署的通知傳送到其他工具或服務。您可以設定多個 Webhook，每個 Webhook 指向不同的端點。例如，一個指向 SIEM，另一個指向值班尋呼服務。</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">建立 Webhook 後，具有儲存管理員角色的使用者可以將其指派給特定的警告規則。例如，他們可以將關鍵警告傳送至電子郵件，同時透過 Webhook 將所有警告傳送至第三方監控工具。</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">確認 Console 本機部署可以透過網路存取接收應用程式，並收集該應用程式所需的端點 URL、HTTP 方法以及任何驗證或憑證詳細資訊。</block>
   <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">在「Webhook 整合」部分，選擇「設定」。</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">請輸入 webhook 所需的詳細資訊：</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">webhook 的描述性名稱。</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">接收應用程式提供的端點 URL。</block>
-  <block id="3ded167f4ad4afb85c6ace5862e27ba0" category="list-text">HTTP 方法</block>
   <block id="7334ecec9262f1c23cd2e7579113f118" category="list-text">可選：PEM 格式的自簽名憑證。</block>
   <block id="a01e9c972911d8de846a4bd2d462a4cd" category="list-text">任何必需的標頭或金鑰（身分驗證認證資料）。</block>
   <block id="5897fc546789fbb4cfe11b945ac46027" category="list-text">發送 webhook 時使用的格式。支援 JSON 和 OTEL （OpenTelemetry）格式。</block>
@@ -2160,9 +2157,7 @@
   <block id="f2b5e92952531dba522ce88cb4c16dae" category="inline-link-macro">了解 NetApp Console 中的資源層級結構</block>
   <block id="72551437f64d2aa4e99e202dbc428cc4" category="paragraph">NetApp Console 本機部署會在建立組織時建立一個預設機組。您可以新增更多機組並使用資料夾對其進行分組。<block ref="3ff8a71797cdccee53e5a806a28529f8" category="inline-link-macro-rx"></block>。</block>
   <block id="5a439f074f070478120794cc08a51e55" category="section-title">使用資料夾和機組來組織資源</block>
-  <block id="a3f16600f154c19d4296cbdd7587b7c9" category="paragraph">資料夾和機組是建立組織架構的兩個基本要素，您可以根據團隊的實際工作方式來調整組織。例如，每個區域建立一個資料夾，每個資料夾內包含一個生產機組和一個開發機組。</block>
   <block id="efad463356d7f14d553d60fd708a8349" category="list-text">資料夾將相關機組分組，並支援委派管理和角色繼承。</block>
-  <block id="6eb888aa40831b7f3eba2e94053e986b" category="list-text">機組是您關聯管理資源以及授予使用者操作存取的地方。</block>
   <block id="04a7fb9ca5964ac56041f7a8bd9dca8a" category="paragraph">您可以先建立資料夾和機組，然後再新增資源和成員存取。這樣，您就可以在 Console 本機部署中新增使用者和資源之前規劃資源層級結構。如果您的結構已定義完成，則可以在建立機組時新增資源並指派存取。您可以隨時更新機組。</block>
   <block id="4764a4374085287149fa09996d3405ef" category="paragraph">例如，將生產叢集放在生產機組中，將測試叢集放在測試機組中，並僅授予每個團隊對其所擁有機組的存取權限。</block>
   <block id="0967fd6f556c050ca5171b737952fec6" category="paragraph">資料夾按業務結構（例如業務單位、區域或團隊）組織機組。您可以嵌套資料夾以鏡射您的組織。</block>
@@ -2741,7 +2736,6 @@
   <block id="a0f815fa331e417e035c94057c02da63" category="paragraph"><block ref="9cb01a50e3be9e51b4836d3b61b3a330" category="inline-link-macro-rx"></block>。</block>
   <block id="12818197bdccc6b71577f79083f87ab9" category="summary">了解 NetApp Console 本地部署如何與 LLM 供應商整合，以支援 AI 輔助的儲存管理、分析和作業。</block>
   <block id="86bd9186f70e386755999e81499ded00" category="paragraph">啟用 LLM 整合後，Console 本機部署可透過 Console 助手提供下列功能：</block>
-  <block id="3bbe97361de9c8c53c88bf2d9e8c64a0" category="list-text">*Metrics and analytics* 查詢目前機組狀態的儲存容量、效能和其他支援的計量。此功能為唯讀。</block>
   <block id="59772d058082216c0ad36e64556c225e" category="list-text">助手在存取機組、系統和儲存資源時，會使用已登入使用者的範圍。</block>
   <block id="70215a79da775b85263f210fed046e9d" category="paragraph"><block ref="1a3a7e8df14b08dab1953f3a058a454f" category="inline-link-macro-rx"></block>。</block>
   <block id="d49c8ce9358d0437778308c33e11e8d7" category="inline-link-macro">連接您的 LLM 以啟用 NetApp Console 助手</block>
@@ -3406,8 +3400,6 @@
   <block id="909d356557908e2c8f708bb76de96e41" category="list-text">*系統探索與資源配置*：為新探索的系統或新建立的 Volume 或 LUN 套用標籤，作為選用步驟。</block>
   <block id="e38454bfda63b6f7b05e53bcce665f36" category="paragraph">您可以透過 UI 或 Labels API 將標籤套用至 Console 本機部署。Console 本機部署不會將標籤寫入回 ONTAP 、 Unified Manager 或其他來源系統。</block>
   <block id="81120de5e40ba65f49e35331b6d424f4" category="paragraph">決定是否將大型語言模型 (LLM) 連接到 NetApp Console 本地部署，以便使用者可以使用簡單的語言請求儲存設備指導、分析、配置和支援的操作。</block>
-  <block id="9372627ad8fe06b1916eed4ddbafae8d" category="list-text">*儲存配置* 請用簡單易懂的語言描述工作負載需求。主控台本機部署會根據您的儲存設備類別推薦一個方案。您可以選擇在建立 Volume 之前審查，或讓變更自動執行。</block>
-  <block id="f1410d5be155487928ee6c53e16ac962" category="list-text">*ONTAP 管理* 請助手檢視或執行已註冊 ONTAP 系統上支援的管理作業。</block>
   <block id="5c2e7ec1ecbc4f206cf0336a4e130d84" category="list-text">*唯讀*模式，用於指導和調查，無需進行基礎架構變更。</block>
   <block id="454a8a92e450222f2f3364a26713ea31" category="list-text">*讀寫*模式，表示助手需要能夠變更儲存設備。核准取決於每項功能的自主層級。</block>
   <block id="a72896bdfe6f7f96d7f9e592e7bf3711" category="list-text">每項功能的自主層級控制著助手在進行儲存設備變更前是否需要請求批准。當 *管理儲存設備* 設定為 *允許* 時，寫入作業無需批准即可進行。<block ref="d321112095cc37984a9997960fd99653" category="inline-link-macro-rx"></block>。</block>
@@ -3949,7 +3941,6 @@
   <block id="f35421bce8bee080cb9c57ed22aee736" category="cell">磁碟機韌體未經驗證</block>
   <block id="0a84ce5d9606239c1aacc9202a48afa2" category="cell">偵測到降級版磁碟機韌體</block>
   <block id="893ed59e5d8956c3ec0459685bd6cacc" category="cell">不支援磁碟機 Flash 技術</block>
-  <block id="35a0674b82c72d6756fb4d2b1a588012" category="cell">此系統不支援該磁碟機的 Flash 技術。例如，在不支援 QLC 磁碟機的系統中的 NVMe QLC 磁碟機，或在需要 QLC 磁碟機的系統中的非 QLC 磁碟機。</block>
   <block id="cbebf3c6a2766c5866dc94a35be0215f" category="cell">仿真磁碟機的不相容對齊</block>
   <block id="b6dacb46c025b4bbeb800c434af4eb32" category="cell">模擬磁碟機的對齊不相容</block>
   <block id="b0b4eb82c15deb0f80dc334ed20e5e01" category="cell">由於組態無效導致磁碟機不相容</block>
@@ -5525,7 +5516,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">上傳透明的 Proxy 伺服器的 PEM 格式憑證檔案。</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">更新用於 Console 本地部署的 Proxy 伺服器</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">當 Proxy 設定變更時，藉由更新組態以符合您的網路，來維持 Console 本機部署的網際網路存取與 AutoSupport 交付。</block>
-  <block id="39600ee3e8771cf6e9261a687fc21875" category="paragraph">如果您的網路 Proxy 組態發生變更，您的 Console 本機部署可能會失去網際網路存取，而無法傳送 AutoSupport 訊息。例如，如果有人變更了 Proxy 伺服器的密碼或更新了憑證。</block>
   <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">根據需要更新 Proxy 類型、伺服器位址、連接埠或驗證詳細資訊。</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">選擇 *Save* 以套用變更。</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">透過安裝軟體、建立組織、設定整合以及設定資料服務，來設定 NetApp Console 本機部署。</block>
@@ -5746,4 +5736,14 @@
   <block id="d25e6dc50b048f62be088974e11243f9" category="paragraph">選取 *組態*，然後選取 *憑證*。</block>
   <block id="e4326c3e64913f4f36fe0d1538b16ba8" category="list-text">選擇 *返回* 以返回 Console 本機部署。</block>
   <block id="7175d90d7985689e77d4f73a280995fc" category="list-text">在右側面板中，選擇警告中的 *更新憑證* 連結，或開啟選單（⋮）並選擇 *更新憑證*。然後選擇 *更新*。</block>
+  <block id="ac70a9f59d1a8b838806087d4e8d6482" category="list-text">*儲存配置*：請用簡單易懂的語言描述工作負載需求。主控台本機部署會根據您的儲存設備類別推薦一個方案。您可以選擇在建立 Volume 之前進行審查，或讓變更自動執行。</block>
+  <block id="4430d4354233b6a0034044169614a703" category="list-text">*指標與分析*：查詢目前機組的儲存容量、效能和其他支援的計量。此功能為唯讀。</block>
+  <block id="80906c93581d0363088c3b042a12752c" category="list-text">*ONTAP 管理*：請助理檢視或執行已註冊 ONTAP 系統上支援的管理作業。</block>
+  <block id="c718aaf4c1f079efa16b2fbfc7777649" category="list-text">*搜尋與指導*：詢問有關儲存環境或 ONTAP 管理的問題。主控台本機部署會根據文件和目前機組狀態傳回上下文相關的答案。</block>
+  <block id="056612d0b462e450540d0123497fc361" category="cell">此系統不支援該磁碟機的 Flash 技術。例如，在不支援 QLC 磁碟機的系統中出現 NVMe QLC 磁碟機時，或是在需要 QLC 磁碟機的系統中出現非 QLC 磁碟機時，會出現此警示。</block>
+  <block id="7d2048ffdcc084cead185a017c7179cb" category="paragraph">設定 Webhook，以便將來自 Console 本機部署的通知傳送到其他工具或服務。您可以設定多個 Webhook，每個 Webhook 指向不同的端點。例如，您可以設定一個 Webhook 用於 SIEM，另一個用於待命呼叫服務。</block>
+  <block id="3433dba6c9bf90e2dbe99f5e93b297ca" category="list-text">要使用的 HTTP 方法。</block>
+  <block id="a67c625a6ba36da509abece1a3601fdf" category="paragraph">資料夾和機組是兩個建構區塊，您可用來將組織塑造成符合團隊實際運作方式的架構。例如，您可以為每個區域建立一個資料夾，並在其中各包含一個生產機組和一個開發機組。</block>
+  <block id="60d43aa158bff85c7f4217d4fe3dc180" category="list-text">機組是您關聯資源以進行管理，並授予使用者操作存取的地方。</block>
+  <block id="5682789bb8b99646ba9acb22bdc72370" category="paragraph">如果您的網路 Proxy 組態發生變更，您的 Console 本機部署可能會失去對網際網路的存取，並無法傳送 AutoSupport 訊息。例如，有人可能變更了 Proxy 伺服器的密碼或更新了憑證。</block>
 </blocks>

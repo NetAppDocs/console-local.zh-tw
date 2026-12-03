@@ -81,7 +81,7 @@ summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器
 
 當 Proxy 設定變更時，藉由更新組態以符合您的網路，來維持 Console 本機部署的網際網路存取與 AutoSupport 交付。
 
-如果您的網路 Proxy 組態發生變更，您的 Console 本機部署可能會失去網際網路存取，而無法傳送 AutoSupport 訊息。例如，如果有人變更了 Proxy 伺服器的密碼或更新了憑證。
+如果您的網路 Proxy 組態發生變更，您的 Console 本機部署可能會失去對網際網路的存取，並無法傳送 AutoSupport 訊息。例如，有人可能變更了 Proxy 伺服器的密碼或更新了憑證。
 
 .步驟
 . 選擇「Administration > Console」。
