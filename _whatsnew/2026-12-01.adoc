@@ -188,7 +188,7 @@ AutoSupport 現已可用，並預設為啟用。您可以將其開啟或關閉�
 
 ==== 規劃和監控 ONTAP 升級
 
-現在您可以從「升級」儀表板檢視整個機組的升級準備情況、CVE 暴露情況和 ONTAP 版本經銷，並使用自動預先檢查和事後檢查來規劃單一系統升級。追蹤正在進行的升級並審查整個機組的升級記錄。ONTAP 升級是 NetApp Console 本機部署中的技術預覽。 https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["了解 ONTAP 升級"^] 和 https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["了解如何監控升級"^]。
+現在，您可以從「升級」儀表板檢視整個機組的升級準備情況、CVE 暴露情況和 ONTAP 版本經銷，並可並行規劃最多 10 個系統的升級，同時自動執行預先檢查和事後檢查。追蹤正在進行的升級並審查整個機組的升級記錄。ONTAP 升級是 NetApp Console 本地部署中的技術預覽。 https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["了解 ONTAP 升級"^] 和 https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["了解如何監控升級"^]。
 
 
 

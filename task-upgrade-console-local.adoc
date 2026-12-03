@@ -54,7 +54,7 @@ NOTE: 您在部署 OVA 時設定了維護密碼。link:task-install-console-loca
 下載升級 ISO 檔案，以便維護主控台可以驗證並套用新版本。
 
 .步驟
-. 從 https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["NetApp 支援網站"^]下載 Console 本機部署 ISO。
+. 從 https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["NetApp 支援網站"^]下載 Console 本機部署 ISO。
 
 
 

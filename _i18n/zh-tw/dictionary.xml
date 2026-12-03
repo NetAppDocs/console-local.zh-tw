@@ -2992,7 +2992,6 @@
   <block id="d0fdead67c69c49018071a1c7b045824" category="section-title">規劃和監控 ONTAP 升級</block>
   <block id="d5e67ad9e9a84a282caee216233369b4" category="inline-link">了解 ONTAP 升級</block>
   <block id="d80a9faa1edf559bb1b35fe4ab380f45" category="inline-link">了解如何監控升級</block>
-  <block id="8cf17fdbe26306c194bceceec3b4c792" category="paragraph">現在您可以從「升級」儀表板檢視整個機組的升級準備情況、CVE 暴露情況和 ONTAP 版本經銷，並使用自動預先檢查和事後檢查來規劃單一系統升級。追蹤正在進行的升級並審查整個機組的升級記錄。ONTAP 升級是 NetApp Console 本機部署中的技術預覽。<block ref="186a78527b5ea0803f5e5c4bf8a2b907" category="inline-link-rx"></block> 和<block ref="fc5a0ca62465b9bc7edfa1cd129293e1" category="inline-link-rx"></block>。</block>
   <block id="9fe37e8d0c7d3658ae6e1361a91ef2a3" category="section-title">監控 MetroCluster 機組關係</block>
   <block id="df30499d29b03188ec06821a828b9a00" category="inline-link">了解 MetroCluster 機組支援</block>
   <block id="5463caf252f8a1e28e267008e8ec5f2f" category="paragraph">現在，您可以在與其他保護關係相同的機組檢視中，追蹤 ONTAP MetroCluster 保護關係及其健全狀況。<block ref="91525d35bf40f2c8b01170b1f3a3c0e5" category="inline-link-rx"></block>。</block>
@@ -5434,19 +5433,12 @@
   <block id="858ae5240721936b274b59d3ce9daf6c" category="list-text">審查系統的*目前版本*、*升級準備*、*漏洞*和*上次升級*總結。</block>
   <block id="4b2d6ed2ac399b87a4b45d3889b9deb6" category="list-text">選擇 *升級準備情況*、*漏洞* 或 *升級歷史記錄* 標籤以了解更多詳細資訊。</block>
   <block id="884ce3a72bff1b2622b2066945e25dd4" category="list-text">（選用）選擇 *執行預先檢查* 以驗證系統是否已準備好升級，而無需規劃升級。</block>
-  <block id="a221de3db30b254d9b9334654f0ea672" category="section-title">升級單一系統</block>
-  <block id="1c80a731e814f341914c3bd673db0a16" category="paragraph">直接從「準備就緒」標籤升級單一系統。</block>
-  <block id="31e2d0ac4fe1406bfad2aa2174bd786b" category="list-text">對於要升級的系統，請選擇要使用的 *目標版本*。預設會選擇建議版本。</block>
   <block id="9f1553ee32bbe70c36791eb5095bac5e" category="admonition">選擇 *檢視優勢* 可更詳細地比較目標版本選項。該面板會顯示每個版本亮點的總結，以及一個 *漏洞影響* 索引標籤，顯示每個版本解決的風險，加上一個 *規劃升級* 按鈕，讓您可以選擇版本並從同一個面板開始規劃。</block>
-  <block id="98fc89803a341c5d372a67f2869ea1ae" category="list-text">選取該系統的核取方塊。</block>
   <block id="07c9c2a5ebf3d699e8ca2c2c10e71d6c" category="list-text">選擇 *規劃升級*。</block>
-  <block id="145c18ba9dffe6e40eca565347b1ef00" category="list-text">Console 本機部署會針對選定的目標版本執行預先檢查驗證，並開啟顯示結果的面板。</block>
   <block id="3642a43bb9f1618d526f988a04d02451" category="list-text">如果沒有發現問題，請選擇 *升級*。</block>
-  <block id="c7ba4028e2c62dc9f46f9dddf369e383" category="list-text">如果發現警告，請審查每個警告及其受影響的節點和影響區域，然後選擇 *帶警告升級* 繼續，或選擇 *關閉* 取消並先解決警告。</block>
   <block id="d59048f21fd887ad520398ce677be586" category="inline-xref">深入瞭解</block>
   <block id="a29827eeb85782ed6eb44b5ff8ee3317" category="admonition">被封鎖的系統根本無法選擇升級，因此預檢查驗證在此步驟中只會顯示警告，而不會顯示阻止因素。請在系統變成可選擇狀態之前解決其阻止因素。<block ref="08e00ed36a9b40d33b597000a3b742f2" category="inline-xref-macro-rx"></block>。</block>
   <block id="9a0b0a7088664162477827971fd5808b" category="list-text">在 *上傳映像* 頁面上，您可以選擇編輯預設的 *升級名稱*。</block>
-  <block id="d4cbde80f4fc072a9a10925a9299c2e5" category="list-text">在 *ONTAP 映像* 下，提供系統目標版本的自架映像 URL。如果映像來源需要驗證，請啟用 *映像來源驗證* 並提供憑證。</block>
   <block id="675d1b48f60f024789fcc2219368dd0b" category="inline-xref">了解如何監控正在進行的升級</block>
   <block id="67900f05db45842b135c68bfb327e461" category="paragraph">若要追蹤升級進度，請前往 *升級進行中* 標籤。<block ref="f7d39419fb1a1d3c780c62bb0abcc851" category="inline-xref-macro-rx"></block>。</block>
   <block id="f952107794aa99ec5c3e3b65a59ba713" category="section-title">監控進行中的升級</block>
@@ -5617,7 +5609,6 @@
   <block id="2335d92c3d588941dab48885ebdbfb73" category="list-text">如果您打算在升級至 5.1.0 版本後從 Active IQ Unified Manager（Unified Manager）移轉，請規劃將 Console 操作管理員角色新增至已具有組織管理員角色的使用者。<block ref="20804f5b214ac369d61cb792a50cf77c" category="inline-link-macro-rx"></block>。</block>
   <block id="905fd507583638d318a9b9993c6af714" category="section-title">下載 NetApp Console 本機部署升級 ISO</block>
   <block id="43dc64ee99b5aeeb4f9367daa3d15081" category="paragraph">下載升級 ISO 檔案，以便維護主控台可以驗證並套用新版本。</block>
-  <block id="c34d391a30c8ab75d741d448d18b5ac9" category="list-text">從<block ref="99637e01fa8caa34a544049093cac68c" category="inline-link-rx"></block>下載 Console 本機部署 ISO。</block>
   <block id="f7d5150066f0d06d7aed85882ec45b2e" category="section-title">升級前請檢查虛擬機器大小並新增磁碟</block>
   <block id="538788666158d0839dc05b1edc3159c7" category="paragraph">確認虛擬機器大小，增加資源配置磁碟，並新增新磁碟，以確保升級不會停止。</block>
   <block id="ccf7632f2cbb6e659b4593260da693d3" category="list-text">確認 VM 至少有 16 個預留的 vCPU 和 64 GB 的預留記憶體容量，這是中等部署規模。如果沒有，<block ref="f40cc4d6cd582a950fa37ad69ed04b42" category="inline-link-macro-rx"></block>。</block>
@@ -5746,4 +5737,17 @@
   <block id="a67c625a6ba36da509abece1a3601fdf" category="paragraph">資料夾和機組是兩個建構區塊，您可用來將組織塑造成符合團隊實際運作方式的架構。例如，您可以為每個區域建立一個資料夾，並在其中各包含一個生產機組和一個開發機組。</block>
   <block id="60d43aa158bff85c7f4217d4fe3dc180" category="list-text">機組是您關聯資源以進行管理，並授予使用者操作存取的地方。</block>
   <block id="5682789bb8b99646ba9acb22bdc72370" category="paragraph">如果您的網路 Proxy 組態發生變更，您的 Console 本機部署可能會失去對網際網路的存取，並無法傳送 AutoSupport 訊息。例如，有人可能變更了 Proxy 伺服器的密碼或更新了憑證。</block>
+  <block id="641a4ed716b904adb95f69a9d9ad07b7" category="paragraph">現在，您可以從「升級」儀表板檢視整個機組的升級準備情況、CVE 暴露情況和 ONTAP 版本經銷，並可並行規劃最多 10 個系統的升級，同時自動執行預先檢查和事後檢查。追蹤正在進行的升級並審查整個機組的升級記錄。ONTAP 升級是 NetApp Console 本地部署中的技術預覽。<block ref="186a78527b5ea0803f5e5c4bf8a2b907" category="inline-link-rx"></block> 和<block ref="fc5a0ca62465b9bc7edfa1cd129293e1" category="inline-link-rx"></block>。</block>
+  <block id="a747bb25ec4a759752606c1ca64a6be5" category="list-text">一次升級一個或多個系統，最多可同時進行 10 個系統的升級。</block>
+  <block id="6488e0b923f1aa2dc602c9f764036386" category="section-title">升級一個或多個系統</block>
+  <block id="8d6b5ef07f8e5c01d72aa86f73e28845" category="paragraph">直接從「準備就緒」標籤升級一個或多個系統。您最多可以平行執行 10 個系統升級。</block>
+  <block id="8131af8a0dccb5e7839b5c7aeb8e4031" category="list-text">對於每個需要升級的系統，請選擇要使用的 *目標版本*。預設會選擇推薦版本。</block>
+  <block id="da38d0646d94534c47cd9edf3a585494" category="list-text">選取您要升級的每個系統的核取方塊。</block>
+  <block id="d8f2e319e1d052251fda57ee7e81aaf4" category="list-text">Console 本機部署會針對所選系統執行預先檢查驗證，並開啟含有結果的面板。</block>
+  <block id="5b432bea406e40881962694a592ec435" category="list-text">如果發現警告，請審查每個警告、其系統、受影響的節點及其影響範圍，然後選擇 *帶警告升級* 繼續，或選擇 *關閉* 取消並先解決警告。</block>
+  <block id="8781aa72a567041e911314fea85fd9a3" category="admonition">升級前，您必須確認複寫、SnapMirror 及應用程式相依性。</block>
+  <block id="11a3ba8154115d89da9c5bd01b23a2ea" category="list-text">在 *ONTAP 映像* 下，為每個系統提供自行託管的 ONTAP 映像 URL。URL 必須是 .tgz 檔案。如果映像來源需要驗證，請啟用 *映像來源驗證* 並提供憑證。</block>
+  <block id="7c65263c8c9d9d8b3008a370b9de90c6" category="admonition">升級過程中，同名的現有映像將會被覆蓋。如果您要升級多個系統，且映像來源需要不同的憑證，請將這些系統包含在分隔的升級中。</block>
+  <block id="42bfcf85094a94c9a1f4c81d54e1dffa" category="list-text">選擇 *下一步* 進入 *審查* 步驟。</block>
+  <block id="ce443b229646ee34f5684a766364c679" category="list-text">從<block ref="507683dced259d5417b8876aa25c58a0" category="inline-link-rx"></block>下載 Console 本機部署 ISO。</block>
 </blocks>
