@@ -808,11 +808,9 @@
   <block id="06587e130f2573d73d4c83b07927ac0a" category="summary">使用庫存監控機組健全狀況並調查 NetApp Console 本地部署中的儲存資源。</block>
   <block id="e56474be30ef1a35f6e451dfc589e00a" category="doc">在 NetApp Console 本機部署中使用庫存監控機組</block>
   <block id="5e1ae8951678fa66ac9ad0234257477f" category="section-title">存取庫存</block>
-  <block id="6eefe6ec902f2dd4b60f82062bd3d595" category="paragraph">您可以從 Console 本地部署的多個區域存取「庫存」功能，包括：</block>
   <block id="053344bd7bfa9504698192aed30ee67f" category="list-text">首頁</block>
   <block id="8f2dbb67d4204ea53303d86e5e75da25" category="list-text">機組總覽頁面</block>
   <block id="8587734e760fdaa43d1c5a4b8281b6fe" category="list-text">機組健全狀況卡及相關庫存檢視</block>
-  <block id="6c7e3469a42cee98a00b34a53b670e03" category="paragraph">根據您進入 *Inventory* 的位置，顯示的範圍可以是組織層級或機組層級。</block>
   <block id="25257a9223fd29d78403aead226f8849" category="section-title">庫存檢視</block>
   <block id="0ff92b7c7f54997022764e54ba8045f0" category="paragraph">*Inventory* 提供多種檢視，協助您分析儲存環境的不同面向。</block>
   <block id="5fa8031bf6eb0c775e31c6abbbe4eecd" category="list-text">檢視容量使用率，並識別使用儲存資源的系統、Volume 和其他儲存設備物件。</block>
@@ -1909,7 +1907,6 @@
   <block id="caf31aad62e1cb6818026d94f0cddefc" category="list-text">輸入涵蓋警報觸發期間的時間範圍，然後選取 *Analyze* 以檢視分析結果。<block ref="8abfd8e6ef83a7a1339d62c46936fd02" category="inline-link-macro-rx"></block></block>
   <block id="b5476a3332991d6422e9463b2f6caccf" category="section-title">將警報匯出為 CSV 檔案</block>
   <block id="8b31001f30769b4338db3f44bc924eb7" category="paragraph">將 NetApp Console 本機部署中的警示清單匯出至 CSV 檔案，以便進行離線分析或產生報告。匯出會反映目前範圍（組織或機組）、搜尋文字和篩選條件。</block>
-  <block id="1d95ecbe14ee47d67e205ee33e36a686" category="list-text">選取 *健全狀況 &gt; 警示*，然後選取 *警示* 索引標籤。</block>
   <block id="d6cc7ecaf99ebedc1619694f02484ed1" category="list-text">設定範圍（組織或機組），並套用您希望包含在匯出的任何篩選條件或搜尋文字。</block>
   <block id="e63999cd2f19bd68b28ba52d45cdb298" category="list-text">選擇下載圖示，將警示清單匯出至 CSV 檔案。</block>
   <block id="59dc8bb89584be10cae9ffbd4a839df8" category="summary">使用工作負載分析器調查 Volume 的容量和 Snapshot 快照技術成長情況，以了解實體空間、儲存效率和 Snapshot 快照技術保留趨勢。</block>
@@ -2000,9 +1997,6 @@
   <block id="5ed73c40c759e235b6776aafe3813777" category="paragraph">設定好通知發送管道後，您可以設定通知規則並將其指派給不同的管道。<block ref="7300cc03ff3e804a2fad02a3adcfe081" category="inline-link-macro-rx"></block>。</block>
   <block id="520bcdd4e9c97f976d806d169b2c92c7" category="section-title">設定電子郵件伺服器</block>
   <block id="52ac57e0f953eeb5df6e0ab4a90de365" category="paragraph">設定電子郵件伺服器後，Console 本機部署會透過該伺服器傳送通知、警報和使用者邀請。Console 本機部署支援 SMTP 電子郵件伺服器，可以是您現有的企業電子郵件伺服器，也可以是第三方電子郵件服務。</block>
-  <block id="e0b35a2102d6acbde6cc6c48c907a9cc" category="list-text">選擇「Administration &gt; Console」。</block>
-  <block id="62b62e1ea6d89dd39354ef8d48d8eb85" category="list-text">選擇 *Configuration* 以開啟系統組態頁面。</block>
-  <block id="53b0b3180c8d1b71f5bf25972bf2bd21" category="list-text">在「電子郵件伺服器」部分，選擇「設定」。</block>
   <block id="5b466741240128b49568655d40d4fa0f" category="list-text">請輸入您的電子郵件伺服器連線詳細資訊：</block>
   <block id="f46d7dd63b2a152a1cc8571ad0dc9aa4" category="list-text">新增寄件者姓名和寄件者電子郵件地址。</block>
   <block id="161cd7899d5d1b9041ea920ea8b157f8" category="list-text">*SMTP 主機*：您的 SMTP 伺服器的主機名稱或 IP 位址。如果有多台伺服器，請輸入主伺服器。</block>
@@ -2019,7 +2013,6 @@
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">設定 Webhook</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">建立 Webhook 後，具有儲存管理員角色的使用者可以將其指派給特定的警告規則。例如，他們可以將關鍵警告傳送至電子郵件，同時透過 Webhook 將所有警告傳送至第三方監控工具。</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">確認 Console 本機部署可以透過網路存取接收應用程式，並收集該應用程式所需的端點 URL、HTTP 方法以及任何驗證或憑證詳細資訊。</block>
-  <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">在「Webhook 整合」部分，選擇「設定」。</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">請輸入 webhook 所需的詳細資訊：</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">webhook 的描述性名稱。</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">接收應用程式提供的端點 URL。</block>
@@ -4887,8 +4880,6 @@
   <block id="0ee43194a9fd0db0cd832caba2ccb8be" category="inline-link-macro">了解如何手動傳送日誌檔案以與 NetApp 支援共享</block>
   <block id="12f583767ed477531fadae4052fd6356" category="paragraph">您也可以根據需要手動傳送 AutoSupport 訊息。<block ref="16d9b6f5f536d173eab47f292623aa96" category="inline-link-macro-rx"></block>。</block>
   <block id="bc26d96eac07f25559a4b39fade9a9da" category="admonition">控制台本機部署會自動啟用 AutoSupport。使用此工作來審查組態或變更傳送訊息的時間。</block>
-  <block id="820e2401cd628a6dc49063b80fcfc944" category="list-text">選擇 *管理 &gt; 控制台* 以檢視系統組態頁面。</block>
-  <block id="ae710cf7d300d59bd5d3056f35631fd6" category="list-text">在 *AutoSupport 訊息* 圖塊上選取 *編輯*，開啟 AutoSupport 組態頁面。</block>
   <block id="bb6270ca8f40cd04fa4cabae76a7185b" category="list-text">審查 AutoSupport 設定。</block>
   <block id="b8ebf6711f4de47683d6355e5000d8d2" category="list-text">若要變更設定，請更新啟用 AutoSupport 訊息的核取方塊，或傳送訊息的日期和時間。</block>
   <block id="c0b8a1574b3725119a11b1b72beb959a" category="list-text">選擇 *儲存* 以儲存 AutoSupport 組態。</block>
@@ -4974,8 +4965,6 @@
   <block id="016c9e726d8d0f0f2fb824d2f7a070c0" category="paragraph">Webhook 也可以接收稽核日誌。<block ref="d2e0a3d8152d248f898f879b31e346e5" category="inline-link-macro-rx"></block>。</block>
   <block id="4113de2531ea56cfe9b60b237819e58c" category="admonition">Console 本機部署不會對 Webhook 端點強制執行存取控制。任何能夠連線至端點 URL 的使用者或系統都會收到警報或稽核資料。請確保透過該應用程式本身的存取控制，將接收應用程式的存取限制為僅限授權的使用者。</block>
   <block id="f13546ccf9cd2bcfb88ee0f6efa6c874" category="paragraph">Webhook 認證資料（例如驗證標頭和權杖）會儲存在 Console 本機部署的機密保存庫中。只有擁有超級管理員或組織管理員角色的使用者才能檢視認證資料值；其他角色只能看到 Webhook 名稱、端點和傳遞狀態。輪換 Webhook 認證資料是一項手冊、由管理員發起的行動——Console 本機部署不會自動輪換認證資料。</block>
-  <block id="e9e08b839bc6adaf1efbfcf9835695ce" category="list-text">*描述*：webhook 的用途，例如通知路由或稽核日誌路由。</block>
-  <block id="ccef0630b9f66d8df2f559be3f13652a" category="paragraph">每個已設定的 webhook 都會顯示其上次成功傳送時間、上次故障及錯誤總結，以及過去 24 小時的傳送成功率，以便您無需離開組態頁面即可確認 webhook 是否正常運作。</block>
   <block id="148b41bd458b5a309a4fdd578a74a415" category="paragraph">更新 webhook 的端點、憑證、標頭或格式，以便接收應用程式能夠持續收到稽核日誌。</block>
   <block id="ca5c197cd7d8a29e70b62eb6148b06ee" category="list-text">在 webhook 列的結尾，選擇 *……* 選單，然後選擇 *編輯目的地*。</block>
   <block id="6483489cea9a5e4874949c5deb05478a" category="list-text">變更端點 URL、憑證、標頭或格式。</block>
@@ -5243,7 +5232,6 @@
   <block id="bb405ba652d0d1a2ee9da13cad2212af" category="paragraph">您可以在主控台中產生憑證簽署要求（CSR），或安裝現有的 CA 簽署憑證。</block>
   <block id="c78e638bcf0018fb4621874e247f81e5" category="section-title">產生 CSR 並安裝 CA 簽署的憑證</block>
   <block id="4fbaadd85fbc518c089ec4947c683c68" category="paragraph">當您在主控台中產生憑證簽署要求（CSR）時，它會將金鑰對儲存在主控台本機部署中，並在您安裝憑證時擷取私鑰。</block>
-  <block id="8a0af1884ceca11591a68df35f8301a0" category="list-text">在 *設定* 頁面上，從 *憑證* 方塊中選取 *編輯*。</block>
   <block id="7b0d4c807c96efe64fe9e2f153bf157f" category="list-text">在 *設定安全性憑證* 頁面上，輸入 Console 本機部署主機的主機名稱或 DNS（其通用名稱），然後選取 *產生 CSR*。</block>
   <block id="b3c05dd8a4c3f6c88f019657a79fed51" category="paragraph">控制台顯示憑證簽署要求。</block>
   <block id="b8f30cb8519b769ff7f46573bd898cb2" category="list-text">使用 CSR 向 CA 提交憑證請求。</block>
@@ -5259,7 +5247,6 @@
   <block id="9cffd816b9e9fb7ae773568721480953" category="list-text">請依照 <block ref="a64b7311c112ce7514ed8cc1d84856e0" category="inline-xref-macro-rx"></block> 或 <block ref="d937f292002440c9fb46cc5c8a1034ec" category="inline-xref-macro-rx"></block> 中的步驟操作。</block>
   <block id="49c0f39343668c71b712a091bc336528" category="section-title">檢視 CA 簽署憑證的詳細資料</block>
   <block id="c5804492e3f80d61627e61ba1b745ecb" category="paragraph">您可以檢視 CA 簽署憑證的詳細資訊，以驗證到期日期和其他相關資訊。</block>
-  <block id="d616915579515ba611c74b97bd87a131" category="list-text">在 *設定* 頁面上，從 *憑證* 圖塊中選取 *檢視*。</block>
   <block id="4cce1feb59fb7acbc059ad71c9f7d0c3" category="summary">透過從本機系統或內容庫部署 OVA，在 VMware vCenter 中安裝 NetApp Console 本機部署。</block>
   <block id="8134d1223459058f211e5a6511aa4c3d" category="doc">安裝 NetApp Console 本機部署（透過 VMware vCenter 中的 OVA）</block>
   <block id="4ca23535cdb5307fc6f8ddcb4c08ee80" category="paragraph">在 VMware vCenter 中部署 NetApp Console 本機部署，以將儲存管理作業保留在組織的基礎架構中。</block>
@@ -5477,11 +5464,8 @@
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">透明的 Proxy 伺服器</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">顯式 Proxy 伺服器</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">透過您組織的 Proxy 路由 Console 本機部署的傳出網際網路流量，以符合需要 Proxy 存取的網路原則。</block>
-  <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">在 *系統組態* 頁面上，從 *Proxy* 圖塊中選取 *編輯*。</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">選擇 Proxy 類型。您可以選擇顯式或透明的。您選擇的類型將決定後續的組態步驟。</block>
   <block id="f0440f65a65876fb5efcc18a80268319" category="list-text">如果您選擇明確 Proxy 作為 Proxy 類型：</block>
-  <block id="dabc8d2c79f6529ca393b4b3d4f75805" category="list-text">選擇 *啟用 Proxy*。</block>
-  <block id="434e285b9f68e201d6349ad600cd38ad" category="list-text">指定 HTTP Proxy 伺服器和連接埠。</block>
   <block id="3eb6820c57a71b9639c0b19f4b90b622" category="list-text">如果 Proxy 伺服器要求，請上傳 PEM 格式的憑證檔案。</block>
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">如果伺服器需要基本身分驗證，請指定使用者名稱和密碼。</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">對於網域使用者，您必須輸入 \ 的 ASCII 碼，如下所示：domain-name%92user-name</block>
@@ -5490,7 +5474,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">上傳透明的 Proxy 伺服器的 PEM 格式憑證檔案。</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">更新用於 Console 本地部署的 Proxy 伺服器</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">當 Proxy 設定變更時，藉由更新組態以符合您的網路，來維持 Console 本機部署的網際網路存取與 AutoSupport 交付。</block>
-  <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">根據需要更新 Proxy 類型、伺服器位址、連接埠或驗證詳細資訊。</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">選擇 *Save* 以套用變更。</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">透過安裝軟體、建立組織、設定整合以及設定資料服務，來設定 NetApp Console 本機部署。</block>
   <block id="442c2b34db4d1c752dc611d257205940" category="doc">NetApp Console 本機部署設定快速入門</block>
@@ -5761,4 +5744,20 @@
   <block id="217b721941aec82a600bd6e06b9e20ef" category="list-text">Console 本機部署中已有的系統加上您要移轉的系統，總數必須低於部署規模的限制：小型部署少於 10 個系統，中型部署少於 40 個系統，大型部署（預覽版）少於 80 個系統。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="23cf51760a45ebc873219b09609e6189" category="paragraph">請確保 Console 本地部署中已有的系統數量加上您選擇移轉的系統數量不超過部署規模的限制：小型部署少於 10 個系統，中型部署少於 40 個系統，大型部署（預覽版）少於 80 個系統。<block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>。</block>
   <block id="30ef76c3ee7e72f7113b13f10b5abf51" category="list-text">在 *審查和驗證資源* 頁面上，審查每個部分並根據需要更新選擇。預設情況下， Console 本機部署會選擇所有符合條件的資源。如果 Console 本機部署中已有的系統加上您選擇的系統數量達到部署規模的限制， *叢集* 部分將顯示錯誤並阻止 *驗證* 和 *下一步* 操作。清除叢集的核取方塊，直到總數低於限制，然後選擇 *驗證* 。</block>
+  <block id="0fc9278ea68e2fab643b9987600caed5" category="paragraph">若要開啟 *庫存*，請選擇 *儲存 &gt; 機組 &gt; 庫存*。使用 *機組* 篩選器顯示一個機組或所有機組。</block>
+  <block id="48f86d7259ba5f8b09ddc23e76fd28fb" category="paragraph">您也可以從 Console 本機部署的其他幾個區域開啟 *庫存*，包括：</block>
+  <block id="9a9c6a4512e8e21f6234a522529fda0e" category="list-text">選擇 *健全狀況 &gt; 警報 &gt; 總覽* ，然後選擇 *警報* 索引標籤。</block>
+  <block id="54f88a1e0f77b451b987e349f1f928db" category="list-text">選擇 *管理 &gt; 主控台 &gt; 組態*。</block>
+  <block id="6c4c19f9c6b5a876d1d22d6006932782" category="list-text">在 *系統設定* 頁面上，選取 *AutoSupport* 圖塊上的 *編輯*，以開啟 *設定 AutoSupport* 頁面。</block>
+  <block id="3a7588aa245a5d3f75f945a4b3aa9ad9" category="list-text">若要關閉 AutoSupport 訊息，請在 *AutoSupport* 圖塊上選取 *刪除*，然後在確認畫面中選取 *刪除*。這會停用 AutoSupport 訊息並刪除每週排程。</block>
+  <block id="775b4930fb50e980f5070c2db001479a" category="list-text">在 *系統組態* 頁面上，選取 *電子郵件伺服器* 圖塊上的 *設定*。</block>
+  <block id="52b45668765ea94b1b530fa13c94bfc8" category="list-text">在 *系統設定* 頁面上，選取 *電子郵件伺服器* 圖塊上的 *編輯*。</block>
+  <block id="67350c2ec37e255939c92f41e7bcee2d" category="list-text">在 *系統組態* 頁面上，選取 *Webhooks* 圖塊上的 *設定*。</block>
+  <block id="42db73a0658b1ec3ef9c072d80224f8f" category="list-text">在 *系統設定* 頁面上，選取 *安全性憑證* 圖塊上的 *設定*。</block>
+  <block id="f8f6169f2be8040b72abbef27a6b7015" category="list-text">在 *系統組態* 頁面上，選取 *安全性憑證* 磚上的 *檢視憑證*。</block>
+  <block id="0e8db7e22ecd7bf3e8753391fd7b20ba" category="list-text">在「系統設定」頁面上，選擇「Proxy」方塊上的「設定」。</block>
+  <block id="24297f3de4a3afefa4835e93a930143b" category="list-text">指定網路 Proxy 和連接埠。</block>
+  <block id="c4eb224b20c8201b8b2872700d6ecb90" category="list-text">選擇 *Configure*。</block>
+  <block id="fd47822c90e3f37a5de782c6f7fa095e" category="list-text">在 *系統設定* 頁面上，選擇 *Proxy* 圖塊上的 *編輯*。</block>
+  <block id="807c886dc9894a46e3d24c59872523a0" category="list-text">根據需要更新 Proxy 類型、網路 Proxy、連接埠或驗證詳細資訊。</block>
 </blocks>

@@ -29,9 +29,10 @@ NOTE: 控制台本機部署會自動啟用 AutoSupport。使用此工作來審�
 
 
 .步驟
-. 選擇 *管理 > 控制台* 以檢視系統組態頁面。
-. 在 *AutoSupport 訊息* 圖塊上選取 *編輯*，開啟 AutoSupport 組態頁面。
+. 選擇 *管理 > 主控台 > 組態*。
+. 在 *系統設定* 頁面上，選取 *AutoSupport* 圖塊上的 *編輯*，以開啟 *設定 AutoSupport* 頁面。
 . 審查 AutoSupport 設定。
 . 若要變更設定，請更新啟用 AutoSupport 訊息的核取方塊，或傳送訊息的日期和時間。
 . 選擇 *儲存* 以儲存 AutoSupport 組態。
+. 若要關閉 AutoSupport 訊息，請在 *AutoSupport* 圖塊上選取 *刪除*，然後在確認畫面中選取 *刪除*。這會停用 AutoSupport 訊息並刪除每週排程。
 

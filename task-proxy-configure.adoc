@@ -44,13 +44,12 @@ summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器
 透過您組織的 Proxy 路由 Console 本機部署的傳出網際網路流量，以符合需要 Proxy 存取的網路原則。
 
 .步驟
-. 選擇「Administration > Console」。
-. 在 *系統組態* 頁面上，從 *Proxy* 圖塊中選取 *編輯*。
+. 選擇 *管理 > 主控台 > 組態*。
+. 在「系統設定」頁面上，選擇「Proxy」方塊上的「設定」。
 . 選擇 Proxy 類型。您可以選擇顯式或透明的。您選擇的類型將決定後續的組態步驟。
 . 如果您選擇明確 Proxy 作為 Proxy 類型：
 +
-.. 選擇 *啟用 Proxy*。
-.. 指定 HTTP Proxy 伺服器和連接埠。
+.. 指定網路 Proxy 和連接埠。
 .. 如果 Proxy 伺服器要求，請上傳 PEM 格式的憑證檔案。
 .. 如果伺服器需要基本身分驗證，請指定使用者名稱和密碼。
 +
@@ -72,7 +71,7 @@ summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器
 .. 上傳透明的 Proxy 伺服器的 PEM 格式憑證檔案。
 
 
-. 選擇 *Save*。
+. 選擇 *Configure*。
 
 
 
@@ -85,8 +84,8 @@ summary: 為 NetApp Console 本機部署設定明確或透明的 Proxy 伺服器
 如果您的網路 Proxy 組態發生變更，您的 Console 本機部署可能會失去對網際網路的存取，並無法傳送 AutoSupport 訊息。例如，有人可能變更了 Proxy 伺服器的密碼或更新了憑證。
 
 .步驟
-. 選擇「Administration > Console」。
-. 在 *系統組態* 頁面上，從 *Proxy* 圖塊中選取 *編輯*。
-. 根據需要更新 Proxy 類型、伺服器位址、連接埠或驗證詳細資訊。
+. 選擇 *管理 > 主控台 > 組態*。
+. 在 *系統設定* 頁面上，選擇 *Proxy* 圖塊上的 *編輯*。
+. 根據需要更新 Proxy 類型、網路 Proxy、連接埠或驗證詳細資訊。
 . 選擇 *Save* 以套用變更。
 
